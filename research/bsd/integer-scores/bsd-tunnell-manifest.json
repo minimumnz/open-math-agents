@@ -160,7 +160,7 @@
     "BSDFermatCubicDual"
    ],
    "file": "BSDFermatCubicTheta.lean",
-   "sha256": "7aeb6f729f30984335ab2df1c27c073bb833282a052a1f48fec2cca8ecad769a"
+   "sha256": "49bcb3761b7fbff8b48bbe4d36e5b179e1fa04d2531845987aa2bef8664ba6d4"
   },
   {
    "name": "BSDFirstMellinMoment",
@@ -4586,6 +4586,101 @@
    "source_sha256": "bcd08a54a06eaadc5b097ad053597d83ef20966e7f24a9040d7a48cce224094d",
    "edits": [],
    "sha256": "bcd08a54a06eaadc5b097ad053597d83ef20966e7f24a9040d7a48cce224094d"
+  },
+  {
+   "name": "BSDFermatTwistCoefficients",
+   "file": "BSDFermatTwistCoefficients.lean",
+   "imports": [
+    "BSDFermatCubicDual"
+   ],
+   "sha256": "1efc395934d6f6579ce10066d39f321e5b2f94ddd7ae14c0317f15801f174a44"
+  },
+  {
+   "name": "BSDFermatTwistTransform",
+   "file": "BSDFermatTwistTransform.lean",
+   "imports": [
+    "BSDFermatCubicTheta",
+    "BSDFermatTwistCoefficients"
+   ],
+   "sha256": "8ede435c34791254f764a59c968c67905fc3ecde5e64ed95c07545813869a3a4"
+  },
+  {
+   "name": "BSDFermatTwistTheta",
+   "file": "BSDFermatTwistTheta.lean",
+   "imports": [
+    "BSDFermatTwistTransform"
+   ],
+   "sha256": "5ccef16fd0f0c9ffe6078399e9bd6f2455e3e86ae7649d7412cd85c5f35f4073"
+  },
+  {
+   "name": "BSDFermatTwistParity",
+   "file": "BSDFermatTwistParity.lean",
+   "imports": [
+    "BSDFermatTwistTheta",
+    "BSDMordellFiniteMoments"
+   ],
+   "sha256": "82ae1829d080dc019600b90ad9151b1b2d028ed044fc1a7b2273318c092c4428"
+  },
+  {
+   "name": "BSDFermatTwistFive",
+   "file": "BSDFermatTwistFive.lean",
+   "imports": [
+    "BSDFermatTwistParity"
+   ],
+   "sha256": "329e40eee0acf789ccfb20f0acd75676c124fa36b60377b28400fc3ecde3a7be"
+  },
+  {
+   "name": "BSDFermatIntegralDescent",
+   "file": "BSDFermatIntegralDescent.lean",
+   "imports": [
+    "BSDMordellHalfOrder"
+   ],
+   "sha256": "1a910d16f71b6c128e87ae8fb4fbc2b142ebd3cf1ba5f5dd2c816ad078b241bd"
+  },
+  {
+   "name": "BSDFermatKummerImage",
+   "file": "BSDFermatKummerImage.lean",
+   "imports": [
+    "BSDFermatIntegralDescent",
+    "BSDMordellRankWitness"
+   ],
+   "sha256": "b6726433d76ed6ac8f3763e474b8c1e0ecb6f712bdf071726f66974a4e61db56"
+  },
+  {
+   "name": "BSDFermatTwistRankBound",
+   "file": "BSDFermatTwistRankBound.lean",
+   "imports": [
+    "BSDFermatKummerImage"
+   ],
+   "sha256": "78257b115a4e2a87fd4d5169289f103b97c6d29a46b46457315e057699696d47"
+  },
+  {
+   "name": "BSDFermatTwistCriterion",
+   "file": "BSDFermatTwistCriterion.lean",
+   "imports": [
+    "BSDFermatTwistRankBound",
+    "BSDFermatTwistParity"
+   ],
+   "sha256": "c3c699ad25481d91822de0d8e1219dff0fc02fb394e10d573434ee1cbb8a1a5e"
+  },
+  {
+   "name": "BSDFermatTwistRanks",
+   "file": "BSDFermatTwistRanks.lean",
+   "imports": [
+    "BSDFermatTwistCriterion",
+    "BSDMordellDescentClasses"
+   ],
+   "sha256": "8c4cd88ff4a99f9c9a9a2acf82c6cf150dcdc0108b54f6e1ad79726d381026d8"
+  },
+  {
+   "name": "BSDFermatTwistBSD",
+   "file": "BSDFermatTwistBSD.lean",
+   "imports": [
+    "BSDFermatTwistRanks",
+    "BSDFermatTwistFive",
+    "BSDMordellCompanions"
+   ],
+   "sha256": "f4fb9f8756e65888a6cca5aca34baf7a517d468c7da6bd8486fa0a6eed9d414f"
   }
  ],
  "audit": [
@@ -4895,7 +4990,46 @@
   "BSDEisensteinValueCertificate.value_eq",
   "BSDEisensteinValueCertificate.enclosure",
   "BSDEisensteinValueCertificate.nonzero_iff",
-  "BSDEisensteinValueCertificate.weakBSD_rank_zero"
+  "BSDEisensteinValueCertificate.weakBSD_rank_zero",
+  "BSDFermatTwistCoefficients.residue",
+  "BSDFermatTwistCoefficients.free",
+  "BSDFermatTwistCoefficients.character",
+  "BSDFermatTwistCoefficients.coeff",
+  "BSDFermatTwistTransform.sign_cases",
+  "BSDFermatTwistTransform.periodic",
+  "BSDFermatTwistTransform.transform",
+  "BSDFermatTwistTransform.jacobi_four_mul",
+  "BSDFermatTwistTheta.scale_pos",
+  "BSDFermatTwistTheta.inversion",
+  "BSDFermatTwistParity.bound",
+  "BSDFermatTwistParity.first",
+  "BSDFermatTwistParity.summable",
+  "BSDFermatTwistParity.completion",
+  "BSDFermatTwistParity.order",
+  "BSDFermatTwistParity.central_zero",
+  "BSDFermatTwistParity.rank_one_iff",
+  "BSDFermatTwistFive.tail",
+  "BSDFermatTwistFive.positive",
+  "BSDFermatTwistFive.simple_zero",
+  "BSDFermatIntegralDescent.unit_class",
+  "BSDFermatKummerImage.exponent",
+  "BSDFermatKummerImage.map_of_cube",
+  "BSDFermatKummerImage.unit_representative",
+  "BSDFermatKummerImage.size_le",
+  "BSDFermatTwistRankBound.real_image",
+  "BSDFermatTwistRankBound.imaginary_image",
+  "BSDFermatTwistRankBound.partner_D",
+  "BSDFermatTwistRankBound.nonsquare",
+  "BSDFermatTwistRankBound.rank_le_one",
+  "BSDFermatTwistCriterion.rank_one_iff_point",
+  "BSDFermatTwistCriterion.weakBSD_iff_point_and_sum",
+  "BSDFermatTwistCriterion.rational_rank_le_order",
+  "BSDFermatTwistCriterion.explicit_iff",
+  "BSDFermatTwistRanks.real_class_number",
+  "BSDFermatTwistRanks.imaginary_class_number",
+  "BSDFermatTwistRanks.rank_one",
+  "BSDFermatTwistBSD.twist_five",
+  "BSDFermatTwistBSD.partner"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4916,6 +5050,7 @@
   "BSDMordellRankTwoTwists",
   "BSDFermatCubicBSD",
   "BSDMordellFiniteMoments",
-  "BSDEisensteinValueCertificate"
+  "BSDEisensteinValueCertificate",
+  "BSDFermatTwistBSD"
  ]
 }

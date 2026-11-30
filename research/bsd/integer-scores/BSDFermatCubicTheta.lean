@@ -6,8 +6,8 @@ open BSDMordellScaling BSDMordellPrior BSDMordellPrior.OMAJ0 BSDMordellPrior.OMA
 open BSDFermatCubicDual
 
 private abbrev Pair := ℤ × ℤ
-private def normE (w : Pair) : ℤ := w.1^2 - w.1*w.2 + w.2^2
-private def weight (x y : ℤ) : ℤ :=
+def normE (w : Pair) : ℤ := w.1^2 - w.1*w.2 + w.2^2
+def weight (x y : ℤ) : ℤ :=
   if (x%6 = 2 ∧ y%6 = 0) ∨ (x%6 = 5 ∧ y%6 = 3) then 1 else 0
 
 private theorem periodic : BSDMordellPrior.OMATW.IsPeriodic2 6 weight := by
@@ -26,7 +26,7 @@ private theorem transform (k l : ℤ) : BSDMordellPrior.OMARN.leadN_T 6 weight k
   rcases hk with h | h | h | h | h | h <;> rcases hl with j | j <;>
     simp (disch := omega) only [if_pos, if_neg] <;> norm_num <;> ring
 
-private theorem collect (F : Pair → ℤ) {t S : ℝ}
+theorem collect (F : Pair → ℤ) {t S : ℝ}
     (h : HasSum (fun w : Pair ↦ (F w : ℝ) * Real.exp (-Real.pi*(normE w : ℝ)*t)) S) :
     HasSum (fun m : ℕ ↦ ((∑ w ∈ leadE_fiber m, F w : ℤ) : ℝ) * Real.exp (-Real.pi*m*t)) S := by
   refine (h.tsum_fiberwise (fun w ↦ (normE w).toNat)).congr_fun fun n ↦ ?_
@@ -53,8 +53,8 @@ private theorem collect (F : Pair → ℤ) {t S : ℝ}
 noncomputable def theta (t : ℝ) : ℝ :=
   ∑' m : ℕ, ((curve (16 : ℚ)).LFunction m : ℝ) * Real.exp (-Real.pi*m*t)
 
-private def toRect (w : Pair) : Pair := (2*w.1-w.2,w.2)
-private theorem rect_inj : Function.Injective toRect := by
+def toRect (w : Pair) : Pair := (2*w.1-w.2,w.2)
+theorem rect_inj : Function.Injective toRect := by
   rintro ⟨a,b⟩ ⟨c,d⟩ he
   simp only [toRect, Prod.mk.injEq] at he
   congr 1 <;> omega
@@ -89,8 +89,8 @@ private theorem primal {t : ℝ} (ht : 0<t) : leadF_G 6 weight t = 2*theta (4*t)
     push_cast; ring
   rw [← hs.tsum_eq, tsum_mul_left, theta]
 
-private def toDual (w : Pair) : Pair := (w.2,2*w.1-w.2)
-private theorem dual_inj : Function.Injective toDual := by
+def toDual (w : Pair) : Pair := (w.2,2*w.1-w.2)
+theorem dual_inj : Function.Injective toDual := by
   rintro ⟨a,b⟩ ⟨c,d⟩ he
   simp only [toDual, Prod.mk.injEq] at he
   congr 1 <;> omega

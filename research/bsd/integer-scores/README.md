@@ -809,3 +809,40 @@ exact vanishing at each smaller order.
 [Dual lattice sum](BSDEisensteinPoisson.lean) ·
 [Derivative formula](BSDPairedMoments.lean) ·
 [Quadrature error](BSDLogMomentQuadrature.lean)
+
+### Weak BSD at rank one for the Fermat cubic twisted by five
+
+For $y^2=x^3+2000$ and its three-isogenous partner $y^2=x^3-54000$,
+the rational rank and the central order are both one. At the twist by five
+the functional equation forces the central value to vanish. The coefficients
+below index 16 are supported at 1, 4, 7 and 13, where they are 1, −2, 1
+and −5. A geometric tail bound proves positivity of the first logarithmic
+moment. On the arithmetic side the quadratic fields of discriminants 5 and
+−15 have class numbers 1 and 2. Three-isogeny descent bounds the rank by
+one. The point $(20,100)$ gives a nonzero descent class, witnessed modulo 17.
+[Weak BSD for the pair](BSDFermatTwistBSD.lean) ·
+[Simple central zero](BSDFermatTwistFive.lean) ·
+[Arithmetic rank](BSDFermatTwistRanks.lean)
+
+The coefficient and Poisson calculations apply to every signed squarefree
+$D$ congruent to 1 modulo 4 and coprime to 6. The curve
+$y^2=x^3+16D^3$ has a completed functional equation at scale
+$2\pi/(|D|\sqrt{27})$. Its sign is positive when $|D|$ is 1 modulo 3 and
+negative when it is 2 modulo 3. This uses @rorcores's finite Fourier
+transform for twisted weights and the team's conductor-27 lattice.
+[Coefficients](BSDFermatTwistCoefficients.lean) ·
+[Twisted inversion](BSDFermatTwistTheta.lean) ·
+[Parity and exact central vanishing](BSDFermatTwistParity.lean)
+
+For positive squarefree $D>1$ congruent to 1 modulo 4 and coprime to 6,
+if the class numbers of both $\mathbb Q(\sqrt D)$ and
+$\mathbb Q(\sqrt{-3D})$ are prime to three, the rational rank is at most
+one. Rewriting the curve in integral coordinates makes the three-descent
+classes come from units in those two fields. Dirichlet's unit theorem
+bounds their contributions. For $D$ congruent to 2 modulo 3, the analytic
+order is odd, so the rational rank is at most the analytic rank. Weak BSD
+on this branch is equivalent to the existence of a rational point with a
+noncube descent class together with one successful finite first-derivative
+test. [Integral three-descent](BSDFermatIntegralDescent.lean) ·
+[Class-number bound](BSDFermatTwistRankBound.lean) ·
+[One-sided inequality and equality criterion](BSDFermatTwistCriterion.lean)
