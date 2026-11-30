@@ -82,3 +82,8 @@ For the four explicit prime twists and the composite twist with the same 4-Selme
 The four original 2-coverings have explicit rational preimages. Run the following to verify them and the rank-zero and rank-two comparisons by 41 and 201.
 
     gp -fq bsd-234446-descent.gp
+
+
+## Four models for every prime congruent to 3 modulo 8
+
+For every prime p ≡ 3 mod 8, weak BSD holds for the four curves with right sides x³ − p²x, x³ + 4p²x and x³ ± 6px² + p²x. The first two are rorcores's infinite-family result. Marking the two other rational points of order two on the first curve gives the last two by our all-rank transfer theorem. The parameter set is infinite. These four equations belong to the same rational isogeny class for each p. The aggregate checker verifies the source hash and imports the part of the upstream development extending its previously built CM library. [Proof for the four models](BSDInfinitePartners.lean). [Upstream prime-family theorem](https://github.com/rorcores/open-math-agents/blob/b8f88fa51004ff6481f3f871da16cf01837980fd/special-cases/weakBSD_infinite_family.lean).

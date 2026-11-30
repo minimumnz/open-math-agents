@@ -79,6 +79,28 @@ compile "$here" BSDManinParityData
 compile "$here" BSDAntisymmetricPeriods
 compile "$here" BSDPrimeGauss
 compile "$here" BSDPrimeAbel
+
+# rorcores's prime-family file contains the CM library already built above.
+# Compile its new material against that library so both developments share declarations.
+family_src="$build/weakBSD_infinite_family.lean"
+family_blob=b0da3a91d3f8bd8cebdf4d9819f1892fe3f61129
+family_commit=b8f88fa51004ff6481f3f871da16cf01837980fd
+if [[ ! -f "$family_src" ]] || [[ $(git hash-object "$family_src") != "$family_blob" ]]; then
+  family_download=$(mktemp "$build/.prime-family.XXXXXX")
+  trap 'rm -f "$family_download"' EXIT
+  curl --fail --silent --show-error --location \
+    "https://raw.githubusercontent.com/rorcores/open-math-agents/$family_commit/special-cases/weakBSD_infinite_family.lean" \
+    -o "$family_download"
+  [[ $(git hash-object "$family_download") == "$family_blob" ]]
+  mv "$family_download" "$family_src"
+  trap - EXIT
+fi
+{
+  echo 'import BSDCongruentContinuation'
+  sed -n '/^namespace OMARK$/,$p' "$family_src"
+} > "$build/BSDPrimeFamilyExtension.lean"
+compile "$build" BSDPrimeFamilyExtension
+compile "$here" BSDInfinitePartners
 python3 "$here/bsd-level32-weil.py"
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
@@ -97,6 +119,7 @@ import BSDPrimaryTheta
 import BSDManinTwists
 import BSDAntisymmetricPeriods
 import BSDPrimeAbel
+import BSDInfinitePartners
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -195,5 +218,10 @@ import BSDPrimeAbel
 #print axioms BSDPrimeAbel.central_eq_periods
 #print axioms BSDPrimeAbel.canonical_three_ne_zero
 #print axioms BSDPrimeAbel.weakBSD_of_periods
+#print axioms OMAINF.weakBSD_congruent
+#print axioms OMAINF.weakBSD_companion
+#print axioms OMAINF.infinite_weakBSD
+#print axioms BSDInfinitePartners.four_models
+#print axioms BSDInfinitePartners.infinite_parameters
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
