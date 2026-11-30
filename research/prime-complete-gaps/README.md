@@ -50,3 +50,13 @@ c++ -O3 -std=c++17 census.cpp -o /tmp/prime-complete-census
 /tmp/prime-complete-census 18446744073709551615
 python verify.py 18446744073709551615
 ```
+
+## A restriction on every further collision
+
+**Corollary.** Across all positive integers, the four displayed pairs are exactly the prime-complete pairs sharing a next prime and satisfying 49198(y − x) ≥ x. In particular, if the smaller input divided by the gcd of the two inputs is at most 49198, the list is complete.
+
+The census covers every collision with smaller input x < 2⁶⁴. Indeed, even the last enumerated input has its next prime below 2⁶⁴, and N is nondecreasing. If x ≥ 2⁶⁴ and x < y have the same next prime, Dusart's interval bound gives
+
+    y < N(x) ≤ x + x/(25 log² x).
+
+In that range 25 log² x ≥ 25(64 log 2)² > 49198. For an exact check of the numerical inequality, the first five terms of the positive series log 2 = 2 ∑ₖ₌₀^∞ 1/((2k+1)3²ᵏ⁺¹) give 4297606/6200145, and 25·64²·4297606² > 49198·6200145². Hence 49198(y − x) < x for any further collision. Each of the four known pairs satisfies the reverse inequality. Finally, gcd(x,y) divides y − x, so x/gcd(x,y) ≤ 49198 implies 49198(y − x) ≥ x. This corollary uses the independent exhaustive census and the published interval theorem. [Dusart, Proposition 6.8](https://arxiv.org/pdf/1002.0442)
