@@ -19,7 +19,7 @@ private instance n255 : Fact (D (-64)≠1) := ⟨by decide⟩
 private instance n109 : Fact (D 27≠1) := ⟨by decide⟩
 private instance n327 : Fact (D (-82)≠1) := ⟨by decide⟩
 
-private theorem mk_bound (k n : ℤ) [Fact (Squarefree (D k))] [Fact (D k≠1)] (hk : 0<D k) (hn : 0<n)
+theorem mk_bound (k n : ℤ) [Fact (Squarefree (D k))] [Fact (D k≠1)] (hk : 0<D k) (hn : 0<n)
     (hb : D k<(2*n)^2) : Qsqrtd.minkowskiBound (D k)<n := by
   rw [Qsqrtd.minkowskiBound,Qsqrtd.nrComplexPlaces_eq_zero_of_pos _ hk,
     QuadraticNumberFields.RingOfIntegers.discr_of_mod_four_eq_one _ (by unfold D; omega)]

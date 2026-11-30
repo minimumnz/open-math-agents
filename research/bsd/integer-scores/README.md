@@ -913,3 +913,18 @@ Let $D$ be squarefree with $D\equiv 1\pmod 4$. If $x^3=2$ has no solution modulo
 Write the coordinates of a rational point as $x=m/n^2$, $y=t/n^3$ and put $\alpha^3=2$. The integral element $m+2Dn^2\alpha$ has norm $t^2$. The prime tests and primitivity force each ideal prime divisor to have residue degree one, with at most one divisor over each rational prime. The ideal is a square. The ring of integers is $\mathbb Z[\alpha]$, and the Minkowski bound gives class number one. [Integral basis](BSDPureCubicIntegers.lean) · [Class number](BSDPureCubicClassGroup.lean) · [Prime ideals](BSDPureCubicResidues.lean)
 
 The real signature and Dirichlet's unit theorem leave four unit classes modulo squares, represented by $\pm1$ and $\pm(\alpha-1)$. A congruence modulo four eliminates the last two classes, and the sign of the norm eliminates $-1$. A square root of $x+2D\alpha$ then gives a rational half of the point. Finite generation implies rational rank zero. [Units](BSDPureCubicUnits.lean) · [Local congruence](BSDFermatTwoUnitTest.lean) · [Descent](BSDFermatTwoDescent.lean) · [Halving](BSDPureCubicHalving.lean) · [Rank](BSDFermatNoncubeRanks.lean)
+
+### Rational halving and four rank-one cases
+
+For any elliptic curve over $\mathbb Q$ given by a Weierstrass equation, there is now an executable test for whether a given rational point $P$ has a rational half. On $y^2=x^3+ax+b$, write $P=(x,y)$. Then $P=2Q$ for some rational $Q$ exactly when $t^4-6xt^2+8yt-3x^2-4a$ has a rational root. Clearing denominators gives a monic integral polynomial, so checking signed divisors of the constant term suffices. A zero constant term gives the root zero immediately. The test also handles the point at infinity and curves with rational two-torsion. [Quartic criterion](BSDShortTwoDivision.lean) · [Finite test](BSDShortHalvingTest.lean) · [Original Weierstrass coordinates](BSDWeierstrassHalving.lean)
+
+Testing the difference of two points decides whether they represent the same class modulo doubling. A list of distinct classes gives a rank lower bound. A proof that the list covers every rational point gives the exact rank after accounting for rational two-torsion. When the short cubic is irreducible, the square class of $x-\theta$ in the cubic field defines a homomorphism with kernel $2E(\mathbb Q)$ and image of order $2^{\mathrm{rank}}$. [Rank from representatives](BSDTwoCosetCertificates.lean) · [Cubic descent and its kernel](BSDShortCubicRank.lean)
+
+For each equation $y^2=x^3+b$ in the table, Lean proves rational rank one, existence of a meromorphic continuation, and order exactly one at $s=1$ for every such continuation. Each row includes the rational three-isogenous partner. [Four rank-one theorems](BSDFermatOddBSD.lean)
+
+| Twist $D$ | $b=16D^3$ | Rational point | Prime obstructing a rational half | Partner $b=-432D^3$ |
+|---|---:|---|---:|---:|
+| $-11$ | $-21{,}296$ | $(33,121)$ | 5 | $574{,}992$ |
+| $17$ | $78{,}608$ | $(17,289)$ | 11 | $-2{,}122{,}416$ |
+
+In both cases a check modulo seven rules out rational two-torsion. The displayed points give the lower rank bounds. Quadratic class-number calculations in three-isogeny descent give the matching upper bounds. On the analytic side the functional equation gives the central zero. A lower bound for the first logarithmic moment proves that the derivative is nonzero. The two certificates use cutoffs 96 and 128 respectively, with explicit bounds on the infinite tails. [Rank proofs](BSDFermatOddRanks.lean) · [First moment bound](BSDFermatFirstMomentBound.lean) · [Analytic certificates](BSDFermatOddMoments.lean)

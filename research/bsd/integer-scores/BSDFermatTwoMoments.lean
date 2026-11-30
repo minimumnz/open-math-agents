@@ -7,7 +7,7 @@ open MeasureTheory Set
 noncomputable section
 
 private def box := (Finset.Icc (-24:ℤ) 24) ×ˢ (Finset.Icc (-24:ℤ) 24)
-private def fast (d n : ℕ) : ℤ := jacobiSym n d * ∑ w ∈ box.filter (fun z ↦ z.1%3=1 ∧ z.2%3=0),
+def fast (d n : ℕ) : ℤ := jacobiSym n d * ∑ w ∈ box.filter (fun z ↦ z.1%3=1 ∧ z.2%3=0),
   if w.1^2-w.1*w.2+w.2^2=(n:ℤ) then w.1 else 0
 
 private theorem small_coeff (d : ℕ) {n : ℕ} (hn : n<384) : c d n=fast d n := by
@@ -28,13 +28,13 @@ private theorem small_coeff (d : ℕ) {n : ℕ} (hn : n<384) : c d n=fast d n :=
   congr 1; apply Finset.sum_congr rfl; intro w _
   split_ifs <;> tauto
 
-private theorem majorant_eq (d M : ℕ) (hM : M≤384) (q : ℚ) :
+theorem majorant_eq (d M : ℕ) (hM : M≤384) (q : ℚ) :
     majorant (c d) q M=majorant (fast d) q M := by
   unfold majorant
   apply congrArg (·+_); apply Finset.sum_congr rfl
   intro n hn; rw [small_coeff d ((Finset.mem_range.mp hn).trans_le hM)]
 
-private theorem scale_interval (d : ℕ) (l u : ℚ) (hd : 0<d) (hl : 0≤l) (hu : 0≤u)
+theorem scale_interval (d : ℕ) (l u : ℚ) (hd : 0<d) (hl : 0≤l) (hu : 0≤u)
     (h₁ : l*(26/5)*d≤2*(3.14:ℚ)) (h₂ : 2*(3.15:ℚ)≤u*(519/100)*d) :
     (l:ℝ) ≤ scale d ∧ scale d≤(u:ℝ) := by
   have hrad : Real.sqrt 27≤26/5 := (Real.sqrt_le_iff).mpr (by constructor <;> norm_num)
