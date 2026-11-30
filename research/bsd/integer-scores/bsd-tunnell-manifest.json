@@ -5719,6 +5719,54 @@
     "BSDSerreExpansion"
    ],
    "sha256": "5e541b09be8b91ae82462c0c591deed10e29c350ec7f769ab4a24590522207ee"
+  },
+  {
+   "name": "BSDBinaryHolomorphic",
+   "file": "BSDBinaryHolomorphic.lean",
+   "imports": [
+    "BSDBinaryRepresentations",
+    "BSDSerreExpansion"
+   ],
+   "sha256": "c2725181ad10d25506c0f20507493644644b07f64ec8d1c08cb1cca246486231"
+  },
+  {
+   "name": "BSDBinaryComplexFricke",
+   "file": "BSDBinaryComplexFricke.lean",
+   "imports": [
+    "BSDBinaryHolomorphic"
+   ],
+   "sha256": "b531e0bcaff6833ae8a60eb478f05c60b9313f2dfd8b26bf877095f28a589c01"
+  },
+  {
+   "name": "BSDBinaryUnipotents",
+   "file": "BSDBinaryUnipotents.lean",
+   "imports": [
+    "BSDBinaryComplexFricke",
+    "BSDLevel92Theta"
+   ],
+   "sha256": "35c40e872eedd1ffd65b2402c21b0ba2211d06842f5ca0c45d6227276b317bee"
+  },
+  {
+   "name": "BSDTheta23Fourier",
+   "file": "BSDTheta23Fourier.lean",
+   "imports": [],
+   "sha256": "5a744533c20cf4b3309f637f8814ee107b227932bf8eb47fa14048014814c806"
+  },
+  {
+   "name": "BSDTheta23Scalar",
+   "file": "BSDTheta23Scalar.lean",
+   "imports": [
+    "BSDTheta23Fourier"
+   ],
+   "sha256": "b50a19fe98eef2e49442449916751fede300945e28709eac86ab88bdbb6aff4a"
+  },
+  {
+   "name": "BSDUnaryThetaFourier",
+   "file": "BSDUnaryThetaFourier.lean",
+   "imports": [
+    "BSDWeilTheta"
+   ],
+   "sha256": "baa1852f26a99c63601aad39cf6dfe1c75a8859165576f5fc897946bef60adaa"
   }
  ],
  "audit": [
@@ -6477,7 +6525,32 @@
   "BSDSerreExpansion.expansion_derivative",
   "BSDSerreExpansion.expansion_form",
   "BSDLevel92ThetaForms.identity_of_weight_two",
-  "BSDLevel92ThetaForms.weakBSD_of_weight_two"
+  "BSDLevel92ThetaForms.weakBSD_of_weight_two",
+  "BSDBinaryHolomorphic.count_bound",
+  "BSDBinaryHolomorphic.radius",
+  "BSDBinaryHolomorphic.disk",
+  "BSDBinaryHolomorphic.holomorphic",
+  "BSDBinaryHolomorphic.hasSum",
+  "BSDBinaryHolomorphic.at_infty",
+  "BSDBinaryHolomorphic.expansion",
+  "BSDBinaryComplexFricke.differentiable",
+  "BSDBinaryComplexFricke.imaginary_axis",
+  "BSDBinaryComplexFricke.transform",
+  "BSDBinaryUnipotents.translate",
+  "BSDBinaryUnipotents.fricke",
+  "BSDBinaryUnipotents.lower_multiple",
+  "BSDBinaryUnipotents.level92",
+  "BSDTheta23Fourier.shells",
+  "BSDTheta23Fourier.quadratic_sum",
+  "BSDTheta23Fourier.shifted_sum",
+  "BSDTheta23Fourier.fourier_phase",
+  "BSDTheta23Fourier.translate_phase",
+  "BSDTheta23Scalar.gauss_sq",
+  "BSDTheta23Scalar.twist",
+  "BSDTheta23Scalar.transform_S",
+  "BSDTheta23Scalar.transform_T",
+  "BSDUnaryThetaFourier.decomposition",
+  "BSDUnaryThetaFourier.inversion"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6522,6 +6595,9 @@
   "BSDLevel92PrimeParity",
   "BSDLevel92Away",
   "BSDLevel92Hecke",
-  "BSDLevel92ThetaForms"
+  "BSDLevel92ThetaForms",
+  "BSDBinaryUnipotents",
+  "BSDTheta23Scalar",
+  "BSDUnaryThetaFourier"
  ]
 }
