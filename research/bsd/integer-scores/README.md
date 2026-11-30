@@ -480,3 +480,46 @@ respectively, followed by a geometric tail bound. Each block of ten
 coefficients has a separate kernel proof. The pinned assembly now
 includes 157 modules. [Integral estimate](BSDSteppedMellin.lean) ·
 [Finite certificates](BSDRankTwoTailCertificates.lean)
+
+## A conductor bound for the corrected Mellin reduction
+
+Suppose a rational Weierstrass curve has a positive integer level C and a
+strong self-dual weight-two functional-equation pair as in the proposed
+repair of R2. The completed Mellin transform must agree with the completed
+Hasse–Weil series on Re(s) > 3/2. Every meromorphic continuation then
+has a finite central order k satisfying
+
+    2^k < 6 C²,       k ≤ 2 + 2 ceil(log₂ C).
+
+The estimate does not assume BSD or a relation between the root number
+and the rational rank. [Conductor bound](BSDConductorOrderBound.lean) ·
+[Proposed repair by @manolosake](https://github.com/lefttosolve2/open-math-agents/pull/121256)
+
+The quadratic coefficient estimates used by the team in merged R2.H2
+give |L(5)| ≥ 1/2 and |L(9+it)| ≤ 2 for every rational Weierstrass curve.
+The gamma integral bounds |Γ(9+it)| by 8!. The functional equation and
+the Phragmén–Lindelöf principle transfer this line bound to the disk of
+radius eight centered at one. Schwarz’s lemma evaluated at five contributes
+a factor of 2⁻ᵏ for a zero of multiplicity k. [Outer values](BSDOuterValues.lean) ·
+[Strip estimate](BSDStrongStripBound.lean) · [Schwarz estimate](BSDMellinDisk.lean)
+
+For y² = x³ − n²x with squarefree n, the proposed repaired H1 holds
+unconditionally with C = 32n² for odd n and C = 16n² for even n.
+Consequently k ≤ 12 + 4 ceil(log₂ n). The estimate transfers to every
+rational curve with j = 287496 using its squarefree representative.
+[Family proof](BSDCorrectedMellinFamily.lean) · [Order bound and transfer](BSDConductorOrderBound.lean)
+
+For a corrected model with real kernel, the first nonzero real tail moment
+in the functional equation parity occurs by degree 2 + 2 ceil(log₂ C).
+Weak BSD for that curve is equivalent to the rational rank being this
+first nonzero degree. This supplies the requested one-term H4 witness
+when the arithmetic rank plus one contains the entire conductor window.
+Determining the first nonzero degree for an arbitrary rational curve
+still requires arithmetic information. [Finite moment criterion](BSDRepairedTailWindow.lean)
+
+The assembly uses the merged R2 tail-moment identity and the R2.H2
+coefficient bounds, which acknowledge @yhay81. Both inputs are taken
+from the immutable upstream snapshot already used by the build manifest.
+The separate general Fourier estimate also applies to weight-two models
+with arbitrary positive scale and linear coefficient bound.
+[Fourier estimate](BSDLogarithmicOrderBound.lean)
