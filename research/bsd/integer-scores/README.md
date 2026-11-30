@@ -449,3 +449,34 @@ The sources are [BSDRankZeroIsogenyClass.lean](BSDRankZeroIsogenyClass.lean)
 and [BSDQuarticCMPoints.lean](BSDQuarticCMPoints.lean).
 The existing `bsd-tunnell-assembly.py` command now verifies all 150 source
 modules and audits the new conclusions.
+
+
+## Rank two for the twists by 137 and 257
+
+For each of these two primes, the rational rank of y² = x³ − p²x is two
+and every Hasse–Weil continuation has order exactly two at one. Weak BSD
+also holds for the three explicit rational two-isogenous models attached to
+each prime. The proof of both equalities is in
+[BSDRankTwoPrimeExtensions.lean](BSDRankTwoPrimeExtensions.lean).
+
+The same argument gives a criterion at arbitrary positive algebraic rank
+for odd squarefree parameters congruent to 1 or 3 modulo 8. Once the
+central value vanishes, the central order is two exactly when the log-square
+Mellin moment is nonzero. A zero moment is equivalent to order at least
+four. In algebraic rank two, the rank-zero theorem above rules out a
+nonzero central value, so nonvanishing of that moment is equivalent
+to weak BSD. [General criterion](BSDRankTwoCriterion.lean)
+
+For the two explicit curves, nine distinct images of rational points under
+the square-class maps give the lower rank bound. Two-isogeny descent
+gives the matching upper bound. PARI/GP supplied candidate points for
+the finite certificates. Lean checks their equations and distinguishes
+their square classes. [Rational points and descent](BSDPrimeRankTwoWitnesses.lean)
+
+The analytic proof bounds the log-square integral below by integrating
+three steps at 21, 55 and 149. The negative terms of the theta series
+are bounded by rational arithmetic through indices 449 and 1099,
+respectively, followed by a geometric tail bound. Each block of ten
+coefficients has a separate kernel proof. The pinned assembly now
+includes 157 modules. [Integral estimate](BSDSteppedMellin.lean) ·
+[Finite certificates](BSDRankTwoTailCertificates.lean)
