@@ -458,47 +458,31 @@ theorem even_indices (r B : ℕ) :
 
 -- Multiplying a two-prime integer by a prime square introduces at most
 -- one new complementary pair. A member of every new pair is a q-power.
-theorem two_prime_step {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
-    (op : Odd p) (oq : Odd q) (e f : ℕ) :
-    midCount (p^(e+2)*q^f) ≤ midCount (p^e*q^f) + 2 := by
+private lemma spaced_step {p s : ℕ} (hp : p.Prime) (op : Odd p) (os : Odd s)
+    (apart : ∀ d : ℕ, d ∣ s → ∀ b : ℕ, b ∣ s → d < 2*b → b < 2*d → d=b) (e : ℕ) :
+    midCount (p^(e+2)*s) ≤ midCount (p^e*s)+2 := by
   classical
-  let n := p^e*q^f
-  let N := p^(e+2)*q^f
+  let n := p^e*s
+  let N := p^(e+2)*s
   let D (x : ℕ) := x.divisors.filter (fun d => x ≤ 2*d^2 ∧ d^2 < 2*x)
   let F := (D N).filter (fun d => ¬p ∣ d)
   have scale : N = p^2*n := by dsimp [N,n];rw [pow_add];ring
-  have pos : 0 < n := Nat.mul_pos (pow_pos hp.pos _) (pow_pos hq.pos _)
-  have onum : Odd N := op.pow.mul oq.pow
-  have ispow {d : ℕ} (hd : d ∈ F) : ∃ j, d=q^j := by
+  have pos : 0 < n := Nat.mul_pos (pow_pos hp.pos _) (by obtain ⟨j,hj⟩ := os;omega)
+  have onum : Odd N := op.pow.mul os
+  have dvd {d : ℕ} (hd : d ∈ F) : d ∣ s := by
     obtain ⟨mem,miss⟩ := Finset.mem_filter.mp hd
-    have dvd := (Nat.mem_divisors.mp (Finset.mem_filter.mp mem).1).1
-    have cop := (hp.coprime_iff_not_dvd.mpr miss).symm.pow_right (e+2)
-    obtain ⟨j,_,hj⟩ := (Nat.dvd_prime_pow hq).mp (cop.dvd_of_dvd_mul_left dvd)
-    exact ⟨j,hj⟩
+    have dn := (Nat.mem_divisors.mp (Finset.mem_filter.mp mem).1).1
+    exact ((hp.coprime_iff_not_dvd.mpr miss).symm.pow_right (e+2)).dvd_of_dvd_mul_left dn
   have unique : F.card ≤ 1 := by
     apply Finset.card_le_one.mpr
     intro d hd b hb
-    obtain ⟨i,di⟩ := ispow hd
-    obtain ⟨j,bj⟩ := ispow hb
     have close {u v : ℕ} (hu : u ∈ F) (hv : v ∈ F) : v < 2*u := by
       have l := (Finset.mem_filter.mp (Finset.mem_filter.mp hu).1).2.1
       have h := (Finset.mem_filter.mp (Finset.mem_filter.mp hv).1).2.2
       by_contra! bad
       have := Nat.mul_le_mul bad bad
       nlinarith
-    have apart {a b : ℕ} (lt : a < b) : 2*q^a ≤ q^b := by
-      calc
-        _ ≤ q*q^a := Nat.mul_le_mul_right _ hq.two_le
-        _ = q^(a+1) := (pow_succ' _ _).symm
-        _ ≤ _ := Nat.pow_le_pow_right hq.pos lt
-    rcases lt_trichotomy i j with h|h|h
-    · have bad := close hd hb
-      rw [di,bj] at bad
-      exact False.elim (bad.not_ge (apart h))
-    · simp [di,bj,h]
-    · have bad := close hb hd
-      rw [di,bj] at bad
-      exact False.elim (bad.not_ge (apart h))
+    exact apart d (dvd hd) b (dvd hb) (close hb hd) (close hd hb)
   have cover : D N ⊆ ((D n).image (fun a => p*a) ∪ F) ∪ F.image (fun b => N/b) := by
     intro d hd
     obtain ⟨mem,inv,prod⟩ := complement onum hd
@@ -532,6 +516,22 @@ theorem two_prime_step {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
         have b := Finset.card_image_le (s:=D n) (f:=fun a => p*a)
         have c := Finset.card_image_le (s:=F) (f:=fun b => N/b)
         omega))
+
+theorem two_prime_step {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (op : Odd p) (oq : Odd q) (e f : ℕ) :
+    midCount (p^(e+2)*q^f) ≤ midCount (p^e*q^f) + 2 := by
+  apply spaced_step hp op oq.pow
+  intro d hd b hb db bd
+  obtain ⟨i,_,rfl⟩ := (Nat.dvd_prime_pow hq).mp hd
+  obtain ⟨j,_,rfl⟩ := (Nat.dvd_prime_pow hq).mp hb
+  have apart {a b : ℕ} (lt : a < b) : 2*q^a ≤ q^b := calc
+    _ ≤ q*q^a := Nat.mul_le_mul_right _ hq.two_le
+    _ = q^(a+1) := (pow_succ' _ _).symm
+    _ ≤ _ := Nat.pow_le_pow_right hq.pos lt
+  rcases lt_trichotomy i j with h|rfl|h
+  · exact False.elim (bd.not_ge (apart h))
+  · rfl
+  · exact False.elim (db.not_ge (apart h))
 
 private lemma square_scale {p n : ℕ} (hp : p.Prime) : IsSquare (p^2*n) ↔ IsSquare n := by
   constructor
@@ -636,100 +636,381 @@ theorem least_spec {m : ℕ} (hm : 0 < m) :
     _ = _ := (mul_pow 3 5 _).symm
 
 
-private lemma base_bound {p q e f c : ℕ} (hp : 0 < p) (hq : 0 < q) (hc : 18 ≤ c)
-    (ep : c ≤ e+1) (fq : c ≤ f+1) (upper : p^e*q^f ≤ 15^(16*c+1)) : p*q ≤ 15^17 := by
-  have bound : (p*q)^(c-1) ≤ (15^17)^(c-1) := calc
+
+private lemma spaced_cofactor (f : ℕ) :
+    ∀ d : ℕ, d ∣ 11^f*25 → ∀ b : ℕ, b ∣ 11^f*25 → d < 2*b → b < 2*d → d=b := by
+  have form {d : ℕ} (hd : d ∣ 11^f*25) : ∃ j k : ℕ,
+      (k=11 ∨ k=25 ∨ k=55) ∧ 11*d = 11^j*k := by
+    obtain ⟨x,y,hx,hy,eq⟩ := exists_dvd_and_dvd_of_dvd_mul hd
+    obtain ⟨j,_,rfl⟩ := (Nat.dvd_prime_pow (by decide : Nat.Prime 11)).mp hx
+    obtain ⟨h,hl,rfl⟩ := (Nat.dvd_prime_pow (p:=5) (m:=2) (by decide)).mp hy
+    subst d
+    interval_cases h
+    · exact ⟨j,11,Or.inl rfl,by ring⟩
+    · exact ⟨j,55,Or.inr (Or.inr rfl),by ring⟩
+    · exact ⟨j+1,25,Or.inr (Or.inl rfl),by rw [pow_succ];ring⟩
+  intro d hd b hb db bd
+  obtain ⟨i,k,hk,di⟩ := form hd
+  obtain ⟨j,l,hl,bj⟩ := form hb
+  have sep {i j k l : ℕ} (h : i < j) (hk : k ≤ 55) (hl : 11 ≤ l) :
+      2*(11^i*k) ≤ 11^j*l := calc
+    _ ≤ 11^i*121 := by have := Nat.mul_le_mul_left (11^i) (show 2*k ≤ 121 by omega);nlinarith
+    _ = 11^(i+1)*11 := by rw [pow_succ];ring
+    _ ≤ _ := Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) h) hl
+  rcases lt_trichotomy i j with h|rfl|h
+  · have := sep h (show k ≤ 55 by omega) (show 11 ≤ l by omega)
+    omega
+  · have lk : l < 2*k := Nat.lt_of_mul_lt_mul_left (by
+      calc 11^i*l = 11*b := bj.symm
+           _ < 2*(11*d) := by omega
+           _ = 11^i*(2*k) := by rw [di];ring)
+    have kl : k < 2*l := Nat.lt_of_mul_lt_mul_left (by
+      calc 11^i*k = 11*d := di.symm
+           _ < 2*(11*b) := by omega
+           _ = 11^i*(2*l) := by rw [bj];ring)
+    have : k=l := by omega
+    rw [this] at di
+    omega
+  · have := sep h (show l ≤ 55 by omega) (show 11 ≤ k by omega)
+    omega
+
+theorem three_prime_interpolate {e f m : ℕ} (evenE : Even e) (hm : 3 ≤ m)
+    (bound : m ≤ midCount (3^e*(11^f*25))) (par : Odd m ↔ Odd (midCount (3^e*(11^f*25)))) :
+    ∃ i ≤ e, midCount (3^i*(11^f*25))=m := by
+  have os : Odd (11^f*25) := (by decide : Odd 11).pow.mul (by decide)
+  induction e using Nat.strong_induction_on with
+  | h e ih =>
+    by_cases eq : midCount (3^e*(11^f*25))=m
+    · exact ⟨e,le_rfl,eq⟩
+    have gap : m+2 ≤ midCount (3^e*(11^f*25)) := by simp only [Nat.odd_iff] at par;omega
+    match e with
+    | 0 =>
+      have cap := cofactor_bound (p:=11) (s:=25) (by decide) (by decide) f
+      rw [show (25:ℕ).divisors.card=3 from prime_power_card (p:=5) (by decide) 2] at cap
+      simp at gap
+      omega
+    | 1 => simp at evenE
+    | t+2 =>
+      have step := spaced_step (p:=3) (by decide) (by decide) os (spaced_cofactor f) t
+      have scale : 3^(t+2)*(11^f*25) = 3^2*(3^t*(11^f*25)) := by rw [pow_add];ring
+      have both : Odd (midCount (3^(t+2)*(11^f*25))) ↔ Odd (midCount (3^t*(11^f*25))) := by
+        rw [odd_count_iff_square ((by decide : Odd 3).pow.mul os),
+          odd_count_iff_square ((by decide : Odd 3).pow.mul os),scale,square_scale (by decide : Nat.Prime 3)]
+      obtain ⟨i,hi,ci⟩ := ih t (by omega) (by obtain ⟨j,hj⟩ := evenE; exact ⟨j-1,by omega⟩) (by omega) (par.trans both)
+      exact ⟨i,by omega,ci⟩
+
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+private lemma certified_window {N U : ℕ} (hu : 0 < U)
+    (low : 2*(U*11^32)^2 ≤ N) (high : N < 2*(U*11^33)^2) :
+    ∃ g : Fin 53 → ℕ, Function.Injective g ∧ ∀ z, ∃ i < 64, ∃ h ≤ 2, ∃ j : ℕ,
+      g z = 3^i*5^h*11^j ∧ N ≤ 2*(U*g z)^2 ∧ (U*g z)^2 < 2*N := by
+  let table : Array (ℕ × ℕ × ℕ) := #[
+    (0,0,32), (16,1,24), (32,2,16), (8,2,27), (59,0,5), (35,0,16), (51,1,8), (11,0,27),
+    (27,1,19), (43,2,11), (3,1,30), (19,2,22), (46,0,11), (62,1,3), (22,0,22), (38,1,14),
+    (54,2,6), (14,1,25), (30,2,17), (6,2,28), (57,0,6), (33,0,17), (49,1,9), (9,0,28),
+    (25,1,20), (41,2,12), (1,1,31), (17,2,23), (44,0,12), (60,1,4), (20,0,23), (36,1,15),
+    (52,2,7), (12,1,26), (28,2,18), (4,2,29), (55,0,7), (31,0,18), (47,1,10), (63,2,2),
+    (7,0,29), (23,1,21), (39,2,13), (15,2,24), (42,0,13), (58,1,5), (18,0,24), (34,1,16),
+    (50,2,8), (10,1,27), (26,2,19), (2,2,30), (53,0,8), (29,0,19), (45,1,11), (61,2,3),
+    (5,0,30), (21,1,22), (37,2,14), (13,2,25), (40,0,14), (56,1,6), (16,0,25), (32,1,17),
+    (48,2,9), (8,1,28), (24,2,20), (0,2,31), (51,0,9), (27,0,20), (43,1,12), (59,2,4),
+    (3,0,31), (19,1,23), (35,2,15), (11,2,26), (62,0,4), (38,0,15), (54,1,7), (14,0,26),
+    (30,1,18), (46,2,10), (6,1,29), (22,2,21), (49,0,10), (25,0,21), (41,1,13), (57,2,5),
+    (1,0,32), (17,1,24), (33,2,16), (9,2,27), (60,0,5), (36,0,16), (52,1,8), (12,0,27),
+    (28,1,19), (44,2,11), (4,1,30), (20,2,22), (47,0,11), (63,1,3), (23,0,22), (39,1,14),
+    (55,2,6), (15,1,25), (31,2,17), (7,2,28), (58,0,6), (34,0,17), (50,1,9), (10,0,28),
+    (26,1,20), (42,2,12), (2,1,31), (18,2,23), (45,0,12), (61,1,4), (21,0,23), (37,1,15),
+    (53,2,7), (13,1,26), (29,2,18), (5,2,29), (56,0,7), (32,0,18), (48,1,10), (8,0,29),
+    (24,1,21), (40,2,13), (0,1,32), (16,2,24), (43,0,13), (59,1,5), (19,0,24), (35,1,16),
+    (51,2,8), (11,1,27), (27,2,19), (3,2,30), (54,0,8), (30,0,19), (46,1,11), (62,2,3),
+    (6,0,30), (22,1,22), (38,2,14), (14,2,25), (41,0,14), (57,1,6), (17,0,25), (33,1,17),
+    (49,2,9), (9,1,28), (25,2,20), (1,2,31), (52,0,9), (28,0,20), (44,1,12), (60,2,4),
+    (4,0,31), (20,1,23), (36,2,15), (12,2,26), (63,0,4), (39,0,15), (55,1,7), (15,0,26),
+    (31,1,18), (47,2,10), (7,1,29), (23,2,21), (50,0,10), (26,0,21), (42,1,13), (58,2,5),
+    (2,0,32), (18,1,24), (34,2,16), (10,2,27), (61,0,5), (37,0,16), (53,1,8), (13,0,27),
+    (29,1,19), (45,2,11), (5,1,30), (21,2,22), (48,0,11), (24,0,22), (40,1,14), (56,2,6),
+    (0,0,33), (16,1,25), (32,2,17), (8,2,28), (59,0,6), (35,0,17), (51,1,9), (11,0,28),
+    (27,1,20), (43,2,12), (3,1,31), (19,2,23), (46,0,12), (62,1,4), (22,0,23), (38,1,15),
+    (54,2,7), (14,1,26), (30,2,18), (6,2,29), (57,0,7), (33,0,18), (49,1,10), (9,0,29),
+    (25,1,21), (41,2,13), (1,1,32), (17,2,24), (44,0,13), (60,1,5), (20,0,24), (36,1,16),
+    (52,2,8), (12,1,27), (28,2,19), (4,2,30), (55,0,8), (31,0,19), (47,1,11), (63,2,3),
+    (7,0,30), (23,1,22), (39,2,14), (15,2,25), (42,0,14), (58,1,6), (18,0,25), (34,1,17),
+    (50,2,9), (10,1,28), (26,2,20), (2,2,31), (53,0,9)]
+  let form (n : ℕ) := table[n]?.getD (0,0,0)
+  let weight (n : ℕ) := 3^(form n).1 * 5^(form n).2.1 * 11^(form n).2.2
+  have facts : (∀ k : Fin 245, (form k).1 < 64 ∧ (form k).2.1 ≤ 2) ∧
+      (∀ k : Fin 244, weight k < weight (k+1)) ∧
+      (∀ k : Fin 192, weight (k+53) < 2*weight k) ∧
+      weight 0 = 11^32 ∧ weight 192 = 11^33 := by
+    dsimp only [weight,form,table]
+    decide +kernel
+  obtain ⟨ranges,adjacent,gaps,first,last⟩ := facts
+  have mono : StrictMono (fun k : Fin 245 => weight k) :=
+    Fin.strictMono_iff_lt_succ.mpr adjacent
+  classical
+  let S := (Finset.range 193).filter (fun k => 2*(U*weight k)^2 ≤ N)
+  have zero : 0 ∈ S := Finset.mem_filter.mpr ⟨by decide,by rwa [first]⟩
+  let p := S.max' ⟨0,zero⟩
+  have pm := Finset.mem_filter.mp (S.max'_mem ⟨0,zero⟩)
+  change p ∈ Finset.range 193 ∧ 2*(U*weight p)^2 ≤ N at pm
+  have ph : p < 192 := by
+    have lim := Finset.mem_range.mp pm.1
+    have np : p ≠ 192 := by intro eq;have a := pm.2;rw [eq,last] at a;omega
+    omega
+  have upper : N < 2*(U*weight (p+1))^2 := by
+    by_contra! fail
+    have mem : p+1 ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),fail⟩
+    have h : p+1 ≤ p := Finset.le_max' _ _ mem
+    omega
+  let ix (z : Fin 53) : Fin 245 := ⟨p+1+z.val,by omega⟩
+  refine ⟨fun z => weight (ix z),?_,?_⟩
+  · intro x y eq
+    have h : ix x = ix y := mono.injective eq
+    have he := congrArg Fin.val h
+    dsimp only [ix] at he
+    exact Fin.ext (by omega)
+  · intro z
+    obtain ⟨li,lh⟩ := ranges (ix z)
+    refine ⟨_,li,_,lh,_,rfl,?_,?_⟩
+    · have order := mono.monotone (show (⟨p+1,by omega⟩ : Fin 245) ≤ ix z by change p+1 ≤ p+1+z.val;omega)
+      exact upper.le.trans (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left (Nat.mul_le_mul_left U order) 2))
+    · have order := mono.monotone (show ix z ≤ (⟨p+53,by omega⟩ : Fin 245) by change p+1+z.val ≤ p+53;omega)
+      have short := gaps ⟨p,ph⟩
+      have lt : U*weight (ix z) < U*(2*weight p) :=
+        Nat.mul_lt_mul_of_pos_left (lt_of_le_of_lt order short) hu
+      have sq := Nat.pow_lt_pow_left lt (by decide : 2 ≠ 0)
+      have lower := pm.2
+      nlinarith only [sq,lower]
+
+private lemma place_window {N V : ℕ} (hv : 0 < V) (start : 2*(V*11^32)^2 ≤ N) :
+    ∃ l : ℕ, 2*(V*11^l*11^32)^2 ≤ N ∧ N < 2*(V*11^l*11^33)^2 := by
+  let d := 2*(V*11^32)^2
+  have dp : 0 < d := by dsimp [d];positivity
+  let l := Nat.log 121 (N/d)
+  have ratio : 0 < N/d := (Nat.le_div_iff_mul_le dp).mpr (by simpa [d] using start)
+  have lo := (Nat.le_div_iff_mul_le dp).mp (Nat.pow_log_le_self 121 ratio.ne')
+  have hi := (Nat.div_lt_iff_lt_mul dp).mp (Nat.lt_pow_succ_log_self (by decide : 1 < 121) (N/d))
+  have square : 121^l = (11^l)^2 := by
+    rw [show (121:ℕ)=11^2 by decide,←pow_mul,←pow_mul,Nat.mul_comm]
+  change 121^l*d ≤ N at lo
+  change N < 121^(l+1)*d at hi
+  rw [pow_succ,square] at hi
+  rw [square] at lo
+  refine ⟨l,?_,?_⟩
+  · calc _ = (11^l)^2*d := by dsimp [d];ring
+         _ ≤ _ := lo
+  · calc _ < (11^l)^2*121*d := hi
+         _ = _ := by dsimp [d];ring
+
+private lemma endpoint_count (t b : ℕ) (ht : 115 ≤ t) :
+    106*t ≤ midCount (3^(128*t)*(11^(60*t+b)*25)) := by
+  classical
+  let A := (3:ℕ)^(64*t)
+  let B := (11:ℕ)^(30*t)
+  let f := 60*t+b
+  let N := 3^(128*t)*(11^f*25)
+  let D := N.divisors.filter (fun d => N ≤ 2*d^2 ∧ d^2 < 2*N)
+  have eA : 3^(128*t) = A^2 := by dsimp [A];rw [←pow_mul];congr 1;omega
+  have eB : 11^f = B^2*11^b := by dsimp [B,f];rw [pow_add,←pow_mul];congr 2;omega
+  have am : A*11^32 ≤ B := calc
+    _ ≤ A*5^t := Nat.mul_le_mul_left A (le_trans (by decide : 11^32 ≤ 5^115)
+      (Nat.pow_le_pow_right (by decide) ht))
+    _ = (3^64*5)^t := by change 3^(64*t)*5^t = (3^64*5)^t;rw [mul_pow,pow_mul]
+    _ ≤ (11^30)^t := Nat.pow_le_pow_left (by decide) _
+    _ = B := (pow_mul _ _ _).symm
+  have ab : A ≤ B := (show A ≤ A*11^32 from Nat.le_mul_of_pos_right _ (by positivity)).trans am
+  have powcap : 3^(128*t) ≤ 11^f := by
+    rw [eA,eB]
+    exact (Nat.pow_le_pow_left ab 2).trans (Nat.le_mul_of_pos_right _ (by positivity))
+  have positive : 0 < N := by dsimp [N];positivity
+  have slab (k : Fin (2*t)) : ∃ g : Fin 53 → ℕ, Function.Injective g ∧
+      ∀ z, g z ∈ D ∧ 64*k.val ≤ (g z).factorization 3 ∧ (g z).factorization 3 < 64*(k.val+1) := by
+    let V := (3:ℕ)^(64*k.val)
+    have vp : 0 < V := by dsimp [V];positivity
+    have va : V ≤ A^2 := eA ▸ (Nat.pow_le_pow_right (by decide) (by have := k.isLt;omega) : V ≤ 3^(128*t))
+    have size : V*11^32 ≤ A*B := calc
+      _ ≤ A^2*11^32 := Nat.mul_le_mul_right _ va
+      _ = A*(A*11^32) := by ring
+      _ ≤ A*B := Nat.mul_le_mul_left _ am
+    have start : 2*(V*11^32)^2 ≤ N := calc
+      _ ≤ 2*(A*B)^2 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left size 2)
+      _ ≤ 3^(128*t)*(11^f*25) := by
+        rw [eA,eB,mul_pow]
+        have pos := pow_pos (by decide : 0 < 11) b
+        have := Nat.mul_le_mul_left (A^2*B^2) (show 2 ≤ 11^b*25 by omega)
+        nlinarith only [this]
+    obtain ⟨l,lo,hi⟩ := place_window vp start
+    let U := V*11^l
+    have up : 0 < U := Nat.mul_pos vp (pow_pos (by decide) _)
+    obtain ⟨w,inj,ws⟩ := certified_window up lo hi
+    refine ⟨fun z => U*w z,fun _ _ eq => inj (Nat.eq_of_mul_eq_mul_left up eq),?_⟩
+    intro z
+    obtain ⟨i,ii,h,hh,j,eq,lower,upper⟩ := ws z
+    have form : U*w z = 3^(64*k.val+i)*5^h*11^(l+j) := by
+      dsimp [U,V];rw [eq,pow_add,pow_add];ring
+    have jbound : l+j ≤ f := by
+      by_contra! bad
+      have above : 11^(f+1) ≤ U*w z := calc
+        _ ≤ 11^(l+j) := Nat.pow_le_pow_right (by decide) bad
+        _ ≤ _ := by rw [form];apply Nat.le_mul_of_pos_left;positivity
+      have squeeze := (Nat.pow_le_pow_left above 2).trans_lt upper
+      change (11^(f+1))^2 < 2*(3^(128*t)*(11^f*25)) at squeeze
+      rw [pow_succ 11 f] at squeeze
+      have cap := Nat.mul_le_mul_right (11^f*25) powcap
+      nlinarith only [squeeze,cap,sq_nonneg (11^f : ℕ)]
+    have ibound : 64*k.val+i ≤ 128*t := by have := k.isLt;omega
+    have dvd : U*w z ∣ N := by
+      rw [form];dsimp [N]
+      rw [show (25:ℕ)=5^2 by decide,Nat.mul_comm (11^f) (5^2),←Nat.mul_assoc]
+      exact Nat.mul_dvd_mul (Nat.mul_dvd_mul (pow_dvd_pow _ ibound) (pow_dvd_pow _ hh)) (pow_dvd_pow _ jbound)
+    have ord : (U*w z).factorization 3 = 64*k.val+i := by
+      rw [form,Nat.factorization_mul (by positivity) (by positivity),
+        Nat.factorization_mul (by positivity) (by positivity)]
+      simp [Nat.factorization_pow, (by decide : Nat.Prime 3).factorization,
+        (by decide : Nat.Prime 5).factorization,(by decide : Nat.Prime 11).factorization]
+    exact ⟨Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨dvd,positive.ne'⟩,lower,upper⟩,by change 64*k.val ≤ (U*w z).factorization 3;omega,
+      by change (U*w z).factorization 3 < 64*(k.val+1);omega⟩
+  choose g inj spec using slab
+  let map (p : Fin (2*t) × Fin 53) := g p.1 p.2
+  have mono : Function.Injective map := by
+    rintro ⟨k,z⟩ ⟨k',z'⟩ eq
+    change g k z = g k' z' at eq
+    have a := (spec k z).2
+    have b := (spec k' z').2
+    rw [eq] at a
+    have e : k=k' := Fin.ext (by omega)
+    subst k'
+    exact Prod.ext rfl (inj k eq)
+  have count := Finset.card_le_card_of_injOn (s:=Finset.univ) (t:=D) map
+    (fun p _ => (spec p.1 p.2).1) mono.injOn
+  simpa [midCount,D,N,f,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] using count
+
+
+private lemma endpoint_size (t : ℕ) (ht : 115 ≤ t) :
+    275*(3^64*11^30)^(2*t) < 15^(106*(t-1)) := by
+  induction t, ht using Nat.le_induction with
+  | base => decide +kernel
+  | succ t ht ih =>
+    have c : (3^64*11^30)^2 ≤ (15:ℕ)^106 := by decide
+    have op : 0 < (3^64*11^30:ℕ)^2 := by positivity
+    calc
+      _ = (275*(3^64*11^30)^(2*t))*(3^64*11^30)^2 := by rw [Nat.mul_succ,pow_add];ring
+      _ < 15^(106*(t-1))*(3^64*11^30)^2 := Nat.mul_lt_mul_of_pos_right ih op
+      _ ≤ 15^(106*(t-1))*15^106 := Nat.mul_le_mul_left _ c
+      _ = _ := by rw [←pow_add];congr 1;omega
+
+theorem three_prime_witness {m : ℕ} (hm : 12085 ≤ m) :
+    ∃ n : ℕ, Odd n ∧ midCount n=m ∧ n < 15^(m-1) := by
+  let t := (m+105)/106
+  let b := if Odd m then 0 else 1
+  let f := 60*t+b
+  let x := 5*(3^64*11^30)^t
+  let N := 3^(128*t)*(11^f*25)
+  have ht : 115 ≤ t := by dsimp [t];omega
+  have ep : N = x^2*11^b := by
+    dsimp only [N,x,f]
+    rw [pow_add,mul_pow 5,mul_pow (3^64),mul_pow ((3^64)^t),←pow_mul (3^64),←pow_mul (11^30),
+      ←pow_mul 3,←pow_mul 11]
+    rw [show 64*(t*2)=128*t by omega,show 30*(t*2)=60*t by omega]
+    ring
+  have oddN : Odd N := (by decide : Odd 3).pow.mul ((by decide : Odd 11).pow.mul (by decide))
+  have ox : Odd x := (by decide : Odd 5).mul (((by decide : Odd 3).pow.mul (by decide : Odd 11).pow).pow)
+  have par : Odd m ↔ Odd (midCount N) := by
+    rw [odd_count_iff_square oddN,ep]
+    by_cases om : Odd m
+    · rw [show b=0 from if_pos om,pow_zero,mul_one]
+      exact iff_of_true om ⟨x,pow_two _⟩
+    · rw [show b=1 from if_neg om,pow_one]
+      apply iff_of_false om
+      rintro ⟨z,eq⟩
+      obtain ⟨v,hv⟩ := ox
+      have xx : x^2%4=1 := by rw [hv];ring_nf;omega
+      have red := congrArg (fun n : ℕ => n%4) eq
+      change (x^2*11)%4=(z*z)%4 at red
+      rw [Nat.mul_mod,xx,Nat.mul_mod z] at red
+      have rz := Nat.mod_lt z (by decide : 0 < 4)
+      interval_cases z%4 <;> contradiction
+  have count : m ≤ midCount N := le_trans (by dsimp [t];omega : m ≤ 106*t) (endpoint_count t b ht)
+  obtain ⟨i,ie,ci⟩ := three_prime_interpolate (e:=128*t) (f:=f) (by exact ⟨64*t,by omega⟩)
+    (by omega) count par
+  refine ⟨3^i*(11^f*25),(by decide : Odd 3).pow.mul ((by decide : Odd 11).pow.mul (by decide)),ci,?_⟩
+  have bl : 11^b ≤ 11 := by dsimp [b];split <;> decide
+  calc
+    _ ≤ N := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) ie)
+    _ ≤ 275*(3^64*11^30)^(2*t) := by
+      rw [ep];dsimp only [x];rw [mul_pow,←pow_mul]
+      have aux := Nat.mul_le_mul_left (25*(3^64*11^30)^(t*2)) bl
+      rw [Nat.mul_comm 2 t]
+      nlinarith only [aux]
+    _ < 15^(106*(t-1)) := endpoint_size t ht
+    _ ≤ _ := Nat.pow_le_pow_right (by decide) (by dsimp [t];omega)
+
+theorem eventual_three_primes {m : ℕ} (hm : 12085 ≤ m) : 3 ≤ (a m).primeFactors.card := by
+  obtain ⟨od,cm,_⟩ := least_spec (m:=m) (by omega)
+  obtain ⟨y,oy,cy,small⟩ := three_prime_witness hm
+  have least : a m ≤ y := Nat.sInf_le (s:={z : ℕ | Odd z ∧ midCount z=m}) ⟨oy,cy⟩
+  by_contra! few
+  obtain ⟨p,q,e,f,hp,hq,pq,eq,ep,fq⟩ := small_support
+    (by obtain ⟨j,hj⟩ := od;omega : 0 < a m) (by omega : 2 ≤ midCount (a m)) few
+  have ex : 1 ≤ e := by omega
+  have fx : 1 ≤ f := by omega
+  have nod : ¬2 ∣ a m := by obtain ⟨j,hj⟩ := od;omega
+  have p2 : p ≠ 2 := by rintro rfl;apply nod;rw [eq];exact dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
+  have q2 : q ≠ 2 := by rintro rfl;apply nod;rw [eq];exact dvd_mul_of_dvd_right (dvd_pow_self _ (by omega)) _
+  have lo {p : ℕ} (hp : p.Prime) (ht : p ≠ 2) : p=3 ∨ 5 ≤ p := by
+    have two := hp.two_le
+    have four : p ≠ 4 := by rintro rfl;exact (by decide : ¬Nat.Prime 4) hp
+    omega
+  have prod : 15 ≤ p*q := by
+    rcases lo hp p2 with rfl|a <;> rcases lo hq q2 with rfl|b <;> first | contradiction | nlinarith
+  have lower : 15^(m-1) ≤ a m := calc
+    _ ≤ (p*q)^(m-1) := Nat.pow_le_pow_left prod _
     _ = _ := mul_pow p q _
-    _ ≤ p^e*q^f := Nat.mul_le_mul (Nat.pow_le_pow_right hp (by omega))
-      (Nat.pow_le_pow_right hq (by omega))
-    _ ≤ _ := upper
-    _ ≤ 15^(17*(c-1)) := Nat.pow_le_pow_right (by decide) (by omega)
-    _ = _ := pow_mul 15 17 (c-1)
-  by_contra! bad
-  have h := Nat.pow_lt_pow_left bad (show c-1 ≠ 0 by omega)
+    _ ≤ p^e*q^f := Nat.mul_le_mul (Nat.pow_le_pow_right hp.pos (by omega))
+      (Nat.pow_le_pow_right hq.pos (by omega))
+    _ = _ := eq.symm
   omega
 
--- Compare counts of the same parity, keeping square and nonsquare witnesses
--- separate. Each parity class has arbitrarily late indices with large support.
-def H1 : Prop := ∃ B : ℕ, ∀ m : ℕ, B ≤ m →
-  3 ≤ (a m).primeFactors.card → ∀ p q e f : ℕ,
-  p.Prime → q.Prime → p ≠ q → p*q ≤ 15^17 → Odd (p ^ e * q ^ f) →
-  p ^ e * q ^ f ≤ 15^(16*(m+2)+1) →
-  midCount (p ^ e * q ^ f) = m + 2 → m + 1 ≤ e → m + 1 ≤ f →
-  ∃ y < p ^ e * q ^ f, Odd y ∧ midCount y = m + 2
 
--- In the remaining case every prime-power cofactor has enough divisors.
--- Every full prime power exceeding twice its cofactor has already been removed.
-def H2 : Prop := ∀ i : ℕ, ∃ B : ℕ, ∀ n : ℕ,
-  Odd n → 3 ≤ n.primeFactors.card → B ≤ midCount n → n ≤ 15^(16*midCount n+1) →
-  (∀ p e s : ℕ, p.Prime → 0 < e → n = p ^ e * s →
-    p ^ e ≤ 2 * s ∧ midCount n ≤ s.divisors.card) →
-  ¬ Nat.nth Nat.Prime (i + 1) ∣ n →
+-- The remaining sparse candidates have exactly three distinct prime factors.
+def H1 : Prop := ∃ B : ℕ, ∀ n : ℕ, Odd n → n.primeFactors.card = 3 → B ≤ midCount n →
+  n < 15^(midCount n-1) → (∀ p e s : ℕ, p.Prime → 0 < e → n = p^e*s →
+    p^e ≤ 2*s ∧ midCount n ≤ s.divisors.card) →
+  ∃ y < n, Odd y ∧ midCount y = midCount n
+
+-- In the larger-support case, all smaller prescribed odd primes already divide n.
+def H2 : Prop := ∀ i : ℕ, ∃ B : ℕ, ∀ n : ℕ, Odd n → 4 ≤ n.primeFactors.card →
+  B ≤ midCount n → n < 15^(midCount n-1) →
+  (∀ p e s : ℕ, p.Prime → 0 < e → n = p^e*s → p^e ≤ 2*s ∧ midCount n ≤ s.divisors.card) →
+  (∀ j < i, Nat.nth Nat.Prime (j+1) ∣ n) → ¬ Nat.nth Nat.Prime (i+1) ∣ n →
   ∃ y < n, Odd y ∧ midCount y = midCount n
 
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a354385.main := by
-  intro h₁ h₂ k
-  obtain ⟨b₁,replace⟩ := h₁
-  let Good (m : ℕ) := 3 ≤ (a m).primeFactors.card
-  have advance (m : ℕ) (hm : max 18 b₁ ≤ m) (previous : Good m) : Good (m+2) := by
-    change 3 ≤ (a (m+2)).primeFactors.card
-    by_contra! few
-    let n := a (m+2)
-    obtain ⟨od,cm,cap⟩ := least_spec (m:=m+2) (by omega)
-    change Odd n at od
-    change midCount n = m+2 at cm
-    obtain ⟨p,q,e,f,hp,hq,pq,eq,left,right⟩ := small_support
-      (by obtain ⟨t,ht⟩ := od; omega : 0 < n) (by omega : 2 ≤ midCount n) few
-    have eqc : midCount (p ^ e * q ^ f) = m+2 := eq ▸ cm
-    have bounded : p^e*q^f ≤ 15^(16*(m+2)+1) := eq ▸ cap
-    have bases := base_bound hp.pos hq.pos (c:=m+2) (by omega) (by omega) (by omega) bounded
-    obtain ⟨y,lt,oy,ey⟩ := replace m (by omega) previous p q e f hp hq pq bases (eq ▸ od) bounded
-      eqc (by omega) (by omega)
-    have le : n ≤ y := Nat.sInf_le (s:={z : ℕ | Odd z ∧ midCount z = m+2}) ⟨oy,ey⟩
-    omega
-  have ray (x : ℕ) (hbase : max 18 b₁ ≤ x) (good : Good x) (j : ℕ) : Good (x+2*j) := by
-    induction j with
-    | zero => simpa using good
-    | succ j ih =>
-      have step := advance (x+2*j) (by omega) ih
-      simpa only [Nat.mul_succ,Nat.add_assoc] using step
-  obtain ⟨ev,be,evenEv,manyEv⟩ := even_indices 2 (max 18 b₁)
-  obtain ⟨od,bo,oddOd,manyOd⟩ := odd_indices 2 (max 18 b₁)
-  let seed := max ev od
-  have seed_ge : max 18 b₁ ≤ seed := le_trans be (le_max_left _ _)
-  have wide (m : ℕ) (bound : seed ≤ m) : Good m := by
-    change max ev od ≤ m at bound
-    rcases Nat.even_or_odd m with em|om
-    · obtain ⟨t,et⟩ := em
-      obtain ⟨j,ej⟩ := evenEv
-      have eq : m = ev+2*((m-ev)/2) := by omega
-      simpa only [←eq] using ray ev (by omega) manyEv ((m-ev)/2)
-    · obtain ⟨t,ot⟩ := om
-      obtain ⟨j,oj⟩ := oddOd
-      have eq : m = od+2*((m-od)/2) := by omega
-      simpa only [←eq] using ray od (by omega) manyOd ((m-od)/2)
-  have eventual_prime (i : ℕ) :
-      ∃ N : ℕ, ∀ m ≥ N, Nat.nth Nat.Prime (i+1) ∣ a m := by
-    obtain ⟨b₂,hlarge⟩ := h₂ i
-    refine ⟨max seed b₂,?_⟩
-    intro m bound
-    by_contra missing
-    obtain ⟨od,cm,cap⟩ := least_spec (m:=m) (by omega)
-    have least (y : ℕ) (oy : Odd y) (eq : midCount y = midCount (a m)) : a m ≤ y :=
-      Nat.sInf_le (s:={z : ℕ | Odd z ∧ midCount z = m}) ⟨oy,eq.trans cm⟩
-    have many : 2 ≤ midCount (a m) := by omega
-    obtain ⟨y,lt,oy,ey⟩ := hlarge (a m) od (wide m (by omega))
-      (by omega) (by rwa [cm]) (fun _ _ _ => minimal_restriction od many least) missing
-    exact lt.not_ge (least y oy ey)
+  rintro ⟨B,triples⟩ extend k
   induction k with
   | zero => exact ⟨1,by decide,fun _ _ i hi => by omega⟩
   | succ k ih =>
-    obtain ⟨a₀,ha,prev⟩ := ih
-    obtain ⟨b,step⟩ := eventual_prime k
-    refine ⟨max a₀ b,by omega,?_⟩
+    obtain ⟨a₀,_,prev⟩ := ih
+    obtain ⟨b,step⟩ := extend k
+    refine ⟨max 12085 (max a₀ (max B b)),by omega,?_⟩
     intro m hm i hi
-    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with less|rfl
-    · exact prev m (by omega) i less
-    · exact step m (by omega)
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with smaller|rfl
+    · exact prev m (by omega) i smaller
+    by_contra missing
+    obtain ⟨od,cm,_⟩ := least_spec (m:=m) (by omega)
+    have least (y : ℕ) (oy : Odd y) (eq : midCount y = midCount (a m)) : a m ≤ y :=
+      Nat.sInf_le (s:={z : ℕ | Odd z ∧ midCount z=m}) ⟨oy,eq.trans cm⟩
+    obtain ⟨w,ow,cw,size⟩ := three_prime_witness (m:=m) (by omega)
+    have cap : a m < 15^(midCount (a m)-1) := by
+      rw [cm];exact (least w ow (cw.trans cm.symm)).trans_lt size
+    have restrict := fun p e s => @minimal_restriction (a m) od (by omega) least p e s
+    have three := eventual_three_primes (m:=m) (by omega)
+    by_cases equal : (a m).primeFactors.card = 3
+    · obtain ⟨y,lt,oy,ey⟩ := triples (a m) od equal (by omega) cap restrict
+      exact lt.not_ge (least y oy ey)
+    · obtain ⟨y,lt,oy,ey⟩ := step (a m) od (by omega) (by omega) cap restrict (prev m (by omega)) missing
+      exact lt.not_ge (least y oy ey)
 
 end OMA.R_oeis_a354385_R1

@@ -26,11 +26,11 @@ Suppose m ≥ 2 and n = a(m). For every factorization n = pᵉs with p prime and
 - pᵉ ≤ 2s. If pᵉ > 2s then both members of every middle divisor pair contain p. For e ≥ 2, dividing each member by p gives a bijection with the middle divisors of n/p², contradicting minimality. For e = 1 there are no middle divisors.
 - m ≤ τ(s), where τ counts positive divisors. Each middle divisor can be written pʲu with u dividing s. At most one power of p above each such u lies in the middle interval.
 
-An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. For m ≥ 18, a two-prime minimum also satisfies pq ≤ 15¹⁷, since (pq)^(m−1) ≤ a(m) ≤ 15^(16m+1) ≤ (15¹⁷)^(m−1). The open two-prime replacement step compares indices differing by two, so it can treat square and nonsquare witnesses independently.
+An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. For m ≥ 18, a two-prime minimum also satisfies pq ≤ 15¹⁷, since (pq)^(m−1) ≤ a(m) ≤ 15^(16m+1) ≤ (15¹⁷)^(m−1). The sharper size comparison below excludes every two-prime minimum for m ≥ 4.
 
-## Eventual exclusion of two-prime minima
+## Complete classification for fewer than three distinct prime factors
 
-For m ≥ 12085, a three-prime family realizes m below 15^(m−1), the lower bound for all odd integers with two distinct prime factors and that many middle divisors. An elementary proof uses an exactly checked finite covering by 192 rational points. Formalization in Lean is pending. [Proof](three-primes.md) · [Certificate](two_prime_bound.py)
+The only positive indices whose minima have fewer than three distinct prime factors are 1, 2 and 3. Their values are 1, 15 and 1225. Lean proves the infinite range m ≥ 12085 using a uniform covering by 192 rational points. An exact integer certificate proves the finite range and checks the exceptions. [Proof](three-primes.md) · [Lean source](../../reductions/oeis-a354385.R1.lean) · [Finite verifier](verify_small_support.py)
 
 ## Computed values
 
