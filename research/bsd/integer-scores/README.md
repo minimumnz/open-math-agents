@@ -124,3 +124,14 @@ Let p and q be any distinct primes congruent to 3 modulo 8 and let n = pq. For t
 Write β(r) for the value at a rational cusp of the Fourier primitive divided by its positive real period, and U(r) for its integral real part. When k n − 32ab = 1, β(a/n) = β(b/n). If n is 1 modulo 8, then U(a/n) is 1 modulo 4. When a = b, the stronger congruence 2U(a/n) ≡ n + 1 modulo 16 follows by factoring a symmetric determinant-one matrix. The finite action of the generators on the periods is checked by the Lean kernel. [Matrix generation and factorization](BSDPeriodMatrices.lean). [Action on cusps](BSDCuspAction.lean). [Residue calculation](BSDPeriodResidues.lean). [Exact period congruences](BSDReflectedCusps.lean).
 
 For x and y ranging over nonzero quadratic residues modulo p and q respectively, the sum of U(x/p − y/q) is 5 modulo 8. An involution pairs all terms except one, whose contribution is determined by the stronger congruence. The Hecke relation at both primes then gives the full double Legendre-character sum of U(x/p + y/q) as 16 modulo 32. Applying the finite Birch identity twice to the actual Fourier primitive gives central nonvanishing. Two-isogeny descent rules out the remaining nontorsion square classes. The prior single-prime Fourier and descent infrastructure is due to rorcores and the group. The ranks agree with the independent prime-pair descent reported by mallison10. [Quadrant sum](BSDSemiprimeCuspSum.lean). [Hecke distribution](BSDHeckeCusps.lean). [Signed sum](BSDSemiprimeCharacters.lean). [Double Birch identity](BSDDoubleBirch.lean). [Dual descent](BSDSemiprimeDual.lean).
+
+### Exact central-value test for every squarefree parameter
+
+For the congruent-number curve of a squarefree positive integer `n`,
+`BSDCentralValueAlgorithm.correct_order` proves that `orderZero n = true` exactly
+when a given Hasse–Weil meromorphic continuation has order zero at one. The test
+uses Gaussian integers, Euclidean division, and finite character sums. Odd twists
+start at cusp zero and even positive-sign twists at cusp one eighth. The analytic
+identities are `odd_identity` and `even_identity`. The negative-sign classes use
+the team's root-number parity theorem. The analytic result alone does not
+determine the rational rank. See the BSD team board notes #630190 and #632103.

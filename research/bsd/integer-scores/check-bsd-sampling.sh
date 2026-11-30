@@ -101,7 +101,7 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary BSDPeriodMatrices BSDCuspAction BSDPeriodResidues BSDReflectedCusps BSDPrimeQuadrants BSDSemiprimeCuspSum BSDHeckeCusps BSDCharacterQuadrants BSDSemiprimeCharacters BSDDoubleBirch BSDSemiprimeCentral BSDSemiprimeDual BSDSemiprimeRank BSDSemiprimeModels; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary BSDPeriodMatrices BSDCuspAction BSDPeriodResidues BSDReflectedCusps BSDPrimeQuadrants BSDSemiprimeCuspSum BSDHeckeCusps BSDCharacterQuadrants BSDSemiprimeCharacters BSDDoubleBirch BSDSemiprimeCentral BSDSemiprimeDual BSDSemiprimeRank BSDSemiprimeModels BSDEighthTranslate BSDCuspEvaluator BSDIteratedBirch BSDEvenTwistMellin BSDCentralValueAlgorithm; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
@@ -133,6 +133,7 @@ import BSDPrimePairTernary
 import BSDSemiprimeCentral
 import BSDSemiprimeDual
 import BSDSemiprimeModels
+import BSDCentralValueAlgorithm
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -317,5 +318,17 @@ import BSDSemiprimeModels
 #print axioms BSDSemiprimeModels.weakBSD
 #print axioms BSDSemiprimeModels.four_models
 #print axioms BSDSemiprimeModels.infinite_multiples
+#print axioms BSDEighthTranslate.translate
+#print axioms BSDCuspEvaluator.pair_correct
+#print axioms BSDCuspEvaluator.correct
+#print axioms BSDIteratedBirch.weight_eq
+#print axioms BSDIteratedBirch.birch_list
+#print axioms BSDEvenTwistMellin.central
+#print axioms BSDEvenTwistMellin.continuation
+#print axioms BSDCentralValueAlgorithm.radial
+#print axioms BSDCentralValueAlgorithm.odd_identity
+#print axioms BSDCentralValueAlgorithm.even_identity
+#print axioms BSDCentralValueAlgorithm.correct_order
+#print axioms BSDCentralValueAlgorithm.weakBSD_of_rank_zero
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
