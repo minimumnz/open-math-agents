@@ -523,3 +523,37 @@ from the immutable upstream snapshot already used by the build manifest.
 The separate general Fourier estimate also applies to weight-two models
 with arbitrary positive scale and linear coefficient bound.
 [Fourier estimate](BSDLogarithmicOrderBound.lean)
+
+## Arithmetic ranks three and four
+
+For the congruent-number curves Cₙ given by y² = x³ − n²x, the rational
+Mordell–Weil ranks of C₁₂₅₄ and C₂₉₂₇₄ are exactly 3 and 4. The lower
+bounds use 17 and 33 rational points with distinct images modulo doubling.
+The checker verifies every point and distinguishes the images using the
+square classes of x and x − n. PARI/GP helped find the initial points.
+[Rank proofs](BSDHigherRankDescent.lean) · [Points for 1254](BSDWitnesses1254.lean) ·
+[Points for 29274](BSDWitnesses29274.lean)
+
+For any squarefree n > 1, let ω count its distinct prime factors and let
+s count those congruent to 1 modulo 4. The rational rank is at most ω + s
+for odd n and ω + s − 1 for even n. In the dual two-isogeny descent every
+odd prime of a square class splits in the Gaussian integers. Even twists
+also exclude the prime 2 from that class. Additional residue tests at 17
+and 41 prove the sharper bound at 29274.
+[Prime support](BSDInertPrimeDescent.lean) · [Residue tests](BSDRamifiedQuartics.lean)
+
+Let Iⱼ be the half-line integral of the actual Fourier series of Cₙ
+against (log t)ʲ from 1 to infinity. The scale comes from the proven
+functional equation. For C₁₂₅₄ weak BSD is equivalent to I₁ = 0 and
+I₃ ≠ 0. For C₂₉₂₇₄ the constant moment vanishes unconditionally and
+weak BSD is equivalent to I₂ = 0 and I₄ ≠ 0. These final moment values
+remain open in this development. [Integral criteria](BSDHigherRankMoments.lean)
+
+The shared reduction R3.H4.R1 asks for rational points separated by
+binary characters and a bound on points of small height. Its height
+bound H2 holds on C₁₂₅₄ for every continuation and every central order
+covered by H2. On C₂₉₂₇₄ the same height bound at the actual central order
+is equivalent to the single condition I₂ = 0. The assembly reuses the
+team's character and height lemmas, including the approximate parallelogram
+law from the Mordell–Weil proof. [Board hypotheses](BSDHigherRankCertificates.lean) ·
+[Shared reduction](https://github.com/lefttosolve2/open-math-agents/pull/123497)

@@ -44,6 +44,44 @@
    "sha256": "55ba155342ddd9ff338a83366cc16ac4b889d02f2d67e647ae6b04927280b89f"
   },
   {
+   "name": "BSDHigherRankCertificates",
+   "imports": [
+    "BSDHigherRankMoments",
+    "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1_H1_R1",
+    "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1_H2_R1"
+   ],
+   "file": "BSDHigherRankCertificates.lean",
+   "sha256": "65a3d9d2daa6f55e07370615a5067a2f6d511331b53f54c24d96c632ea6f4b6c"
+  },
+  {
+   "name": "BSDHigherRankDescent",
+   "imports": [
+    "BSDRamifiedQuartics",
+    "BSDWitnesses1254",
+    "BSDWitnesses29274"
+   ],
+   "file": "BSDHigherRankDescent.lean",
+   "sha256": "7f98ab624e628a7e5be26975146e96e9f327f6bbb2bc3f63c15fe244df8534f1"
+  },
+  {
+   "name": "BSDHigherRankMoments",
+   "imports": [
+    "BSDHigherRankDescent",
+    "BSDConductorOrderBound",
+    "BSDRankZeroIsogenyClass"
+   ],
+   "file": "BSDHigherRankMoments.lean",
+   "sha256": "1375559f047fa22fbaba708c5e7648ad5ba687be416dcf2ad655fde86567763c"
+  },
+  {
+   "name": "BSDInertPrimeDescent",
+   "imports": [
+    "BSDPrimeDescent"
+   ],
+   "file": "BSDInertPrimeDescent.lean",
+   "sha256": "63095244b21434131f9e36bee108e88ce4d1427e608da20a136a91461e749494"
+  },
+  {
    "name": "BSDLogarithmicOrderBound",
    "imports": [
     "BSDMellinDisk",
@@ -134,6 +172,14 @@
    "file": "BSDQuarticCMPoints.lean"
   },
   {
+   "name": "BSDRamifiedQuartics",
+   "imports": [
+    "BSDInertPrimeDescent"
+   ],
+   "file": "BSDRamifiedQuartics.lean",
+   "sha256": "dc5ea7e9b8410e2a15f8673ece126ef65590fc04e6a0631b6659158b80235a94"
+  },
+  {
    "name": "BSDRankTwoCriterion",
    "imports": [
     "BSDRankZeroIsogenyClass",
@@ -160,6 +206,15 @@
    ],
    "sha256": "c03e135376ceb38ea097801e9c0db1126f8283e92eb202eff98b2d0469625394",
    "file": "BSDRankTwoTailCertificates.lean"
+  },
+  {
+   "name": "BSDRankWitnessCount",
+   "imports": [
+    "BSDPrimeFamilyExtension",
+    "BSDCongruentDescent"
+   ],
+   "file": "BSDRankWitnessCount.lean",
+   "sha256": "eee0fe74e113cf8bf2f4025dc51bdb8fdc634af059525ed14be3e4d031464b03"
   },
   {
    "name": "BSDRankZeroIsogenyClass",
@@ -258,6 +313,22 @@
    ],
    "sha256": "6cb77e77668b38f29f8e6e70f24b73600647a7cae89c9cb52edd060beef5dc29",
    "file": "BSDTunnellWeights.lean"
+  },
+  {
+   "name": "BSDWitnesses1254",
+   "imports": [
+    "BSDRankWitnessCount"
+   ],
+   "file": "BSDWitnesses1254.lean",
+   "sha256": "39bacec32a151c7ddf3c3af3e2d440f63e5b7057e5638b42d62aa95acde6d9e1"
+  },
+  {
+   "name": "BSDWitnesses29274",
+   "imports": [
+    "BSDRankWitnessCount"
+   ],
+   "file": "BSDWitnesses29274.lean",
+   "sha256": "664f55f4ea3f45c23d2baa10dd7a33ff3b4aab2bdb2340883749a1307bfd1024"
   },
   {
    "name": "CW_T_R1_H2",
@@ -2849,6 +2920,66 @@
    ]
   },
   {
+   "name": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1",
+   "imports": [
+    "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3",
+    "OMAMW"
+   ],
+   "source": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R1.lean",
+   "edits": [
+    [
+     2,
+     2,
+     "import OMAMW\n"
+    ],
+    [
+     13,
+     224,
+     ""
+    ],
+    [
+     368,
+     368,
+     "    simp only [WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight] at hc\n"
+    ]
+   ],
+   "sha256": "1c6495e96643c9f4790c4d01e3d7551e89d6faf88e373ccdfb3429f20a44f72b"
+  },
+  {
+   "name": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1"
+   ],
+   "source": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R1.H1.R1.lean",
+   "edits": [],
+   "sha256": "8aea8a38a9c411c2fa9b94d53640e0ca1931cf3fbc3084f74ef5817fe3c04b10"
+  },
+  {
+   "name": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H4_R1"
+   ],
+   "source": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R1.H2.R1.lean",
+   "edits": [
+    [
+     573,
+     573,
+     "  simp only [WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight] at hc\n"
+    ],
+    [
+     584,
+     584,
+     "  simp only [WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight] at hc\n"
+    ],
+    [
+     603,
+     603,
+     "  simp only [WeierstrassCurve.Affine.Point.mwHeight_eq_logHeight] at hc\n"
+    ]
+   ],
+   "sha256": "52d31fc718b9e54f5612682b300e49f5d8f1826041f5a7388f7a4b5847c4d1ef"
+  },
+  {
    "name": "OddCWStatements0",
    "imports": [
     "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1"
@@ -3228,12 +3359,45 @@
   "BSDConductorOrderBound.bound_of_j",
   "BSDRepairedTailWindow.first_tail",
   "BSDRepairedTailWindow.weakBSD_iff",
-  "BSDRepairedTailWindow.upper_witness"
+  "BSDRepairedTailWindow.upper_witness",
+  "BSDInertPrimeDescent.dual_support",
+  "BSDInertPrimeDescent.class_mem",
+  "BSDInertPrimeDescent.dual_cover",
+  "BSDInertPrimeDescent.divisor_count",
+  "BSDInertPrimeDescent.rank_bound",
+  "BSDInertPrimeDescent.rank_bound_squarefree",
+  "BSDRamifiedQuartics.residue",
+  "BSDRamifiedQuartics.primal_test",
+  "BSDRamifiedQuartics.dual_test",
+  "BSDRamifiedQuartics.signed_mem",
+  "BSDRamifiedQuartics.signed_card",
+  "BSDRankWitnessCount.card_bound",
+  "BSDWitnesses1254.lower",
+  "BSDWitnesses29274.lower",
+  "BSDHigherRankDescent.rank_1254",
+  "BSDHigherRankDescent.rank_29274",
+  "BSDHigherRankMoments.central_integral_zero",
+  "BSDHigherRankMoments.of_rank_three",
+  "BSDHigherRankMoments.of_rank_four",
+  "BSDHigherRankMoments.at1254",
+  "BSDHigherRankMoments.at29274",
+  "BSDHigherRankMoments.order_29274",
+  "BSDHigherRankMoments.order_1254",
+  "BSDHigherRankCertificates.characters_iff",
+  "BSDHigherRankCertificates.boxes_iff",
+  "BSDHigherRankCertificates.at1254",
+  "BSDHigherRankCertificates.at29274",
+  "BSDHigherRankCertificates.H2_1254",
+  "BSDHigherRankCertificates.H2_29274",
+  "BSDHigherRankCertificates.boxes_29274_iff_integral",
+  "BSDHigherRankMoments.order_two_iff"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
   "BSDQuarticCMPoints",
   "BSDRankTwoPrimeExtensions",
-  "BSDRepairedTailWindow"
+  "BSDRepairedTailWindow",
+  "BSDHigherRankMoments",
+  "BSDHigherRankCertificates"
  ]
 }
