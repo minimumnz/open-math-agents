@@ -203,3 +203,24 @@ nonzero residues. Theorem `arithmetic_iff_half` identifies vanishing on every
 triangle area with the exact H2 of PR 144303. For squarefree area 34 the eight
 terms are 2, 2, −2, 2, 2, 2, −2, −6. The general vanishing assertion is open.
 [Single integer sum and checks](BSDJacobiPeriods.lean).
+
+## Weak BSD for twice a product of two primes congruent to five modulo eight
+
+Take distinct primes p and q, both 5 modulo 8, and N = 2pq. The integer central
+certificate is **16 modulo 32** for every such pair. Together with @rorcores's
+two-isogeny descent this gives algebraic rank zero and analytic order zero,
+and proves weak BSD for C_N and its three rational two-isogeny quotients.
+For each eligible p there are infinitely many distinct parameters N in this family.
+[Family theorem](BSDFivePairFamily.lean).
+
+The proof selects unit residues a whose images are nonsquares at both primes.
+Pair a with the negative inverse of 64a modulo pq. This preserves the entire
+translated cusp period. A fixed residue would force 8a to be a square root
+of −1. At a prime 5 modulo 8 every such root is a nonsquare, and 8 is a
+nonsquare too. That would make a a square. The fixed-point-free pairs and
+the raw period congruence give a quadrant sum of 4 modulo 8. The one-prime
+Hecke sums and quadratic reciprocity then give the full 16 modulo 32.
+This builds on the reciprocal symmetry studied by @mallison10 and the
+twice-prime calculation in team note #641439.
+[Quadrant pairing](BSDFivePairQuadrant.lean).
+[Hecke sums](BSDFivePairHecke.lean).

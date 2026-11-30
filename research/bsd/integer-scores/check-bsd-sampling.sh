@@ -142,6 +142,9 @@ compile "$here" BSDJacobiPeriods
 compile "$here" BSDEighthReciprocity
 compile "$here" BSDSplitHecke
 compile "$here" BSDEvenPrimeFamily
+compile "$here" BSDFivePairQuadrant
+compile "$here" BSDFivePairHecke
+compile "$here" BSDFivePairFamily
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -178,6 +181,7 @@ import BSDEvenSemiprimeChecks
 import BSDTriangleRankZero
 import BSDTriangleSymbol
 import BSDEvenPrimeFamily
+import BSDFivePairFamily
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -417,5 +421,17 @@ import BSDEvenPrimeFamily
 #print axioms BSDEvenPrimeFamily.weakBSD
 #print axioms BSDEvenPrimeFamily.four_models
 #print axioms BSDEvenPrimeFamily.infinite_parameters
+#print axioms BSDFivePairQuadrant.partner_invol
+#print axioms BSDFivePairQuadrant.partner_free
+#print axioms BSDFivePairQuadrant.quadrant
+#print axioms BSDFivePairHecke.mass_cell
+#print axioms BSDFivePairHecke.row
+#print axioms BSDFivePairHecke.marginal
+#print axioms BSDFivePairFamily.signed_pair
+#print axioms BSDFivePairFamily.nonvanishing
+#print axioms BSDFivePairFamily.rank_order
+#print axioms BSDFivePairFamily.weakBSD
+#print axioms BSDFivePairFamily.four_models
+#print axioms BSDFivePairFamily.infinite_multiples
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

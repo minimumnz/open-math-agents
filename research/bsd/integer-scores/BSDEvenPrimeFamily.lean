@@ -10,7 +10,7 @@ open BSDJacobiPeriods BSDCuspEvaluator BSDEighthReciprocity BSDCentralValueAlgor
 open BSDReflectedCusps OMACM8 OMABL Complex
 open scoped BigOperators
 
-private theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 := by
+theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 := by
   have : Fact p.Prime := ⟨hp⟩
   have h4 : p%4=1 := by omega
   obtain ⟨A,B,hAB,hN⟩ := (OMACM.card_point_mod p (by omega)).2 h4
@@ -27,7 +27,7 @@ private theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 :
   rw [cmTw,cm8CntB_chi8Z_five _ h5,OMACM.cmCoeff_prime_one hp h4 A B hA hB hAB]
   omega
 
-private def raw (p : ℕ) (a : ZMod p) : ℤ := (evaluate (1/8+(a.val:ℚ)/p)).re
+def raw (p : ℕ) (a : ZMod p) : ℤ := (evaluate (1/8+(a.val:ℚ)/p)).re
 
 private theorem raw_mod {p : ℕ} [hp : Fact p.Prime] (h5 : p%8=5) {a : ZMod p} (ha : a≠0) :
     raw p a % 4 = 3 := by
@@ -36,7 +36,7 @@ private theorem raw_mod {p : ℕ} [hp : Fact p.Prime] (h5 : p%8=5) {a : ZMod p} 
     intro hd; exact hv (Nat.eq_zero_of_dvd_of_lt hd a.val_lt))).symm
   exact real_mod_four_five (n:=(p:ℤ)) (a:=(a.val:ℤ)) (by omega) hc.isCoprime
 
-private theorem unsigned {p : ℕ} [Fact p.Prime] (h5 : p%8=5) :
+theorem unsigned {p : ℕ} [Fact p.Prime] (h5 : p%8=5) :
     ∑ a : ZMod p, raw p a = -cmTw p-1 := by
   have he := BSDSplitHecke.distribution (p:=p) (by omega) (1/8)
   have hsq : p^2%8=1 := by rw [Nat.pow_mod,h5]
@@ -61,19 +61,21 @@ private theorem unsigned {p : ℕ} [Fact p.Prime] (h5 : p%8=5) :
   simp only [hv] at H
   exact_mod_cast H
 
-private theorem signed {p : ℕ} [ip : Fact p.Prime] (h5 : p%8=5) :
+theorem character_sum {p : ℕ} [Fact p.Prime] :
+    integerSum false p (1/8) = ∑ x : ZMod p, quadraticChar (ZMod p) x*raw p x := by
+  unfold integerSum
+  rw [Fin.sum_univ_eq_sum_range (fun a : ℕ ↦ jacobiSym (a:ℤ) p *
+    coord false (evaluate (1/8+(a:ℚ)/p))) p,← leadB_sum_range_zmod]
+  apply Finset.sum_congr rfl; intro a ha
+  rw [← jacobiSym.legendreSym.to_jacobiSym]
+  simp only [legendreSym,Int.cast_natCast,raw,ZMod.val_natCast,Nat.mod_eq_of_lt (Finset.mem_range.mp ha)]
+  rfl
+
+theorem signed {p : ℕ} [ip : Fact p.Prime] (h5 : p%8=5) :
     integerSum false p (1/8) % 8 = 4 := by
   let χ := quadraticChar (ZMod p)
   have zeroχ : (∑ x : ZMod p, χ x)=0 :=
     quadraticChar_sum_zero (by rw [ZMod.ringChar_zmod_n]; omega)
-  have signed_eq : integerSum false p (1/8) = ∑ x : ZMod p, χ x*raw p x := by
-    unfold integerSum
-    rw [Fin.sum_univ_eq_sum_range (fun a : ℕ ↦ jacobiSym (a:ℤ) p *
-      coord false (evaluate (1/8+(a:ℚ)/p))) p,← leadB_sum_range_zmod]
-    apply Finset.sum_congr rfl; intro a ha
-    rw [← jacobiSym.legendreSym.to_jacobiSym]
-    simp only [χ,legendreSym,Int.cast_natCast,raw,ZMod.val_natCast,Nat.mod_eq_of_lt (Finset.mem_range.mp ha)]
-    rfl
   have hsum : (∑ x : ZMod p, (χ x+1)*raw p x) ≡
       (∑ x : ZMod p, ((χ x+1)*3 - (if x=0 then 2 else 0))) [ZMOD 8] := by
     apply Int.ModEq.sum; intro x _
@@ -91,7 +93,8 @@ private theorem signed {p : ℕ} [ip : Fact p.Prime] (h5 : p%8=5) :
   simp only [add_mul,one_mul,Finset.sum_add_distrib,Finset.sum_sub_distrib,
     Finset.sum_ite_eq',Finset.mem_univ,if_true,← Finset.sum_mul,zeroχ,zero_mul,
     zero_add,Finset.sum_const,Finset.card_univ,ZMod.card,nsmul_eq_mul] at hsum
-  rw [signed_eq]
+  rw [character_sum]
+  change (∑ x, χ x * raw p x)%8=4
   have hT := unsigned h5
   have htr := trace_mod ip.out h5
   change _%8=_%8 at hsum
