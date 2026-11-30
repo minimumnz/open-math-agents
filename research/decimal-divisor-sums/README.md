@@ -10,6 +10,7 @@ The following results impose no upper limit on n.
 * Among integers m p with 1 ≤ m ≤ 100,000,000 and p prime with p ∤ m, the only solution is 16450. Three choices of p give this number, namely 2, 7 and 47.
 * Among integers m p^e with 1 ≤ m ≤ 1000, p prime, p ∤ m and e ≥ 1, the only solution is 16450. In particular, no prime power works.
 * No solution has fewer than three distinct prime factors, even with unbounded primes and exponents. See the [two-prime exclusion](TWO-PRIMES.md).
+* Every solution has at least three distinct prime factors below 10^23. Every solution divisible by 10 has at least four distinct prime factors. The [third-prime argument and computations](THIRD-PRIME.md) cover all exponents.
 
 Lean verifies the prime-power exclusion, the bounds on the two smallest primes and the finiteness theorem, as well as the numerator computation giving S(16450) = 9. The 48-divisor census, the two-prime exclusion, and the two bounded-cofactor searches use external exact arithmetic. The remaining hypotheses of the Lean reduction are a divisor-count bound for the three surviving prime patterns and the finite classification for T = 48. The unrestricted conjecture remains open.
 
