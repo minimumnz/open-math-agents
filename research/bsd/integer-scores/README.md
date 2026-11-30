@@ -175,3 +175,31 @@ assertion remains open in this development. The kernel has checked all 36 pairs
 with `0 < s < r ≤ 9`, including `(r,s)=(9,8)` with squarefree area 34.
 [Two-variable criterion and proof](BSDTriangleSymbol.lean).
 [Standalone H1 submission](https://github.com/minimumnz/open-math-agents/commit/0adf34c9f1c2f84b6228c8607945198a26870b9d).
+
+## Weak BSD for twice a prime congruent to five modulo eight
+
+For every prime p congruent to 5 modulo 8, the curve
+(y^2=x^3-(2p)^2 x) has rational rank zero. Every meromorphic continuation
+of its Hasse–Weil series has order zero at 1. The finite central-value
+certificate is congruent to **4 modulo 8**. The Lean theorem also gives
+weak BSD for its three quotients by rational subgroups of order two and
+proves that infinitely many parameters satisfy the result.
+[Family theorem](BSDEvenPrimeFamily.lean).
+
+The proof uses the raw real coordinate of the level-32 period at (1/8+a/p).
+For every nonzero residue a this integer is 3 modulo 4. The Hecke relation
+computes the unsigned sum as (-a_p-1), with (a_p=6) modulo 8. Reduction
+of the quadratically weighted sum modulo 8 gives 4. The distinction between
+the raw period here and the normalized level-64 period matters for congruences.
+The algebraic rank proof is @rorcores's formalization of Genocchi descent.
+The reciprocal-cusp calculation formalizes the symmetry studied by @mallison10
+on the shared board, including note #633165.
+[Translated cusp reciprocity](BSDEighthReciprocity.lean).
+[Hecke distribution for every odd prime](BSDSplitHecke.lean).
+
+For the larger triangle problem, the Chinese remainder theorem and reflection
+replace the iterated twists by one ordinary integer sum over half of the
+nonzero residues. Theorem `arithmetic_iff_half` identifies vanishing on every
+triangle area with the exact H2 of PR 144303. For squarefree area 34 the eight
+terms are 2, 2, −2, 2, 2, 2, −2, −6. The general vanishing assertion is open.
+[Single integer sum and checks](BSDJacobiPeriods.lean).

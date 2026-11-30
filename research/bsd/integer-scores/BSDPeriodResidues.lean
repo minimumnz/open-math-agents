@@ -199,6 +199,38 @@ theorem fixed (w : List Op) (hb : ((matrix w).a*(matrix w).c+(matrix w).b*(matri
   change (2*(realUnit (affine w).k+2*(affine w).r)-(2*m.c^2+m.d^2+1))%16=0
   omega
 
+private theorem translated_check : ∀ b c d : ZMod 8, b.val%4=0 → c=d → d.val%2=1 →
+    (lookup b c d).r=(if d.val=1 ∨ d.val=7 then 1 else 3) ∧
+    (lookup b c d).i=(if d.val=1 ∨ d.val=7 then 1 else 3) := by decide +kernel
+
+theorem translated (w : List Op) (hb : (matrix w).b%4=0)
+    (hc : (matrix w).c%8=(matrix w).d%8) (hd : (matrix w).d%2=1) :
+    (affine w).r%4=(if (matrix w).d%8=1 ∨ (matrix w).d%8=7 then 1 else 3) ∧
+    (affine w).i%4=(if (matrix w).d%8=1 ∨ (matrix w).d%8=7 then 1 else 3) := by
+  let m := matrix w
+  have hbv := ZMod.val_intCast (n:=8) m.b
+  have hcv := ZMod.val_intCast (n:=8) m.c
+  have hdv := ZMod.val_intCast (n:=8) m.d
+  change m.b%4=0 at hb
+  change m.c%8=m.d%8 at hc
+  change m.d%2=1 at hd
+  have hcd : (m.c:ZMod 8)=(m.d:ZMod 8) := ZMod.val_injective 8 (by omega)
+  obtain ⟨hr,hi⟩ := translated_check (m.b:ZMod 8) m.c m.d (by omega) hcd (by omega)
+  have h₁ := congrArg Residue.r (residues w)
+  have h₂ := congrArg Residue.i (residues w)
+  change ((affine w).r:ZMod 4)=(lookup (m.b:ZMod 8) m.c m.d).r at h₁
+  change ((affine w).i:ZMod 4)=(lookup (m.b:ZMod 8) m.c m.d).i at h₂
+  rw [hr] at h₁; rw [hi] at h₂
+  split at h₁ <;> rename_i hh
+  · rw [if_pos hh] at h₂
+    rw [if_pos (show m.d%8=1 ∨ m.d%8=7 by omega)]
+    exact ⟨(ZMod.intCast_eq_intCast_iff _ (1:ℤ) 4).mp h₁,
+      (ZMod.intCast_eq_intCast_iff _ (1:ℤ) 4).mp h₂⟩
+  · rw [if_neg hh] at h₂
+    rw [if_neg (show ¬(m.d%8=1 ∨ m.d%8=7) by omega)]
+    exact ⟨(ZMod.intCast_eq_intCast_iff _ (3:ℤ) 4).mp h₁,
+      (ZMod.intCast_eq_intCast_iff _ (3:ℤ) 4).mp h₂⟩
+
 @[simp] theorem phase_zero : phase 0=1 := by
   simp [phase,show realUnit 0=1 by decide,show imagUnit 0=0 by decide]
 

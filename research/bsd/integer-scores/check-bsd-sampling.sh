@@ -138,6 +138,10 @@ compile "$here" BSDEvenSemiprimeChecks
 compile "$here" BSDQuarticInfinite8
 compile "$here" BSDTriangleRankZero
 compile "$here" BSDTriangleSymbol
+compile "$here" BSDJacobiPeriods
+compile "$here" BSDEighthReciprocity
+compile "$here" BSDSplitHecke
+compile "$here" BSDEvenPrimeFamily
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -173,6 +177,7 @@ import BSDCentralReductionCertificate
 import BSDEvenSemiprimeChecks
 import BSDTriangleRankZero
 import BSDTriangleSymbol
+import BSDEvenPrimeFamily
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -383,5 +388,34 @@ import BSDTriangleSymbol
 #print axioms BSDTriangleSymbol.arithmetic_iff_test
 #print axioms BSDTriangleSymbol.test_iff_rank_zero_weakBSD
 #print axioms BSDTriangleSymbol.test_small
+#print axioms BSDPeriodResidues.translated
+#print axioms BSDJacobiPeriods.merge
+#print axioms BSDJacobiPeriods.twistSign_sq
+#print axioms BSDJacobiPeriods.flatten
+#print axioms BSDJacobiPeriods.sumAt_eq_zero_iff
+#print axioms BSDJacobiPeriods.agrees
+#print axioms BSDJacobiPeriods.reflect
+#print axioms BSDJacobiPeriods.odd_components
+#print axioms BSDJacobiPeriods.even_components
+#print axioms BSDJacobiPeriods.integer_criterion
+#print axioms BSDJacobiPeriods.half_real
+#print axioms BSDJacobiPeriods.half_imaginary
+#print axioms BSDJacobiPeriods.half_diagonal
+#print axioms BSDJacobiPeriods.half_eq
+#print axioms BSDJacobiPeriods.arithmetic_iff_half
+#print axioms BSDJacobiPeriods.examples
+#print axioms BSDJacobiPeriods.summands34
+#print axioms BSDEighthReciprocity.inverse
+#print axioms BSDEighthReciprocity.swaps
+#print axioms BSDEighthReciprocity.real_mod_four
+#print axioms BSDEighthReciprocity.real_mod_four_five
+#print axioms BSDEighthReciprocity.signed_swap
+#print axioms BSDSplitHecke.hecke
+#print axioms BSDSplitHecke.distribution
+#print axioms BSDEvenPrimeFamily.nonvanishing
+#print axioms BSDEvenPrimeFamily.rank_order
+#print axioms BSDEvenPrimeFamily.weakBSD
+#print axioms BSDEvenPrimeFamily.four_models
+#print axioms BSDEvenPrimeFamily.infinite_parameters
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
