@@ -45,6 +45,57 @@
    "sha256": "05d6b10aeacfaf2bae39bf8c3c8cd6ead12381dda9b07307d5a184e83150210e"
   },
   {
+   "name": "BSDEisensteinCentralModel",
+   "imports": [
+    "BSDEisensteinDualBounds",
+    "BSDPairedThetaSeries",
+    "BSDPairedMoments"
+   ],
+   "file": "BSDEisensteinCentralModel.lean",
+   "sha256": "6b093a77ddcf9c0996ebe38a31ab3cda4dd96ee6f9c246aa1100c256e6600740"
+  },
+  {
+   "name": "BSDEisensteinDualBounds",
+   "imports": [
+    "BSDEisensteinPoisson"
+   ],
+   "file": "BSDEisensteinDualBounds.lean",
+   "sha256": "bd8168d8448caf0c8d0722b5b4458429cd8ad7a682048dc41aa1a13dbdbaab4a"
+  },
+  {
+   "name": "BSDEisensteinMomentCertificate",
+   "imports": [
+    "BSDEisensteinCentralModel",
+    "BSDLogMomentEnclosure"
+   ],
+   "file": "BSDEisensteinMomentCertificate.lean",
+   "sha256": "a78b35f222dcfadb5ac062e6070db0ef0d0dc3da5d535666e8dea33714c3f9d0"
+  },
+  {
+   "name": "BSDEisensteinPoisson",
+   "imports": [
+    "BSDEisensteinRectangular"
+   ],
+   "file": "BSDEisensteinPoisson.lean",
+   "sha256": "25573aff2a818067fc72cbfb6b8b7d2cfaa2cf294caedb7837a954258c41cb5b"
+  },
+  {
+   "name": "BSDEisensteinRectangular",
+   "imports": [
+    "BSDMordellPrior"
+   ],
+   "file": "BSDEisensteinRectangular.lean",
+   "sha256": "3fde983bec7d14d6ce80576a2e278434f9429892b61637d56475a431898365e2"
+  },
+  {
+   "name": "BSDEisensteinValueCertificate",
+   "imports": [
+    "BSDEisensteinMomentCertificate"
+   ],
+   "file": "BSDEisensteinValueCertificate.lean",
+   "sha256": "99407bedc4225cc0ec255b9fa25e81e119f60a20842ac5b524fd670a8084bc32"
+  },
+  {
    "name": "BSDEvenGaussianCoefficients",
    "imports": [
     "BSDFastGaussianTrace",
@@ -128,6 +179,12 @@
    "sha256": "55ba155342ddd9ff338a83366cc16ac4b889d02f2d67e647ae6b04927280b89f"
   },
   {
+   "name": "BSDGeometricEnclosure",
+   "imports": [],
+   "file": "BSDGeometricEnclosure.lean",
+   "sha256": "6f0ee7a65d2f434ace8a10e2053cdd47d9f4701cd5b185d8eb3319662bb416a9"
+  },
+  {
    "name": "BSDHigherRankCertificates",
    "imports": [
     "BSDHigherRankMoments",
@@ -166,6 +223,24 @@
    "sha256": "63095244b21434131f9e36bee108e88ce4d1427e608da20a136a91461e749494"
   },
   {
+   "name": "BSDLogMomentEnclosure",
+   "imports": [
+    "BSDPairedThetaSeries",
+    "BSDPairedMoments",
+    "BSDGeometricEnclosure"
+   ],
+   "file": "BSDLogMomentEnclosure.lean",
+   "sha256": "afc9a144250902ccbcbd207afa40f0ed37b93c37d401a393a2312e1fda1b3f57"
+  },
+  {
+   "name": "BSDLogMomentQuadrature",
+   "imports": [
+    "BSDLogMomentEnclosure"
+   ],
+   "file": "BSDLogMomentQuadrature.lean",
+   "sha256": "559bfb36586bb017194f10b0f25673d969cdf0438ebd9e5a0a09f9b147ffad26"
+  },
+  {
    "name": "BSDLogarithmicOrderBound",
    "imports": [
     "BSDMellinDisk",
@@ -190,6 +265,15 @@
    ],
    "sha256": "1c65fbd1d357af4483a5eace90f0d1647ad5b969f6d2a25351a688e788b3a2ac",
    "file": "BSDMomentBlocks.lean"
+  },
+  {
+   "name": "BSDMordellCentralByCubes",
+   "imports": [
+    "BSDEisensteinMomentCertificate",
+    "BSDMordellRankByCubes"
+   ],
+   "file": "BSDMordellCentralByCubes.lean",
+   "sha256": "4609c51106d59d251dd66e81d87824070465e1814ead720b49df1b4782886889"
   },
   {
    "name": "BSDMordellClass61",
@@ -275,6 +359,15 @@
    ],
    "file": "BSDMordellExceptionalCubes.lean",
    "sha256": "95b68e38233fb91b3b561ad216c16e4caf67a2568a0bdca498974928e72de0dd"
+  },
+  {
+   "name": "BSDMordellFiniteMoments",
+   "imports": [
+    "BSDLogMomentQuadrature",
+    "BSDMordellCentralByCubes"
+   ],
+   "file": "BSDMordellFiniteMoments.lean",
+   "sha256": "094da0ecccbd62f23c3eafcd543e0058887db4b0d207f53e64fa6dfb69da33b9"
   },
   {
    "name": "BSDMordellGoodPrimes",
@@ -552,6 +645,22 @@
    ],
    "file": "BSDOuterValues.lean",
    "sha256": "7a13d826ddc2cfc4969734dde01b577ecb1eeaf4eddd86c7d2df4ab424df3738"
+  },
+  {
+   "name": "BSDPairedMoments",
+   "imports": [
+    "BSDSharedTail"
+   ],
+   "file": "BSDPairedMoments.lean",
+   "sha256": "51d570b3088639b6b31516e2095c5f63ef11b63baa4096acaed019532575673d"
+  },
+  {
+   "name": "BSDPairedThetaSeries",
+   "imports": [
+    "BSDEisensteinPoisson"
+   ],
+   "file": "BSDPairedThetaSeries.lean",
+   "sha256": "4df6fd2d9d08a1958645cb32b7878ec05d7ab61a71f1f4233d4c5bd7022ca7b0"
   },
   {
    "name": "BSDPrimeRankTwoWitnesses",
@@ -4741,7 +4850,52 @@
   "BSDFermatCubicCentral.positive",
   "BSDFermatCubicBSD.central_nonzero",
   "BSDFermatCubicBSD.atRank16",
-  "BSDFermatCubicBSD.atRankNeg432"
+  "BSDFermatCubicBSD.atRankNeg432",
+  "BSDEisensteinRectangular.weighted_shell",
+  "BSDEisensteinRectangular.rectangular_four",
+  "BSDEisensteinRectangular.rectangular_zero",
+  "BSDEisensteinRectangular.periodic",
+  "BSDEisensteinPoisson.inversion",
+  "BSDEisensteinDualBounds.transform_bound",
+  "BSDEisensteinDualBounds.raw_bound",
+  "BSDEisensteinDualBounds.primal_bound",
+  "BSDEisensteinDualBounds.dual_bound",
+  "BSDPairedThetaSeries.regular",
+  "BSDPairedThetaSeries.tail_integral",
+  "BSDPairedThetaSeries.mellin_eq",
+  "BSDPairedMoments.folded",
+  "BSDEisensteinCentralModel.exists_of_j_zero",
+  "BSDEisensteinCentralModel.Model.entire",
+  "BSDEisensteinCentralModel.Model.continuation",
+  "BSDEisensteinCentralModel.Model.central_value",
+  "BSDEisensteinCentralModel.Model.derivative",
+  "BSDEisensteinCentralModel.Model.order_iff",
+  "BSDEisensteinCentralModel.Model.weakBSD_iff",
+  "BSDGeometricEnclosure.enclosure",
+  "BSDGeometricEnclosure.nonzero_iff",
+  "BSDLogMomentEnclosure.kernel_upper",
+  "BSDLogMomentEnclosure.geometric",
+  "BSDLogMomentEnclosure.expansion",
+  "BSDEisensteinMomentCertificate.moment_eq",
+  "BSDEisensteinMomentCertificate.enclosure",
+  "BSDEisensteinMomentCertificate.detected_iff",
+  "BSDEisensteinMomentCertificate.order_iff",
+  "BSDEisensteinMomentCertificate.weakBSD_iff",
+  "BSDLogMomentQuadrature.enclosure",
+  "BSDLogMomentQuadrature.converges",
+  "BSDMordellCentralByCubes.primitive_iff",
+  "BSDMordellCentralByCubes.j_zero_iff",
+  "BSDMordellFiniteMoments.grid_bound",
+  "BSDMordellFiniteMoments.grid_converges",
+  "BSDMordellFiniteMoments.moment_ne_zero_iff",
+  "BSDMordellFiniteMoments.order_iff",
+  "BSDMordellFiniteMoments.exists_separating",
+  "BSDMordellFiniteMoments.upper_of_separates",
+  "BSDMordellFiniteMoments.j_zero_iff",
+  "BSDEisensteinValueCertificate.value_eq",
+  "BSDEisensteinValueCertificate.enclosure",
+  "BSDEisensteinValueCertificate.nonzero_iff",
+  "BSDEisensteinValueCertificate.weakBSD_rank_zero"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4760,6 +4914,8 @@
   "BSDMordellRankByCubes",
   "BSDMordellRankFamily",
   "BSDMordellRankTwoTwists",
-  "BSDFermatCubicBSD"
+  "BSDFermatCubicBSD",
+  "BSDMordellFiniteMoments",
+  "BSDEisensteinValueCertificate"
  ]
 }

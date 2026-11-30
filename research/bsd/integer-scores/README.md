@@ -784,3 +784,28 @@ At the conductor-27 scale this proves central nonvanishing.
 [Theta inversion](BSDFermatCubicTheta.lean) ·
 [Central inequality](BSDFermatCubicCentral.lean) ·
 [Eisenstein and Poisson results by @rorcores](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
+
+### Central derivatives throughout the rational family with j-invariant zero
+
+For every rational elliptic curve with $j=0$, a central derivative of the
+completed L-function is nonzero exactly when a finite sum, with explicit
+error bounds, excludes zero. A successful test at order $r$ proves that
+the analytic rank is at most $r$. At order zero, a simpler sum suffices.
+For positive sixth-power-free Mordell models the coefficient construction
+has an explicit period $144b$.
+
+The proof combines @rorcores's Eisenstein lattice coefficients and Poisson
+inversion with @manolosake's work on central Mellin derivatives. Folding the
+Mellin integral at one introduces a dual lattice sum. The coefficient tail
+and the quadrature error on the remaining integral both have rigorous
+bounds. Three-isogeny descent gives the arithmetic rank in terms of two
+cube-class counts. Matching that rank with the first successful derivative
+test remains open. For a positive predicted rank, this includes proving
+exact vanishing at each smaller order.
+
+[Family-wide theorem and finite test](BSDMordellFiniteMoments.lean) ·
+[Direct test at order zero](BSDEisensteinValueCertificate.lean) ·
+[Explicit Mordell model](BSDMordellCentralByCubes.lean) ·
+[Dual lattice sum](BSDEisensteinPoisson.lean) ·
+[Derivative formula](BSDPairedMoments.lean) ·
+[Quadrature error](BSDLogMomentQuadrature.lean)
