@@ -5606,6 +5606,47 @@
     "BSDLevel92Euler"
    ],
    "sha256": "beeb6f5d6008e65d053fe207b153dd6a72419cd1371b36064c3862a5dfe78bf3"
+  },
+  {
+   "name": "BSDPrimeDifferential",
+   "file": "BSDPrimeDifferential.lean",
+   "imports": [
+    "BSDHasseInvariant"
+   ],
+   "sha256": "69ab6396b602d262460c933d5cc6a1948d3f83bcdf15274c18bbed5cb5fcc961"
+  },
+  {
+   "name": "BSDReciprocalCubic",
+   "file": "BSDReciprocalCubic.lean",
+   "imports": [
+    "BSDPrimeDifferential"
+   ],
+   "sha256": "00beb04c17f6ae1fb114cfe15839dc978ef4d6dcad7589a56cba0e094ae61e59"
+  },
+  {
+   "name": "BSDCoordinateHasse",
+   "file": "BSDCoordinateHasse.lean",
+   "imports": [
+    "BSDReciprocalCubic"
+   ],
+   "sha256": "b930034708adf529392dbed9e52701a3b0ac296f82bdf88fbf561ca469c18d32"
+  },
+  {
+   "name": "BSDLevel92Coordinate",
+   "file": "BSDLevel92Coordinate.lean",
+   "imports": [
+    "BSDCoordinateHasse",
+    "BSDLevel92Away"
+   ],
+   "sha256": "5d9c57a72f0a32247de96c5cae4513c827140690f7f132354b86662546b714ca"
+  },
+  {
+   "name": "BSDLevel92Hecke",
+   "file": "BSDLevel92Hecke.lean",
+   "imports": [
+    "BSDLevel92Coordinate"
+   ],
+   "sha256": "56da4028b51c381e061b08f7c7b9e066799a9c54cd6464d58d0f5abd0fcbfd35"
   }
  ],
  "audit": [
@@ -6324,7 +6365,16 @@
   "BSDLevel92Euler.coefficient_23",
   "BSDLevel92Away.agrees_23",
   "BSDLevel92Away.towers",
-  "BSDLevel92Away.weakBSD_of_away"
+  "BSDLevel92Away.weakBSD_of_away",
+  "BSDPrimeDifferential.change_parameter",
+  "BSDPrimeDifferential.ignore_pth_power",
+  "BSDReciprocalCubic.coefficient",
+  "BSDCoordinateHasse.in_parameter",
+  "BSDCoordinateHasse.normalized",
+  "BSDLevel92Coordinate.raw_identity_iff",
+  "BSDLevel92Coordinate.prime_congruence",
+  "BSDLevel92Coordinate.exact_prime",
+  "BSDLevel92Hecke.weakBSD"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6367,6 +6417,7 @@
   "BSDHasseInvariant",
   "BSDOddThetaFricke",
   "BSDLevel92PrimeParity",
-  "BSDLevel92Away"
+  "BSDLevel92Away",
+  "BSDLevel92Hecke"
  ]
 }
