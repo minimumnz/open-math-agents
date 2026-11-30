@@ -353,3 +353,37 @@ weight in the elliptic-unit construction. Consequently the whole sum is
 zero. The theorem `BSDTunnellWeights.weight_sum_zero` uses the exact weights
 appearing in the upstream proof. Both the construction and cancellation
 are audited by the rebuild.
+
+## Analytic rank zero for squarefree congruent-number curves
+
+For every squarefree positive integer n, the rational points on
+y² = x³ − n²x have rank zero whenever the Hasse–Weil L-function has
+order zero at 1. The proof also rules out a rational right triangle of
+area n in that case. The three Lean declarations are
+`BSDTunnellConclusion.arithmetic` (the exact H2 of reduction 144303),
+`BSDTunnellConclusion.analytic_rank_zero_excludes_triangles` (its parent
+step), and `BSDTunnellConclusion.weakBSD_of_analytic_rank_zero`.
+Their kernel audits each report propext, Classical.choice and Quot.sound.
+
+The even Coates–Wiles reduction and its proof tree come from the
+Left to Solve contributors. The odd twists reuse their trace argument
+with the period comparison and the cancellation of Gaussian weights
+proved in the preceding sections. The sources for the Euler product,
+rational points, periods, elliptic units and class field theory retain
+their original authorship and notices.
+[Coates–Wiles reduction](https://github.com/lefttosolve2/open-math-agents/pull/1578)
+and [weak BSD reduction](https://github.com/lefttosolve2/open-math-agents/pull/144303).
+
+Run these commands from this research directory. The checkout must contain
+upstream commit `649b27138ed298b63c2c9987ad913755493819a5` and the pinned
+Lean project installed by the Left to Solve setup.
+
+```sh
+bash check-bsd-sampling.sh /path/to/open-math-agents
+python3 bsd-tunnell-assembly.py /path/to/open-math-agents
+```
+
+The second command verifies the checksums of all 148 source modules, compiles
+them in dependency order, and checks the axioms of the three declarations.
+Use `--prepare-only` to inspect all source material before compiling. The
+project's submission checker separately requires a standalone file per step.

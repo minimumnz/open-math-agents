@@ -1,0 +1,2958 @@
+{
+ "upstream": "649b27138ed298b63c2c9987ad913755493819a5",
+ "modules": [
+  {
+   "name": "BSDOddCharacter",
+   "imports": [],
+   "sha256": "274af6fd58fcd338d4ed1924aeb3bffab637f00eaa392eedea2008819aaa3666",
+   "file": "BSDOddCharacter.lean"
+  },
+  {
+   "name": "BSDTunnellConclusion",
+   "imports": [
+    "BSDTunnellTriangle",
+    "OddCWT_R1_H2_R1_H2_R1_H2",
+    "CW_T_R1_H2"
+   ],
+   "sha256": "93b5dc2c30963f93c8ebabc11fb907debfc9ca825a1ac92d2e30fc3daac3bb5f",
+   "file": "BSDTunnellConclusion.lean"
+  },
+  {
+   "name": "BSDTunnellTriangle",
+   "imports": [
+    "BSDTunnellPeriods",
+    "BSDQuarticInfinite8",
+    "OddCWStatements0",
+    "CW_T_R1_H2_R1_H2_R1_H1"
+   ],
+   "sha256": "26c4c02593919a904ccbb1fe2d16acb4b0fcc1f8dbb6b55803d80509361b7b3e",
+   "file": "BSDTunnellTriangle.lean"
+  },
+  {
+   "name": "BSDTunnellWeights",
+   "imports": [
+    "BSDOddCharacter",
+    "CW_T_R1_H2_R1_H2_R1_H1"
+   ],
+   "sha256": "6cb77e77668b38f29f8e6e70f24b73600647a7cae89c9cb52edd060beef5dc29",
+   "file": "BSDTunnellWeights.lean"
+  },
+  {
+   "name": "CW_T_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1",
+    "CW_T_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2"
+   ],
+   "sha256": "17dff30f708a1cb8f4e5c0a99562618ca6708e8d286f3afee29310ae349b3ff9",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1\npublic import CW_T_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1"
+   ],
+   "sha256": "f266b799656f38a587e007f0fba0eae958050b0436c6d288fad81937bc44ecaf",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     992,
+     993,
+     "noncomputable def indices (n : ℕ) : Finset (ℕ × ℤ) :=\n"
+    ],
+    [
+     4066,
+     4067,
+     "noncomputable def quatShell (N : ℕ) : Finset QInt :=\n"
+    ],
+    [
+     5527,
+     5527,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "3fef4c1f8c40af7a587c2a886fa5cefcf2f95ddf1aebe32dae7435a8cc9ff6de",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "e3e51b463f6f63d2a684dda7e370a3b3950897775f8200c51ea12abf8f620f5c",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     2021,
+     2021,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "2bff68fd5b601e2746df0336862745252c7b30ec59e7366e6f441023d69130a1",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "cdf09f2bd02bbf08dd8b178c826bda9d771ff872a931beb2a90071597e4e3033",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     3185,
+     3185,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "b3795b5d0ffccc03d9e7d2dec9c494c8f23753537682c80a720a8d411c12e199",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2"
+   ],
+   "sha256": "fc1fbc946178fa1e6ce78cef123691a681a564124ff49ac839b9836227d620af",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "b718a52c9ef5b024897d61077bc1d56ed28c0a16f84290efd4f4f79585ff8044",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     9645,
+     9645,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2"
+   ],
+   "sha256": "402a2fc4234202d0857e99374e2a6a8b66b36900670314231d41b725cc842de6",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2"
+   ],
+   "sha256": "07305e4a1613c4f8ca5abf9766ace51837793d0eded84dfac3ba4874de26bd39",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "7088cb14f18ba336ebcdcc774c40d58d780136b1f2288c9b0c0f01a2c427b7e7",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     7086,
+     7086,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "4c90a2626dfe97737cf56a80550128aca9a6667588c0f3c3319de2b8f8a70ac2",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     5857,
+     5857,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "9ad4bc30ba4a8496eff8b498c5b419a5a1a82a7959fd55c0261a04296c165f0c",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     8496,
+     8496,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "e2e9fbe6fd7e71fc8ed9b9403669616f53d6a6338832cd3ffb1b036a5dbcf0f8",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2"
+   ],
+   "sha256": "43ef11c65e86e955e5744e52d81f394287ce92ff33afdf3af0a0e30ed401dbae",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2"
+   ],
+   "sha256": "6602f7a4c5cbb3a064c888fdbea809d204d51f27a59174c762473dbc6f2c62e7",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2"
+   ],
+   "sha256": "bd29c9407d5b7180b831dc20dac36b09af7c105834094d7c65df0bc25e7083af",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2"
+   ],
+   "sha256": "2066b51bda579d7ecb11e2e7b8a23815ab0e972345810f9f75f470594449bc99",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "b2b1a15dcec5a85d4a47ea25ddbb1502859ef693edd400f01786dcaea0572bd6",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     3973,
+     3974,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     11274,
+     11274,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H3"
+   ],
+   "sha256": "0ad1790dcc3eb8fd26538ac786ee12eb8149656e7d687269152d6e70531faa8f",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4"
+   ],
+   "sha256": "991bb1fe01c740d7ee86b7efdb4183fae5ab39b044e0f47a76ed755906af9d7b",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3"
+   ],
+   "sha256": "eafd15345811a08cfa2521ada1304eebc95e63ac0105362c8ed00de3a71123bd",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "81945e65993eff893426788bffcc231acaa2a7816a717bae9fa2f8048c519966",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     3469,
+     3469,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "464c207cd0e984a5911df893006f36107832ffa4b321eb0df229f638106deffb",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     8614,
+     8614,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "c46b177f784922b950ac407f3305c2934de1f5f9a095097645f0c39fb720dcae",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ],
+    [
+     442,
+     443,
+     "def kernelToSaturation (d : G →* D) (L K : Subgroup G) :\n"
+    ],
+    [
+     445,
+     446,
+     "theorem kernelToSaturation_rel_iff (d : G →* D) (L K : Subgroup G)\n"
+    ],
+    [
+     455,
+     456,
+     "noncomputable def kernelCosetToSaturationCoset (d : G →* D) (L K : Subgroup G) :\n"
+    ],
+    [
+     460,
+     461,
+     "theorem kernelCosetToSaturationCoset_injective (d : G →* D) (L K : Subgroup G) :\n"
+    ],
+    [
+     469,
+     470,
+     "theorem kernelCosetToSaturationCoset_surjective (d : G →* D) {L K : Subgroup G}\n"
+    ],
+    [
+     535,
+     536,
+     "def subgroupMapRestriction (d : G →* D) (K : Subgroup G) :\n"
+    ],
+    [
+     540,
+     541,
+     "theorem subgroupMapRestriction_surjective (d : G →* D) (K : Subgroup G) :\n"
+    ],
+    [
+     544,
+     545,
+     "theorem subgroupMapRestriction_rel_iff (d : G →* D)\n"
+    ],
+    [
+     553,
+     554,
+     "noncomputable def relativeCosetComapMap (d : G →* D)\n"
+    ],
+    [
+     559,
+     560,
+     "theorem relativeCosetComapMap_injective (d : G →* D)\n"
+    ],
+    [
+     569,
+     570,
+     "theorem relativeCosetComapMap_surjective (d : G →* D)\n"
+    ],
+    [
+     578,
+     579,
+     "noncomputable def relativeCosetComapEquiv (d : G →* D)\n"
+    ],
+    [
+     585,
+     586,
+     "noncomputable def imageCosetEquivSaturation (d : G →* D)\n"
+    ],
+    [
+     831,
+     832,
+     "structure ZHatIndex where\n"
+    ],
+    [
+     834,
+     835,
+     "instance (i : ZHatIndex) : NeZero i.modulus :=\n"
+    ],
+    [
+     836,
+     837,
+     "def zHatIndex (n : ℕ) (hn : 0 < n) : ZHatIndex :=\n"
+    ],
+    [
+     838,
+     839,
+     "abbrev ZHatAmbient : Type 0 :=\n"
+    ],
+    [
+     840,
+     841,
+     "def zHatDiagonal : ℤ →+* ZHatAmbient where\n"
+    ],
+    [
+     854,
+     855,
+     "def zHatIntegerSubring : Subring ZHatAmbient :=\n"
+    ],
+    [
+     856,
+     857,
+     "abbrev ZHatClosureModel : Type 0 :=\n"
+    ],
+    [
+     1018,
+     1019,
+     "theorem zmod_cast_eq_of_nsmul_eq\n"
+    ],
+    [
+     1469,
+     1470,
+     "theorem degreeCardinal_lt_aleph0 :\n"
+    ],
+    [
+     1475,
+     1476,
+     "theorem relativeDegreeCardinals_lt_aleph0 (D : DegreeData G) :\n"
+    ],
+    [
+     1500,
+     1501,
+     "theorem relativeResidueDegreeCardinal_lt_aleph0\n"
+    ],
+    [
+     1505,
+     1506,
+     "theorem relativeRamificationIndexCardinal_lt_aleph0\n"
+    ],
+    [
+     2029,
+     2030,
+     "theorem extensionInertiaWithin_le_normalizedDegree_ker\n"
+    ],
+    [
+     2091,
+     2092,
+     "def normalizedExtensionImageAdd (D : DegreeData G)\n"
+    ],
+    [
+     2097,
+     2098,
+     "theorem normalizedExtensionImageAdd_index_ne_zero\n"
+    ],
+    [
+     2263,
+     2264,
+     "def continuousQuotientMk\n"
+    ],
+    [
+     2269,
+     2270,
+     "def continuousQuotientLift\n"
+    ],
+    [
+     2282,
+     2283,
+     "def continuousSubgroupSubtype\n"
+    ],
+    [
+     2288,
+     2289,
+     "theorem exists_openNormalSubgroup_not_mem\n"
+    ],
+    [
+     2335,
+     2336,
+     "theorem injective_of_topologicallyGenerates_zHat_one\n"
+    ],
+    [
+     3496,
+     3497,
+     "def absoluteConjugationEquiv {G : Type*} [Group G] [TopologicalSpace G]\n"
+    ],
+    [
+     3508,
+     3509,
+     "theorem mem_absoluteExtension {G : Type*} [Group G] [TopologicalSpace G]\n"
+    ],
+    [
+     3542,
+     3543,
+     "theorem relativeCosetAction_absoluteConjugate [ContinuousMul G]\n"
+    ],
+    [
+     3726,
+     3727,
+     "theorem relativeCosetAction_towerProductEquiv\n"
+    ],
+    [
+     3746,
+     3747,
+     "theorem finiteTowerNormTransApplyAux\n"
+    ],
+    [
+     3941,
+     3942,
+     "theorem relativeCosetAction_conjugate\n"
+    ],
+    [
+     4493,
+     4494,
+     "theorem unitRepresentationOverK_isTrivialOnExtension\n"
+    ],
+    [
+     4997,
+     4998,
+     "theorem frobeniusFixedField_mappedRelIndex (D : DegreeData G)\n"
+    ],
+    [
+     5683,
+     5684,
+     "noncomputable def inertiaCosetToExtensionCoset (D : DegreeData G)\n"
+    ],
+    [
+     5697,
+     5698,
+     "theorem inertiaCosetToExtensionCoset_injective (D : DegreeData G)\n"
+    ],
+    [
+     5728,
+     5729,
+     "noncomputable def inertiaCosetToDegreeKernel (D : DegreeData G)\n"
+    ],
+    [
+     5752,
+     5753,
+     "theorem inertiaCosetToDegreeKernel_bijective (D : DegreeData G)\n"
+    ],
+    [
+     5852,
+     5853,
+     "def inertiaConjugationEquiv (D : DegreeData G) (K : ClosedSubgroup G)\n"
+    ],
+    [
+     5877,
+     5878,
+     "theorem conjugate_mem_maximalUnramifiedField (D : DegreeData G)\n"
+    ],
+    [
+     5892,
+     5893,
+     "noncomputable def inertiaConjugationCosetEquiv (D : DegreeData G)\n"
+    ],
+    [
+     5922,
+     5923,
+     "theorem inertiaConjugationCosetEquiv_mk (D : DegreeData G)\n"
+    ],
+    [
+     5929,
+     5930,
+     "theorem relativeCosetAction_inertiaConjugation (D : DegreeData G)\n"
+    ],
+    [
+     5962,
+     5963,
+     "theorem relativeNorm_normalizingAction (D : DegreeData G) (A : Rep ℤ G)\n"
+    ],
+    [
+     6072,
+     6073,
+     "noncomputable def frobeniusFixedCosetToClosureCoset\n"
+    ],
+    [
+     6090,
+     6091,
+     "theorem frobeniusFixedCosetToClosureCoset_bijective\n"
+    ],
+    [
+     6133,
+     6134,
+     "theorem frobeniusClosure_inf_degreeKernel (D : DegreeData G)\n"
+    ],
+    [
+     6167,
+     6168,
+     "def kernelPowerCosetMap (D : DegreeData G) [IsTopologicalGroup G]\n"
+    ],
+    [
+     6177,
+     6178,
+     "theorem kernelPowerCosetMap_injective (D : DegreeData G)\n"
+    ],
+    [
+     6258,
+     6259,
+     "theorem kernelPowerCosetMap_bijective (D : DegreeData G)\n"
+    ],
+    [
+     6350,
+     6351,
+     "noncomputable def frobeniusNormIdentityCosetMap (D : DegreeData G)\n"
+    ],
+    [
+     6368,
+     6369,
+     "theorem frobeniusNormIdentityCosetMap_commutes (D : DegreeData G)\n"
+    ],
+    [
+     6408,
+     6409,
+     "theorem frobeniusNormIdentityCosetMap_bijective (D : DegreeData G)\n"
+    ],
+    [
+     6475,
+     6476,
+     "theorem relativeCosetAction_frobeniusNormIdentityCosetEquiv\n"
+    ],
+    [
+     6517,
+     6518,
+     "theorem frobeniusQuotientAction_relativeNorm (D : DegreeData G)\n"
+    ],
+    [
+     6994,
+     6995,
+     "theorem extensionNormalizedDegree_pow_of_degreeOne (D : DegreeData G)\n"
+    ],
+    [
+     7138,
+     7139,
+     "theorem frobeniusClosure_power_mul_le (D : DegreeData G)\n"
+    ],
+    [
+     7319,
+     7320,
+     "theorem frobeniusPowerFixedField_relIndex (D : DegreeData G)\n"
+    ],
+    [
+     8104,
+     8105,
+     "theorem transport_fixed_coe\n"
+    ],
+    [
+     8111,
+     8112,
+     "theorem relativeNorm_transport_coe\n"
+    ],
+    [
+     8543,
+     8544,
+     "theorem ambientFixedAddSubgroup_transport_coe\n"
+    ],
+    [
+     8549,
+     8550,
+     "theorem valuationAt_transport\n"
+    ],
+    [
+     11315,
+     11316,
+     "theorem valueModulo_nsmul\n"
+    ],
+    [
+     11326,
+     11327,
+     "theorem classFieldAxiom_unramifiedUnits_hMinusOne\n"
+    ],
+    [
+     11449,
+     11450,
+     "theorem classFieldAxiom_unramifiedUnits_hZero\n"
+    ],
+    [
+     11830,
+     11832,
+     "abbrev I := TunnellProfiniteCoordinate.equiv\nabbrev Z := TunnellProfiniteCoordinate.Z\n"
+    ],
+    [
+     12173,
+     12174,
+     "private theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H3 := TunnellFiniteCoboundaryActual.actual\n\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "91f983cba4a75546f56498915a44d6f867b2e391bf19612da4835159358d3f92",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     12850,
+     12850,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "391d0d5b36e233786cc838810ca2f943bb2c0701fb97415e9a4de8e73a0e80b7",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     7162,
+     7162,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "80b1fbfe4b0fd9a7cd94b6fffddf112a55ed39f38f0f4ab950ab388bca82044e",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     2581,
+     2581,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "83351db0f3be4055b0dc1f6621b3c0d993a927d99e09b9774bc320f80bf9a5f2",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     11522,
+     11522,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "100305ac77882eada9677bbfca8051b1f4d03f916d27f3d6cfa5aab43edf9687",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     831,
+     831,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2"
+   ],
+   "sha256": "66b76480036c9fe270878dd55dc49dc40275b448c7db834b2df9787e29ec3382",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4"
+   ],
+   "sha256": "3f4e15d836f8bcfb75c67070e44304e384f1a585c565c59d278cb69c97180105",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H4"
+   ],
+   "sha256": "983c4c44a8af7230d5e6a12ff3a3c8abd1c3f14a13da6a4adc242c9d9e69a6cc",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "39fae4fc3c3a325b1fa7a961919369f62d8f8c1394bf96c0f74a11276213bfd9",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     3,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     7087,
+     7087,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "77ebdb60e4562fe755c0c00ddf3e48d4dda270e3c8eb27ba52fece616d3e423f",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     5893,
+     5893,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "bb28acb69b9e89065bad353f34de956c7f921e24653924787df2c62b94f582f9",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     8893,
+     8893,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "3a4dca23fe7a055b18c9bea4d20669aa5c13be4084eb963dabf4f2b968dc9579",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     4913,
+     4913,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "6fb5f5689e09eceb421c51d3952906d6fe0b1b51d78111973be55ccf3610e442",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     5745,
+     5745,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "2c6b5c81866739bb3b87339c025700f9db419d990936bd6220e25b38bfa46328",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     5203,
+     5203,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "f2f0683e8ade3c8d5f4c9e2e26345f8845fe5d2d1ebc8092019ff61f2141cbd7",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     6208,
+     6208,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "ec9167ca8aed5db3479014f08035e8f6cd35aded35285d3bfcc3cb636a378bd5",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     6475,
+     6475,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2"
+   ],
+   "sha256": "150f82b0438a9c9e9bd13c6e20b75aeecefb81ea56412ed28856c5fc667fe605",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2"
+   ],
+   "sha256": "a19a9e19093ed300ca3dcc731271367d77b9422f0a164297fdeb9a24625645ba",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "17d900a36d4a70e51637cae11b27133e6f6d5f0583c6810477814e964037460f",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     7198,
+     7198,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "f6d5e2b1bf50096d8a4c9adb19181d42cb4a95f363df82594bcba4828c0dae0d",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     5833,
+     5833,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "dcff63dfc3cbb4967a12b7d972e58dcb3ec9b49ee03e72a6930602b58c3bc031",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     129,
+     129,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "2b07cead6e088ec8c63533cb4eabab8c6623e8cb8120768465c6e90d1c2a00b7",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     202,
+     202,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "7c49350bc9c0ecd3e514049d8458facfa4e355e08254b11b0562689f17472495",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4"
+   ],
+   "sha256": "17fea8cd771a6ed6a58636baced11e30b33aff779d6c865041b5e3dc29b7e52f",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H4"
+   ],
+   "sha256": "b1ef6e556f0ce56f7ef477297caa03667918cadcc8061ed90408584a1e00e0c9",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4"
+   ],
+   "sha256": "fe032b88ebc80507ed2b2dff6630902b7389116da044760ed4ca9dab43681a73",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "611c71152bfca87bfaffdafcf895ac344d9708cc61b0701349a53599b30f19e8",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     183,
+     183,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "704ebbf1f3f3ad3159d825e3f7fc846426c578a4a802729aa919250c262faa06",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     12108,
+     12108,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "8b4c0b9cd3b69abad6c17e8d19533b1cc420011c63bbb15375869cc587bf44fa",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     12665,
+     12665,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H4"
+   ],
+   "sha256": "42b119c87c2055d9667755e60579d4f0cf6207781a24faca8ebe191d340769a3",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1.H4 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1"
+   ],
+   "sha256": "f585b7e7c467c40d6987023f0568d3bff17c2cf380fbab6cd3966b2d9964c5f1",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1\npublic import Mathlib\n"
+    ],
+    [
+     892,
+     893,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     10649,
+     10649,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1"
+   ],
+   "sha256": "bfe21ec3f84a770d3b5b56da4221ecf4878365310791167e3dea2f9d4a4aa25c",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1\npublic import Mathlib\n"
+    ],
+    [
+     12285,
+     12285,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1"
+   ],
+   "sha256": "a6cd5b55f39266dbfd15bb8c1072ad71378f036dbff2d1655591050792d7ee9e",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1\npublic import Mathlib\n"
+    ],
+    [
+     3973,
+     3974,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     11276,
+     11276,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1"
+   ],
+   "sha256": "4ffc774c6a641f8f861a7b0000df720e5c68e264a7243f4159c4ffba3e93b65d",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1\npublic import Mathlib\n"
+    ],
+    [
+     13224,
+     13224,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "828bcdee6b8d3dcef858d63006de8662a206fc69df6014b7f5ae93201f264fa3",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     12468,
+     12468,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4"
+   ],
+   "sha256": "363b7bf7d22aa1e198560eedc75741d59bade7a561d1d76bbe4bdc1d0f4adc6b",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "ca4216d9a0e95d4a719b3740aca7896a145f1002672dba3b08efe428d659174e",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\npublic import Mathlib\n"
+    ],
+    [
+     3373,
+     3375,
+     "instance instTopologicalSpaceSubtypeUnitsMemSubgroup : TopologicalSpace (DiscreteNthRootsSubgroup L n) := ⊥\ninstance instDiscreteTopologySubtypeUnitsMemSubgroup : DiscreteTopology (DiscreteNthRootsSubgroup L n) :=\n"
+    ],
+    [
+     12827,
+     12827,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "21c30c3da7bb2ded753278520af17f3145a65ef197bc7a90d04905df06392a4e",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\npublic import Mathlib\n"
+    ],
+    [
+     3720,
+     3720,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "d09173b835304b8d79cddc6b00fe426dfb160500df4723e27c732ba626c262c1",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\npublic import Mathlib\n"
+    ],
+    [
+     890,
+     891,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     11679,
+     11679,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "959a41c08866fb75a2755b77b3a25b078ca07144e122a41aa63bbf1f76690030",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1\npublic import Mathlib\n"
+    ],
+    [
+     909,
+     910,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     12136,
+     12136,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "cf8402c072a6ed00ba469a64f5ff60cc8fc20681a4b4cb1850e95cdce780e88b",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     890,
+     891,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     11424,
+     11424,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H4"
+   ],
+   "sha256": "5d3dc0a698c18a80e4c885207aa77c2ad5aa09299872b8aede97b1638642f856",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H3"
+   ],
+   "sha256": "7f35315299e978f3a45cd40374b1230a25b839e15072ba31872d8aba2455137b",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "19ed016b5f8e2ef6a0645e2cb961f8b65cdb740b99a933e5c6aba4a3dd0c53bd",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     12271,
+     12271,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "68e31e47c6947cf30a3ede0b8216182de95690adff75e87b8ff3c8169a64fcae",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     14196,
+     14196,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "d29c01c22a3bfd471a616c0e98ab7ec77173e9faa4462d104cdb6e7446ad436f",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     7804,
+     7804,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H3"
+   ],
+   "sha256": "58fa8ce6714fd4ed2c7430e1220d0953c89349be4e269c8215d52fd2855952a8",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H3"
+   ],
+   "sha256": "d9236b1ace6cd9304362a8565e69a6b92feb1c5bd37422a0b0962a2d77c06535",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "c865684d5eb79be243d3d14e9cd19e5966662f9f43069874d484fadae89faf49",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     3469,
+     3469,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "b271a7bd20f1b87b371e3fe9a75b09fbf87fc3b1d9a00c157889970a5884e1b5",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     8614,
+     8614,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3"
+   ],
+   "sha256": "919a5e2e9ebd949cf6ea852439c8780cf5c262a9c2a714b3269c54a783a3346f",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     12174,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1.H3 := VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "6141878dfa92ab12f81bba4e2d9f0ad80da8f8ac2c27ec89890feaaf58822119",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     12850,
+     12850,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "7edf9e40cf2e4b7b60b80844e9681305fa9b03e8b7f34ed0775d91ad548183ed",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     7240,
+     7240,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "150e0841a04b2fb3084acf25f247e3612e04522be5fa40dc91e000d8d8f811ce",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     12610,
+     12610,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "6a20e3d5cb19c55957c9b1f05feed9ea657965c948fa82b5bf52081e0e61a74b",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     759,
+     759,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H3"
+   ],
+   "sha256": "8a8ced156e272559928e27f55dd7eacb2c1ecc5de2ed23f5584fc6b9e0dfb2fb",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H3 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H3"
+   ],
+   "sha256": "3d75b87356e4238d88cdbb4b588eb3bdca3b3981020a78114720d42660d5a23f",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1.H1 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H3\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1"
+   ],
+   "sha256": "aebe397c6a7ba6687dd7ccf072b36fa26bbff37033530b045283ef76cf2d26ef",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     10557,
+     10557,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1"
+   ],
+   "sha256": "a8e0ce5fee122ea71e32e81cc56fa4ec17fb9d62b0f7c1f8dc23479ac42b767e",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     13816,
+     13816,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1"
+   ],
+   "sha256": "f739778b9f3592eb546c0b1d97ef64cd8546e019c26db4fa23bce91b6a74acb8",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     13413,
+     13413,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H4"
+   ],
+   "sha256": "f317702c5c0a34eb556c7ebf7157768945a448c5dde474907cb247921a99a19c",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1"
+   ],
+   "sha256": "c566f13526fd8f6cce38fba2060bef3debe851476a27a471fe9f364b011fa58a",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     4454,
+     4455,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     12600,
+     12600,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H2",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H4"
+   ],
+   "sha256": "11c2a42ae71f99d815ea6fe84c2e00db326d967cf3d86dda671b0b3d7c7989f9",
+   "text": "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H2\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H4\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H2 :=\n  OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H2 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H4\n"
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "76de716317ca68ebcfb3ae3ea6ff175bb920c7393e599987da4185893218631c",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     3469,
+     3469,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "d394f44d0ede2068a4e8a76fc783d5cc2dc144c3506a056336b1ac4ad3b71ba6",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     8614,
+     8614,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3"
+   ],
+   "sha256": "832bc0872013160d3c597de0c4c81c1550f488ed7efcc39071015361a3dae535",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     12174,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1\npublic import Mathlib\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1.H3 := VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1_H3\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "e9b20d127612f2e2094ea07af2e6dd2718dc05a03e81bfc3da822a53386858e9",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     12850,
+     12850,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1"
+   ],
+   "sha256": "30a7171d10b23e48d6572bd1aeda4eb7a1c301585d185e85ab9cc09c070027da",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     7384,
+     7384,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1"
+   ],
+   "sha256": "ca41465e6eef0f868e918fc3faa737d546bda19cf2fd03a051dd9173ec861f8a",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     10052,
+     10052,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "7e68958bc5a99260a90277d6a3fd1117cb9d9b1f2a84415d9d3a694fa6cd8729",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1\npublic import Mathlib\n"
+    ],
+    [
+     2486,
+     2486,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H3 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1.H3 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "b089fb3bed5aa1c28fc876372393e49917c63983a8795544aa5fca83f22067dd",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     890,
+     891,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     11452,
+     11452,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H4 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1.H4 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "1b74833bebaa0738fd2ef86cdc5f071e9d78734c620cd0308b01d6dff2ca77d3",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     890,
+     891,
+     "        simp only [div_eq_mul_inv]; ac_rfl\n"
+    ],
+    [
+     9119,
+     9119,
+     "\npublic theorem VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1",
+   "imports": [],
+   "sha256": "731cd743f57eaffb5bc8a2f49a1b70179deb18be19f63eda3a7df0a2fafb81b5",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import FormalConjectures.Wikipedia.CongruentNumber\npublic import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1"
+   ],
+   "sha256": "8a0ff06ab693b91bf390040e90ab5a146e5f2f0d8fd049330f9be5a71efeba9e",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     4,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1\npublic import Mathlib.NumberTheory.FLT.Four\npublic import Mathlib.NumberTheory.PythagoreanTriples\npublic import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1"
+   ],
+   "sha256": "0e051547001735f27bef95e4376bd8096c951e8462e0d52fad50c39f8cda858e",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1\npublic import Mathlib.NumberTheory.Zsqrtd.GaussianInt\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "c2d81a83dcfc3ecb2ae40bef1c5d649e0ae6c2397b191f075fb514570b1b82f2",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     3,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1\npublic import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass\npublic import Mathlib.Analysis.Calculus.LogDeriv\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "d5f92d751b43c8d7feb48d2386022927de57f15637b8fcbbc1a9705607afa628",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "59e4bff1baba91e66bc4d2a253ad520b651422c42b79e16b830c684a1910edcd",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "59769b5ae419ed077e14e0f8c9740616d37f874586cb232a78f6f969bc9585cf",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "67e7138a157cca1df92629a0a8b78a92c024fad6d087f6315f695ca6bcdca740",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "f0dda7ab2600f20dfcaf81e95899070c3d646d37c47cb9a8a97267982b1e96c2",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "c0593f1ffd4dfa78d9fb25488f05dc08815a7abbe95fe5002f8332c748a19e24",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "dcfc99dca6c16e75b9f27998e58f225a7c57d110c9c5eeb1c21417f8e3e261d0",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "6c58b11ab4e431d35e16abce1444f9c8c760b7baefd1618313e01efe3b493c5c",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "ab51af58e9cbbbcb1779af6cdd95125ef46165b989cead4a4d1823b5db2d2256",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "278dcb8c9b6d38c0e23b6ba14f0ce8b3e7160fbd2a3a5f84891855b01e5328e1",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "da3bbb7ac6c4eb3f55b29ff2093ab370902cb687432992f8372683bb1a5d9f08",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "cf79fb4a0aca99714d38f94aa6086a7a60368c92018872badac80586f17f57f4",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "6a736faf051ed59f86772a8c6dfe58ca2d760579c8279c4cdb36196a1f5ff62d",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "89e0d6b535fee0a8c0d96fa0c90647c6b0d703add1eb865f867c8c0c4a4a5758",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "84c837599c6935c98da49c8084d3ffe041b582b4929d962a13af32e95ee41112",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "b560d772031c0fb2e9cb181997af536f4a14c58f41502eb11925102c5b46fea1",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "8bd11b0c6feca120b9d4f8850499839b0557264bac0fdad1560ef5079fd9069a",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "86b82935ca985300411b4cd974ff43256dffe22e30b079fb6e3140f321563c34",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "cd7895f10f03562dbdc48fdf3c4ab454bdd08e19532cc4c1445ceb63e977e1ed",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "8c14e017a1989fd9354301b16ac05e91b62526bb75e3195a0e6bfea7a14abe5a",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "92aa1f67504c1443ffaa89f71ca617528fb0aff25899de68e9581fca706a27df",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H4_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "a1e0d25c8e8a6e4d8a767e30dba2d62681ab039a3936cf36c454771489a9f456",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1"
+   ],
+   "sha256": "be31586bf5309c62cbc60c43ffeec19a58c1b22d4ae12733f3a1a4ca25416d07",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "b4652a031b330a95ba26f68fdc04b216ed8f5ce9bb2ca653976f3da4e893c6e0",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "b2c93b3864dc788a2043b1bf32ccf9190e7ef74137a510152de50f320bb62be0",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1"
+   ],
+   "sha256": "c8ddc90c9be6bcd677b2ec79ec6b734d1b55458bb7c85d1a83a8148bf53d98d1",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "382018cc557dc9f98aba73554e9c3694df11090f594c0e90bf045e3b249a9cbb",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1"
+   ],
+   "sha256": "1d41de2e64f6ac4d75981a07f0242c49bde8fe8a62a84ec350fa169099dbdab9",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H1_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "82c01390d973610f9ae531a10b370bf124ffebc3e4dbb2f56a1e884cb89a473b",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1"
+   ],
+   "sha256": "567347905ab4451b8c0ed40f1300924f143e56ae99526b6d36fab3221f838d1a",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1_H2_R1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1"
+   ],
+   "sha256": "966111c913bd7f6046809de75fd5b0a3f8fbce174812569fde8d69d1076909f0",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R1\npublic import Mathlib\n@[expose] public section\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWStatements0",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1"
+   ],
+   "sha256": "5cbc49d9172ac95b598f06949315658afa4904ca200ae7e5442fb495875ed060",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     13,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1\n@[expose] public section\nnamespace OddCW.Level0\n"
+    ],
+    [
+     50,
+     51,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n →\n"
+    ],
+    [
+     54,
+     67,
+     "end OddCW.Level0\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWStatements1",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1",
+    "OddCWStatements0"
+   ],
+   "sha256": "97741ed80a2d312a8f2b5d531b3a8eb5e803d930dda6214ebd67c1d1528f912b",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     13,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1\npublic import OddCWStatements0\n@[expose] public section\nnamespace OddCW.Level1\n"
+    ],
+    [
+     62,
+     63,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → ∀ P : (⟨0,0,0,-(n:ℚ)^2,0⟩ : WeierstrassCurve ℚ).toAffine.Point,\n"
+    ],
+    [
+     65,
+     66,
+     "theorem main : H1 → H2 → OddCW.Level0.H2 := by\n"
+    ],
+    [
+     73,
+     74,
+     "end OddCW.Level1\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWStatements2",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "OddCWStatements1"
+   ],
+   "sha256": "bc93306d6880f7f7c4aa7381873677bd2bdcc5b167f6feb49aaeb4b752408699",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     14,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1\npublic import OddCWStatements1\n@[expose] public section\nnamespace OddCW.Level2\n"
+    ],
+    [
+     32,
+     33,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → ∀ c : ℚ, c≠0 → logDeriv G 0=(c:ℂ) → ∀ B : ℕ,\n"
+    ],
+    [
+     73,
+     74,
+     "theorem main : H1 → H2 → OddCW.Level1.H2 := by\n"
+    ],
+    [
+     80,
+     81,
+     "end OddCW.Level2\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWStatements3",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+    "OddCWStatements2"
+   ],
+   "sha256": "039ac421043346985f559391fe006fc49c28ddfd4091fb56767bf0ef09e87e19",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean",
+   "edits": [
+    [
+     0,
+     7,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import OddCWStatements2\n@[expose] public section\nnamespace OddCW.Level3\n"
+    ],
+    [
+     25,
+     26,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → ∀ (m:ℕ), 0 < m → (4*n).Coprime (a*m) → ∀ z:ℂ, (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     43,
+     44,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → (∀ (m:ℕ), 0 < m → (4*n).Coprime (a*m) → ∀ z:ℂ, (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     63,
+     64,
+     "theorem main : H1 → H2 → OddCW.Level2.H1 := by\n"
+    ],
+    [
+     68,
+     69,
+     "end OddCW.Level3\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWStatements4",
+   "imports": [
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+    "OddCWStatements3"
+   ],
+   "sha256": "817e82200000d0acf0b2445b1fed9373b0beb44f79a5f578e8aa871511405432",
+   "source": "reductions/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+   "edits": [
+    [
+     0,
+     7,
+     "module\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import OddCWStatements3\n@[expose] public section\nnamespace OddCW.Level4\n"
+    ],
+    [
+     38,
+     39,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → (∀ (m:ℕ) (z:ℂ),0 < m → (4*n).Coprime (a*m) → (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     58,
+     59,
+     "theorem main : H1 → H2 → OddCW.Level3.H2 := by\n"
+    ],
+    [
+     67,
+     68,
+     "end OddCW.Level4\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OddCWStatements1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H1",
+    "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "dc7a84dd2f683d09e5d74516b7903b7be4db21a40af728c8f4811ab901a1c4d4",
+   "text": "module\npublic import OddCWStatements1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H1\npublic import OddCWT_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2 : OddCW.Level0.H2 :=\n  OddCW.Level1.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2",
+   "imports": [
+    "OddCWStatements2",
+    "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2"
+   ],
+   "sha256": "0d85ae352e3abe44bd48e18076fd46f5325b3bf75451d48b73fc9918f4a5fa69",
+   "text": "module\npublic import OddCWStatements2\npublic import OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2 : OddCW.Level1.H2 :=\n  OddCW.Level2.main VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1",
+   "imports": [
+    "OddCWStatements3",
+    "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+    "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2"
+   ],
+   "sha256": "d2f20a320214f93f0076692b35727f83b7a236a9b427d71cdbcd9cecfd6bce01",
+   "text": "module\npublic import OddCWStatements3\npublic import OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1\npublic import OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1 : OddCW.Level2.H1 :=\n  OddCW.Level3.main VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2\n"
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1",
+   "imports": [
+    "OddCWStatements3",
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1",
+    "BSDTunnellWeights"
+   ],
+   "sha256": "4cf5eddf462f9ffa0621193c69420881d431295218b0becdcff8a22ddf740e16",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import BSDTunnellWeights\npublic import OddCWStatements3\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1\npublic import Mathlib\n"
+    ],
+    [
+     234,
+     235,
+     "  ∀ n m a:ℕ, (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → (4*n).Coprime (a*m) →\n"
+    ],
+    [
+     258,
+     259,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → ∀ m:ℕ, 0 < m → (4*n).Coprime (a*m) → ∀ z:ℂ, (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     266,
+     267,
+     "theorem main : H1 → H2 → OddCW.Level3.H1 := by\n"
+    ],
+    [
+     5564,
+     5565,
+     "lemma exists_divisor (n l : ℕ) (hn : (Odd n ∧ Squarefree n ∧ 1<n)) (h2 : 2<n) : ∃ q : ℕ, q.Prime ∧ q∣4*n ∧ q≠l := by\n"
+    ],
+    [
+     5566,
+     5572,
+     "  · obtain ⟨q,hq,hd⟩ := Nat.exists_prime_and_dvd (n:=n) (by omega)\n    exact ⟨q,hq,hd.trans (dvd_mul_left n 4),e ▸ hn.1.ne_two_of_dvd_nat hd⟩\n"
+    ],
+    [
+     5764,
+     5765,
+     "    (Q : κ → E.toAffine.Point) {n m a : ℕ} (hn : (Odd n ∧ Squarefree n ∧ 1<n)) (h2 : 2<n)\n"
+    ],
+    [
+     5978,
+     5979,
+     "    [DecidableEq A] {n m a : ℕ} (hn : (Odd n ∧ Squarefree n ∧ 1<n)) (h2 : 2<n) {ι κ : Type*} [Fintype ι] [Fintype κ]\n"
+    ],
+    [
+     9551,
+     9552,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → ∀ m:ℕ, 0 < m → (4*n).Coprime (a*m) → ∀ z:ℂ, (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     9614,
+     9615,
+     "    exact BSDTunnellWeights.weight_sum_zero hn8.2.1 hn8.1 hn8.2.2\n"
+    ],
+    [
+     9644,
+     9645,
+     "theorem OMA.solution : OddCW.Level3.H1 := TunnellBalancedIntegrality.main TunnellBalancedIntegrality.arithmetic TunnellPublicUnitRepresentation.result\n\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H1 : OddCW.Level3.H1 := OMA.solution\n"
+    ]
+   ]
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2",
+   "imports": [
+    "OddCWStatements4",
+    "CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1",
+    "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2"
+   ],
+   "sha256": "a4836c025deb735995f575672ba208555897144b5b7138eb234d78e71291c1b4",
+   "text": "module\npublic import OddCWStatements4\npublic import CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1\npublic import OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2 : OddCW.Level3.H2 :=\n  OddCW.Level4.main VerifiedCW.CW_T_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H1 VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2\n"
+  },
+  {
+   "name": "OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2",
+   "imports": [
+    "OddCWStatements4",
+    "OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1",
+    "BSDTunnellWeights"
+   ],
+   "sha256": "75cf744645a5d3afee1a5e79aa58aa9bacea8de28c557a746aac5286357a474f",
+   "source": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "edits": [
+    [
+     0,
+     2,
+     "module\npublic import BSDTunnellWeights\npublic import OddCWStatements4\npublic import OMAReductions.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1\npublic import Mathlib\n"
+    ],
+    [
+     5397,
+     5398,
+     "    (hf : p.Coprime (4*n)) (ha : p.Coprime (aux n)) (hn8 : (Odd n ∧ Squarefree n ∧ 1<n))\n"
+    ],
+    [
+     5413,
+     5414,
+     "    exact BSDTunnellWeights.weight_sum_zero hn8.2.1 hn8.1 hn8.2.2\n"
+    ],
+    [
+     5557,
+     5558,
+     "    (hn8 : (Odd n ∧ Squarefree n ∧ 1<n)) [Fintype (kernel n hn q)] (t : kernel n hn q → ℂ)\n"
+    ],
+    [
+     5979,
+     5980,
+     "  (hn8 : (Odd n ∧ Squarefree n ∧ 1<n))\n"
+    ],
+    [
+     8287,
+     8288,
+     "    (hn8 : (Odd n ∧ Squarefree n ∧ 1<n)) (hdeg : ∀ r, Module.finrank K ((level K n hn hp q hq) r)=(p^r).totient) :\n"
+    ],
+    [
+     8372,
+     8373,
+     "  (Odd n ∧ Squarefree n ∧ 1<n) → 2<n → (∀ (m:ℕ) (z:ℂ),0 < m → (4*n).Coprime (a*m) → (m:ℂ)*z∈M.lattice →\n"
+    ],
+    [
+     8417,
+     8418,
+     "theorem evaluate (n:ℕ) (hn:0<n) [(E (n:K)).IsElliptic] (hmod:(Odd n ∧ Squarefree n ∧ 1<n))\n"
+    ],
+    [
+     8468,
+     8469,
+     "theorem large (n:ℕ) (hn:0<n) (hmod:(Odd n ∧ Squarefree n ∧ 1<n)) (integral:TunnellProductionIntegralTower.TorsionIntegral n hn)\n"
+    ],
+    [
+     8495,
+     8496,
+     "theorem OMA.solution : OddCW.Level4.H2 := TunnellProductionEvaluation.result\n\npublic theorem VerifiedCW.OddCWT_R1_H2_R1_H2_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2 : OddCW.Level4.H2 := OMA.solution\n"
+    ]
+   ]
+  }
+ ],
+ "audit": [
+  "BSDTunnellConclusion.arithmetic",
+  "BSDTunnellConclusion.analytic_rank_zero_excludes_triangles",
+  "BSDTunnellConclusion.weakBSD_of_analytic_rank_zero"
+ ]
+}
