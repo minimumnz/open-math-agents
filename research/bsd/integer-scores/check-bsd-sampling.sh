@@ -75,6 +75,8 @@ compile "$here" BSDMarkedPartners
 compile "$here" BSDWeilTheta
 compile "$here" BSDPrimaryTheta
 compile "$here" BSDManinTwists
+compile "$here" BSDManinParityData
+compile "$here" BSDAntisymmetricPeriods
 python3 "$here/bsd-level32-weil.py"
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
@@ -91,6 +93,7 @@ import BSDGoodTraces
 import BSDMarkedPartners
 import BSDPrimaryTheta
 import BSDManinTwists
+import BSDAntisymmetricPeriods
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -174,5 +177,11 @@ import BSDManinTwists
 #print axioms BSDManinTwists.multiple59
 #print axioms BSDManinTwists.multiple67
 #print axioms BSDManinTwists.multiple83
+#print axioms BSDAntisymmetricPeriods.reflect_edge
+#print axioms BSDAntisymmetricPeriods.good_edge
+#print axioms BSDAntisymmetricPeriods.odd_difference
+#print axioms BSDAntisymmetricPeriods.odd_halfSum
+#print axioms BSDAntisymmetricPeriods.signedSum_eq_halfSum
+#print axioms BSDAntisymmetricPeriods.signedSum_ne_zero
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
