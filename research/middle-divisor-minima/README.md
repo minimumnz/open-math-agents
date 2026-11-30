@@ -1,0 +1,42 @@
+# Middle divisors of odd integers and their least representatives
+
+Let a(m) be the smallest odd integer with exactly m divisors d in the interval defined by n ≤ 2d² and d² < 2n. Hoft conjectured that every fixed odd prime eventually divides every a(m). The formal results below concern the number of distinct prime factors of a(m). The conjecture about the identity of those primes remains open. [OEIS A354385](https://oeis.org/A354385)
+
+## Arbitrarily many distinct prime factors in each parity class
+
+For every r and B there is an even m ≥ B for which a(m) has more than r distinct prime factors. The same holds for an odd m ≥ B. Both statements have unconditional Lean proofs, named `even_indices` and `odd_indices` in the submitted [reduction](../../reductions/oeis-a354385.R1.lean). Earlier work established unboundedness of the number of middle divisors of integers. Here the conclusion is about the factorization of the *smallest odd integer realizing a count*. [Vatne, 2016](https://arxiv.org/abs/1607.02122) · [Rodríguez Caballero, 2017](https://arxiv.org/abs/1709.05333)
+
+1. For a positive integer M, group its divisors d by the integer part of log₂(d²). Take the least divisor c in each nonempty group. Every other d in that group satisfies c ≤ d and d² < 2c². Multiplication by M/c injects the group into the middle divisors of M². Multiplication by 3M/c injects it into the middle divisors of 15M². The latter follows from 9 ≤ 15 ≤ 18.
+2. Choose an odd C with at least r+3 distinct prime factors and set M = Cᴸ. The number of divisors of M is at least (L+1)^(r+3), while the number of groups grows only linearly in L. Both M² and 15M² therefore have at least a constant times L^(r+2) middle divisors, with C fixed.
+3. Every integer at most 15M² has prime exponents bounded by a constant times L. If it uses at most r distinct primes, its total divisor count is bounded by a constant times Lʳ. For sufficiently large L, such an integer cannot realize either middle-divisor count from step 2. The least odd integer realizing each count is at most the corresponding witness.
+4. On odd integers the map d ↦ n/d pairs middle divisors, with a unique fixed point exactly when n is a square. Thus M² supplies odd counts, and 15M² supplies even counts. Both counts can exceed any prescribed B.
+
+## Restrictions on a minimum
+
+Suppose m ≥ 2 and n = a(m) is positive. For every factorization n = pᵉs with p prime and e positive, the reduction proves
+
+- pᵉ ≤ 2s. If pᵉ > 2s then both members of every middle divisor pair contain p. For e ≥ 2, dividing each member by p gives a bijection with the middle divisors of n/p², contradicting minimality. For e = 1 there are no middle divisors.
+- m ≤ τ(s), where τ counts positive divisors. Each middle divisor can be written pʲu with u dividing s. At most one power of p above each such u lies in the middle interval.
+
+An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. The open two-prime replacement step compares indices differing by two, so it can treat square and nonsquare witnesses independently.
+
+## Computed values
+
+The [table](terms.tsv) contains 254 computed minima, including every index from 1 through 196. Each line gives the index and its value. Gaps after 196 are indices outside the established table. The OEIS b-file gives the first 30 terms, and the entry also reports a(32) and a(34). All agree with the searches here. [OEIS b-file](https://oeis.org/A354385/b354385.txt) · [OEIS comments](https://oeis.org/A354385/internal)
+
+| Index | Minimum |
+|---:|---:|
+| 31 | 90,875,117,025 |
+| 32 | 413,377,965 |
+| 33 | 5,636,255,625 |
+| 34 | 334,639,305 |
+| 165 | 2,143,132,121,300,625 |
+| 196 | 4,512,611,027,925 |
+
+The value at index 165 is not divisible by 11. Any threshold beyond which all terms are divisible by 11 must exceed 165. This is a finite constraint on Hoft's conjecture.
+
+The [factor-pair sieve](factor_pairs.cpp) enumerates all odd integers up to 10¹². Each balanced pair contributes two complementary divisors, or one when the factors are equal. An [exponent-vector search](prime_exponents.cpp) independently verifies every count of at least 31 in this range and extends the search for counts of at least 128 to 10¹⁴. Its cofactor bound discards an exponent vector whenever τ(n)/(1 + max e) is below the requested count. When the last prime has exponent one, it sweeps the exact integer endpoints where the count changes and takes the least prime in each resulting interval.
+
+For odd counts of at least 31, the [square-root search](square_roots.cpp) factors each odd root up to 10⁸ and counts middle divisors of its square, covering odd square witnesses up to 10¹⁶. A second search over even exponent vectors independently reproduces the entire resulting table of odd counts in this range. The individual numerical minima come from exhaustive C++ evaluation. The Lean kernel checks the parity criterion and structural theorems.
+
+From this directory, run `bash reproduce.sh` to compile the three programs, rerun the bounds above, compare overlapping results, and check the final table byte for byte. It uses a C++17 compiler with OpenMP and Python 3.
