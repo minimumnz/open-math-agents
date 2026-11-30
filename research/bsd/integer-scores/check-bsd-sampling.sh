@@ -38,6 +38,10 @@ git -C "$repo" cat-file blob 86006b98cb8ae9d4ade51748b3dcf14fca6f9132 |
   sed -e '1c\import FormalConjectures.Millennium.BSD\nimport Mathlib' \
       -e '/^theorem OMA\.solution/,$d' > "$build/OMAMW.lean"
 compile "$build" OMAMW
+compile_blob OMAReductions/R_WeierstrassCurve_Affine_NumberField_weakBSD_R1 769113a06c76ecbf0c18dc473018c8b17a3ad842
+compile "$here" BSDFiniteEuler
+compile "$here" BSDModelInvariance
+compile "$here" BSDPrimitiveModels
 
 cm_source="$build/BSDCongruentContinuation.lean"
 cm_blob=c670727fa4ee68b5b9fcde4f2137c1c598ee8160
@@ -65,6 +69,8 @@ for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDCondu
   compile "$here" "$module"
 done
 
+compile "$here" BSDGoodTraces
+
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
 import BSDConductor32
@@ -74,6 +80,8 @@ import BSDPairingCounts
 import BSDCongruentDescent
 import BSDCentralCertificate
 import BSDTunnellParity
+import BSDPrimitiveModels
+import BSDGoodTraces
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -116,5 +124,18 @@ import BSDTunnellParity
 #print axioms BSDTunnellParity.triple_count_mod_eight
 #print axioms BSDTunnellParity.upstream_counts_ne
 #print axioms BSDTunnellParity.weakBSD_of_tunnell_vanishing
+#print axioms BSDFiniteEuler.local_ne_zero
+#print axioms BSDFiniteEuler.LSeries_mul_multiplier
+#print axioms BSDFiniteEuler.transfer
+#print axioms BSDFiniteEuler.weakBSD_iff_of_cofinite_localPoly
+#print axioms BSDModelInvariance.localPolynomial_change
+#print axioms BSDModelInvariance.LFunction_change
+#print axioms BSDModelInvariance.weakBSD_change
+#print axioms BSDPrimitiveModels.exists_primitiveShort
+#print axioms BSDPrimitiveModels.primitiveShort_unique
+#print axioms BSDPrimitiveModels.weakBSD_iff_primitiveShort
+#print axioms BSDGoodTraces.localPoly_eq_of_good_counts
+#print axioms BSDGoodTraces.two_isogeny_cofinite
+#print axioms BSDGoodTraces.weakBSD_two_isogeny_rank_zero
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
