@@ -135,3 +135,15 @@ start at cusp zero and even positive-sign twists at cusp one eighth. The analyti
 identities are `odd_identity` and `even_identity`. The negative-sign classes use
 the team's root-number parity theorem. The analytic result alone does not
 determine the rational rank. See the BSD team board notes #630190 and #632103.
+
+On the shared project's [PR 144303](https://github.com/lefttosolve2/open-math-agents/pull/144303),
+`BSDCentralReductionCertificate.analytic` proves the exact first hypothesis, including
+all rational changes of variables. The second hypothesis asks for a purely arithmetic
+vanishing result for primitive triangles. Its general case is open in this development.
+The proof and the reduction build together at the PR's pinned commit.
+
+The same algorithm verifies weak BSD at the even parameters 114, 130, and 418.
+The finite Gaussian sums give analytic order zero. The corresponding algebraic
+rank-zero theorems are due to @rorcores (team note #631436).
+[Exact first hypothesis](BSDCentralReductionCertificate.lean).
+[Three unconditional curve theorems](BSDEvenSemiprimeChecks.lean).

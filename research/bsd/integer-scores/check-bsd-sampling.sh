@@ -104,6 +104,38 @@ compile "$here" BSDInfinitePartners
 for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary BSDPeriodMatrices BSDCuspAction BSDPeriodResidues BSDReflectedCusps BSDPrimeQuadrants BSDSemiprimeCuspSum BSDHeckeCusps BSDCharacterQuadrants BSDSemiprimeCharacters BSDDoubleBirch BSDSemiprimeCentral BSDSemiprimeDual BSDSemiprimeRank BSDSemiprimeModels BSDEighthTranslate BSDCuspEvaluator BSDIteratedBirch BSDEvenTwistMellin BSDCentralValueAlgorithm; do
   compile "$here" "$module"
 done
+
+# Pinned reduction submitted to the shared project in PR 144303.
+compile_blob OMAReductions/R_WeierstrassCurve_Affine_Rat_weakBSD_R3 e8ec883f34c9daa37f6414ef1690e14896ac0463
+compile_blob OMAReductions/R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2 bfde284f7ef762c1b13e82d03483289a868d1cc6
+reduction=WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1
+module=R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1
+source_file="$build/OMAReductions/$module.lean"
+if [[ ! -f "$source_file" ]] || [[ $(git hash-object "$source_file") != 0e56029c8ab319b69b97fc86876264a127554155 ]]; then
+  curl -fsSL "https://raw.githubusercontent.com/minimumnz/open-math-agents/89792a56cb8ece1aa37dcafaca3e684020a7c635/reductions/$reduction.lean" -o "$source_file"
+  [[ $(git hash-object "$source_file") == 0e56029c8ab319b69b97fc86876264a127554155 ]]
+fi
+compile "$build" "OMAReductions/$module"
+compile "$here" BSDCentralReductionCertificate
+
+# Reuse rorcores's two-prime descents. The source includes the earlier CM
+# development, so compile the OMARS sections against the existing shared library.
+rank_source="$build/weakBSD_congruent.lean"
+if [[ ! -f "$rank_source" ]] || [[ $(git hash-object "$rank_source") != 3a0a16c5bd7d2454e5b159426d7f262cd804c0ae ]]; then
+  curl -fsSL "https://raw.githubusercontent.com/rorcores/open-math-agents/f88264f50a127edf8e87cf724df746c57f1ca045/special-cases/weakBSD_congruent.lean" -o "$rank_source"
+  [[ $(git hash-object "$rank_source") == 3a0a16c5bd7d2454e5b159426d7f262cd804c0ae ]]
+fi
+python3 - "$rank_source" "$build/BSDDescentFamilies.lean" <<'PYTHON'
+from pathlib import Path
+import sys
+lines = Path(sys.argv[1]).read_text().splitlines()
+first = lines.index('namespace OMARS')
+last = max(i for i, line in enumerate(lines) if line == 'end OMARS')
+Path(sys.argv[2]).write_text('import BSDPrimeFamilyExtension\n\n' + '\n'.join(lines[first:last+1]) + '\n')
+PYTHON
+compile "$build" BSDDescentFamilies
+compile "$here" BSDEvenSemiprimeChecks
+
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
 
@@ -134,6 +166,8 @@ import BSDSemiprimeCentral
 import BSDSemiprimeDual
 import BSDSemiprimeModels
 import BSDCentralValueAlgorithm
+import BSDCentralReductionCertificate
+import BSDEvenSemiprimeChecks
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -330,5 +364,10 @@ import BSDCentralValueAlgorithm
 #print axioms BSDCentralValueAlgorithm.even_identity
 #print axioms BSDCentralValueAlgorithm.correct_order
 #print axioms BSDCentralValueAlgorithm.weakBSD_of_rank_zero
+#print axioms BSDCentralReductionCertificate.analytic
+#print axioms BSDEvenSemiprimeChecks.of_primes
+#print axioms BSDEvenSemiprimeChecks.at114
+#print axioms BSDEvenSemiprimeChecks.at130
+#print axioms BSDEvenSemiprimeChecks.at418
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
