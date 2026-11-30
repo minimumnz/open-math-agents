@@ -7,6 +7,7 @@ a(12) =  2,477,402,378
 a(13) = 11,890,646,440
 a(14) =  5,591,723,860
 a(15) = 17,609,764,982
+a(16) = 202,521,677,124
 ```
 
 Thus **a(13) > a(14)**. The two computations below independently establish the first occurrences of the runs of lengths 13 and 14. They both reproduce all eleven terms in the published table. Each program carries the length of a run across block boundaries and records it only when the first following even-part representation closes it.
@@ -84,3 +85,19 @@ The script checks the soundness proof, compiles the verifier, and runs both case
 [1, 5591723860) width=262144 fuel=21332 passed=true
 [5591723860, 5591723861) width=262144 fuel=2 passed=false
 ```
+
+## The first exact run of 16
+
+The first run of exactly 16 starts at **202,521,677,124**. Its immediate neighbors are rows 202,521,677,123 and 202,521,677,140. [LongRuns.lean](LongRuns.lean) gives a middle factor pair for every row in the run. The kernel also verifies that both neighboring rows have an even number of parts, using factorizations of twice their indices. Two exhaustive searches establish that the run is the first.
+
+The [dense search](dense_runs.cpp) marks all middle-factor products in successive blocks and joins runs across the block boundaries. The [odd-index search](long_runs.cpp) uses a necessary condition for a run of length L. Starting at its first odd index, there must be at least floor(L/2) consecutive odd indices with a middle factor pair. It finds those candidates with bit operations and checks both possible starts by factoring individual integers. The odd-index scan found no run of length 17 or greater with a start below 4,000,000,000,000. This last bound comes from one search.
+
+```sh
+g++ -O3 -std=c++20 -fopenmp dense_runs.cpp -o dense_runs
+g++ -O3 -std=c++20 -fopenmp long_runs.cpp -o long_runs
+OMP_NUM_THREADS=4 ./dense_runs 202521677141
+OMP_NUM_THREADS=4 ./long_runs 1 1000000000000 16
+OMP_NUM_THREADS=4 ./long_runs 1000000000000 4000000000000 17
+```
+
+The first two commands that run a search both report `16 202521677124`. The third search prints no hits. The odd-index search takes an inclusive lower and exclusive upper bound on starting positions. It checks the end of each candidate run even when the run crosses that upper bound.
