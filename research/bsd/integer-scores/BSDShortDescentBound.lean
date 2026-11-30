@@ -54,7 +54,7 @@ def exceptional : Finset (Ideal (R A B)) := by
   classical
   exact (normalizedFactors (Ideal.span {(indexDet A B:R A B)})).toFinset
 
-private theorem class_eq (P : (short A B).Point) :
+theorem class_eq (P : (short A B).Point) :
     proj (F A B) (Units.mk0 (numerator A B P:F A B) (by exact_mod_cast numerator_ne A B P))=
       pointClass (diff_ne_zero A B) P := by
   cases P with
@@ -81,7 +81,7 @@ theorem index_ne_zero : indexDet A B≠0 := by
     simp [short,WeierstrassCurve.Δ,b₂,b₄,b₆,b₈,delta]; ring
   simp [eq,d]
 
-private theorem has_factor (P : (short A B).Point) : Nonempty (Factor (exceptional A B) (numerator A B P)) := by
+theorem has_factor (P : (short A B).Point) : Nonempty (Factor (exceptional A B) (numerator A B P)) := by
   classical
   apply factor (numerator_ne A B P)
   intro Q hQ
@@ -130,13 +130,15 @@ theorem rank_bound : 2^Module.finrank ℤ (short A B).Point ≤
     nlinarith [norm_pos A B (pick i),norm_pos A B (pick j),sq_nonneg (Algebra.norm ℚ w),
       mul_nonneg (norm_pos A B (pick j)).le (sq_nonneg (Algebra.norm ℚ w))]
 
-theorem squarefree_bound (h : Squarefree (delta A B)) :
-    2^Module.finrank ℤ (short A B).Point ≤ Nat.card (TwoClasses (R A B))*2^NumberField.Units.rank (F A B) := by
+omit [(short A B).IsElliptic] in
+theorem exceptional_eq_empty (h : Squarefree (delta A B)) : exceptional A B=∅ := by
   have u : IsUnit (indexDet A B) := h _ ⟨NumberField.discr (F A B),by rw [discr_index,pow_two]⟩
   have v : IsUnit (indexDet A B:R A B) := u.map (Int.castRingHom _)
-  have e : exceptional A B=∅ := by
-    unfold exceptional; rw [Ideal.span_singleton_eq_top.mpr v,←Ideal.one_eq_top]; rw [normalizedFactors_one]; rfl
-  simpa [e] using rank_bound A B
+  unfold exceptional; rw [Ideal.span_singleton_eq_top.mpr v,←Ideal.one_eq_top]; rw [normalizedFactors_one]; rfl
+
+theorem squarefree_bound (h : Squarefree (delta A B)) :
+    2^Module.finrank ℤ (short A B).Point ≤ Nat.card (TwoClasses (R A B))*2^NumberField.Units.rank (F A B) := by
+  simpa [exceptional_eq_empty A B h] using rank_bound A B
 
 end
 end BSDShortDescentBound

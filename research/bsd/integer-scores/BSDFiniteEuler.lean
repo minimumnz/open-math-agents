@@ -18,7 +18,7 @@ noncomputable def localPoly (E : WeierstrassCurve K) (v : Place K) : Polynomial 
 private noncomputable def numerator (q : ℕ) (P : Polynomial ℤ) : ArithmeticFunction ℤ :=
   ofPowerSeries q (P : PowerSeries ℤ)
 
-private noncomputable def denominator (E : WeierstrassCurve K) (S : Finset (Place K)) :
+noncomputable def denominator (E : WeierstrassCurve K) (S : Finset (Place K)) :
     ArithmeticFunction ℤ := ∏ v ∈ S, numerator v.asIdeal.absNorm (localPoly E v)
 
 noncomputable def multiplier (E : WeierstrassCurve K) (S : Finset (Place K)) (s : ℂ) : ℂ :=
@@ -197,17 +197,19 @@ theorem multiplier_differentiable (E : WeierstrassCurve K) (S : Finset (Place K)
   exact (Polynomial.differentiable _).comp <|
     differentiable_id.neg.const_cpow (c:=(v.asIdeal.absNorm:ℂ)) (Or.inl (by exact_mod_cast (show v.asIdeal.absNorm ≠ 0 by have := card_gt_one v; omega)))
 
+theorem LSeries_denominator (W : WeierstrassCurve K) (S : Finset (Place K))
+    {s : ℂ} (hs : 3/2<s.re) : W.LSeries s*multiplier W S s =
+      LSeries (↑(W.LFunction*denominator W S) : ArithmeticFunction ℂ) s := by
+  rw [intCoe_mul]
+  apply Eq.trans _ (ArithmeticFunction.LSeries_mul' (f:=(W.LFunction:ArithmeticFunction ℂ))
+    (g:=(denominator W S:ArithmeticFunction ℂ)) (BSDResearch.LSeriesSummable_of_three_halves_lt_re W hs)
+    (eval_product W S s).1).symm
+  exact congrArg (W.LSeries s * ·) (eval_product W S s).2.symm
+
 theorem LSeries_mul_multiplier (E F : WeierstrassCurve K) (S : Finset (Place K))
     (h : ∀ v ∉ S, localPoly E v=localPoly F v) {s : ℂ} (hs : 3/2<s.re) :
     E.LSeries s*multiplier E S s=F.LSeries s*multiplier F S s := by
-  have he (W : WeierstrassCurve K) : W.LSeries s*multiplier W S s =
-      LSeries (↑(W.LFunction*denominator W S) : ArithmeticFunction ℂ) s := by
-    rw [intCoe_mul]
-    apply Eq.trans _ (ArithmeticFunction.LSeries_mul' (f:=(W.LFunction:ArithmeticFunction ℂ))
-      (g:=(denominator W S:ArithmeticFunction ℂ)) (BSDResearch.LSeriesSummable_of_three_halves_lt_re W hs)
-      (eval_product W S s).1).symm
-    exact congrArg (W.LSeries s * ·) (eval_product W S s).2.symm
-  rw [he,he,coefficient_identity E F S h]
+  rw [LSeries_denominator E S hs,LSeries_denominator F S hs,coefficient_identity E F S h]
 
 /-- Central orders transfer on deleting any finite set of local factors.
 The same explicit ratio transfers the meromorphic continuation. -/

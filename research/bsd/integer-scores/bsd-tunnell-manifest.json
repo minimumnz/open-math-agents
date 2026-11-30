@@ -5265,7 +5265,7 @@
     "BSDShortCubicIndex",
     "BSDShortCubicRank"
    ],
-   "sha256": "23590fd7cb68eba16b7fdd98a4d8ced25806053fc70e1452865b8309d0993217"
+   "sha256": "d4837f6dc31d62ac3febafeb9b3bfab8efffd30eacbe4aa739dff3cf8ebd06a3"
   },
   {
    "name": "BSDShortSmallDiscriminant",
@@ -5274,7 +5274,7 @@
     "BSDShortDescentBound",
     "BSDShortRankWitness"
    ],
-   "sha256": "de733629c129e1fb9f683e4f1d4aa39dcd58198123f7b39453587db50cc58cd9"
+   "sha256": "fe9ba6962aaeeea01686b90acc41ffdfbe43b95cef289b661b124fb7cb4a3c1e"
   },
   {
    "name": "BSDRationalCubicDescent",
@@ -5284,6 +5284,112 @@
     "BSDPrimitiveModels"
    ],
    "sha256": "6730c4fdb71e60320a09d8f180c6596735890b61165248ecc4b4d2ef180e8335"
+  },
+  {
+   "name": "BSDPositiveSquareClasses",
+   "file": "BSDPositiveSquareClasses.lean",
+   "imports": [
+    "BSDCubicDescentCount",
+    "BSDShortCubicKummer"
+   ],
+   "sha256": "1a5a9ff97fbd5a69816367ab9929395778fa61cf39e6485307991e5109e6142d"
+  },
+  {
+   "name": "BSDUnitCosetRank",
+   "file": "BSDUnitCosetRank.lean",
+   "imports": [
+    "BSDPositiveSquareClasses",
+    "BSDShortDescentBound"
+   ],
+   "sha256": "56aad838d2399bee2ecffc0697fda641e5fcf7b90272200379a53adb9f74873c"
+  },
+  {
+   "name": "BSDCubicUnitResidues",
+   "file": "BSDCubicUnitResidues.lean",
+   "imports": [
+    "BSDShortCubicIndex"
+   ],
+   "sha256": "027e2fea48b5e31e18121ca6b1fb89d8ec44680b972892a416f0d982bb9d4d17"
+  },
+  {
+   "name": "BSDCubicUnitTable",
+   "file": "BSDCubicUnitTable.lean",
+   "imports": [
+    "BSDCubicUnitResidues"
+   ],
+   "sha256": "262a31b6e70bb3a4fb76078f80ad8af03b7f949d5b074a0e1822a77d163cef00"
+  },
+  {
+   "name": "BSDCubicUnitSieve",
+   "file": "BSDCubicUnitSieve.lean",
+   "imports": [
+    "BSDUnitCosetRank",
+    "BSDCubicUnitResidues",
+    "BSDShortSmallDiscriminant"
+   ],
+   "sha256": "b59c3e8c38661d479bea095eb1876fa7a860ee26bb06b78f88ed4dc2723b6ed3"
+  },
+  {
+   "name": "BSDUnitSieveExamples",
+   "file": "BSDUnitSieveExamples.lean",
+   "imports": [
+    "BSDCubicUnitTable",
+    "BSDCubicUnitSieve"
+   ],
+   "sha256": "3234c4e30b788a08bb4f5e239e97dacc22209df97b5092f63f0e16d59b79f7ea"
+  },
+  {
+   "name": "BSDFiniteEuler",
+   "file": "BSDFiniteEuler.lean",
+   "imports": [
+    "BSDEulerInverse"
+   ],
+   "sha256": "09777c8ba2aaee2660933aa7b9429af3b4434785e719360fe863222625bd549f"
+  },
+  {
+   "name": "BSDShortTwistCoefficients",
+   "file": "BSDShortTwistCoefficients.lean",
+   "imports": [
+    "BSDGoodTraces",
+    "BSDShortCubicIntegers",
+    "BSDShortTwoDivision"
+   ],
+   "sha256": "5bada14755090b4effe1eace0b74ff1a3390f588754a9401c700bf00f11659ef"
+  },
+  {
+   "name": "BSDDeletedEuler",
+   "file": "BSDDeletedEuler.lean",
+   "imports": [
+    "BSDFiniteEuler",
+    "BSDGoodTraces"
+   ],
+   "sha256": "e98cc6475c566e0b4a9651201953ea08c1f7b0fb8dfd166736204606ea8dc138"
+  },
+  {
+   "name": "BSDIncompleteTwist",
+   "file": "BSDIncompleteTwist.lean",
+   "imports": [
+    "BSDDeletedEuler",
+    "BSDShortTwistCoefficients"
+   ],
+   "sha256": "d4f2ca67f8416d24915fb2d646389432d5cac447a06171e01be54902afb9293d"
+  },
+  {
+   "name": "BSDTwistResidueSeries",
+   "file": "BSDTwistResidueSeries.lean",
+   "imports": [
+    "BSDIncompleteTwist"
+   ],
+   "sha256": "9b142d1a8d7df8a480f4fac4550370418a7e380c91b639b75bc6551bbc93a510"
+  },
+  {
+   "name": "BSDOppositeTwistCriterion",
+   "file": "BSDOppositeTwistCriterion.lean",
+   "imports": [
+    "BSDTwistResidueSeries",
+    "BSDUnitSieveExamples"
+   ],
+   "sha256": "3ac972a8b91bed86d47bc6b9616b83213fbf27d74930efaf42ac797df126c707"
   }
  ],
  "audit": [
@@ -5893,7 +5999,45 @@
   "BSDShortSmallDiscriminant.rank_one_neg_one",
   "BSDRationalCubicDescent.rank_bound",
   "BSDShortSmallDiscriminant.rank_m17_27",
-  "BSDShortSmallDiscriminant.rank_m55_157"
+  "BSDShortSmallDiscriminant.rank_m55_157",
+  "BSDShortDescentBound.class_eq",
+  "BSDShortDescentBound.has_factor",
+  "BSDShortDescentBound.exceptional_eq_empty",
+  "BSDShortSmallDiscriminant.unit_rank_of_neg",
+  "BSDShortSmallDiscriminant.field_bound",
+  "BSDPositiveSquareClasses.eq_iff",
+  "BSDPositiveSquareClasses.eq_unit_iff",
+  "BSDPositiveSquareClasses.count",
+  "BSDPositiveSquareClasses.mul_unit",
+  "BSDPositiveSquareClasses.disjoint_coset",
+  "BSDUnitCosetRank.bound",
+  "BSDCubicUnitResidues.exclude",
+  "BSDCubicUnitTable.blocks_iff",
+  "BSDCubicUnitSieve.bound",
+  "BSDCubicUnitSieve.class_bound",
+  "BSDCubicUnitSieve.rank_zero_of_odd_class_number",
+  "BSDCubicUnitSieve.rank_zero",
+  "BSDUnitSieveExamples.ranks_m1",
+  "BSDUnitSieveExamples.ranks_m17",
+  "BSDUnitSieveExamples.ranks_m55",
+  "BSDFiniteEuler.local_ne_zero",
+  "BSDFiniteEuler.multiplier_ne_zero",
+  "BSDFiniteEuler.multiplier_differentiable",
+  "BSDFiniteEuler.LSeries_denominator",
+  "BSDFiniteEuler.LSeries_mul_multiplier",
+  "BSDFiniteEuler.transfer",
+  "BSDFiniteEuler.weakBSD_iff_of_cofinite_localPoly",
+  "BSDShortTwistCoefficients.coefficient",
+  "BSDDeletedEuler.coefficient",
+  "BSDIncompleteTwist.away_iff",
+  "BSDIncompleteTwist.series_eq",
+  "BSDIncompleteTwist.order_iff",
+  "BSDIncompleteTwist.weakBSD_iff",
+  "BSDTwistResidueSeries.orders",
+  "BSDOppositeTwistCriterion.paired",
+  "BSDOppositeTwistCriterion.pair_m1",
+  "BSDOppositeTwistCriterion.pair_m17",
+  "BSDOppositeTwistCriterion.pair_m55"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -5927,6 +6071,9 @@
   "BSDFermatLocalRankCertificates",
   "BSDFermatLocalExamples",
   "BSDShortSmallDiscriminant",
-  "BSDRationalCubicDescent"
+  "BSDRationalCubicDescent",
+  "BSDUnitSieveExamples",
+  "BSDIncompleteTwist",
+  "BSDOppositeTwistCriterion"
  ]
 }

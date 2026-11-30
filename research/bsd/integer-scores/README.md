@@ -962,3 +962,19 @@ If $-49\le\delta<0$ is squarefree, Minkowski's bound gives class number one. The
 | 1 | −1 | −31 | (1, 1) |
 | −17 | 27 | −31 | (2, 1) |
 | −55 | 157 | −23 | (4, 1) |
+
+### A unit obstruction modulo eight and opposite quadratic twists
+
+For $E:y^2=x^3+Ax+B$ with irreducible cubic, any positive-norm integral unit outside the cubic descent image supplies a second, disjoint coset of the same size. This improves the preceding bound by a factor of two. When $k^3+Ak-B=1$, the element $k+\theta$ is a unit of norm one. For odd power-order index, the equation $m-n^2\theta=(k+\theta)w^2$ gives three congruences modulo eight in integral cubic coordinates. The test rules out this unit for 38 of the 64 residue pairs $(A,k)$ with $B=k^3+Ak-1$. A passing residue and a negative squarefree cubic discriminant give $2^{\operatorname{rank} E(\mathbb Q)}\le |\mathrm{Cl}(K)[2]|$. Odd class number then forces rank zero. [Disjoint coset bound](BSDUnitCosetRank.lean) · [Local obstruction](BSDCubicUnitResidues.lean) · [Complete residue table](BSDCubicUnitTable.lean) · [Rank and class number](BSDCubicUnitSieve.lean)
+
+For each row, the two curves $y^2=x^3+Ax\pm B$ have the indicated rational ranks. The negative-constant models are the new exact rank-zero calculations. [Six rank statements in three pairs](BSDUnitSieveExamples.lean)
+
+| $A$ | $B$ | $k$ for the negative-constant model | Cubic discriminant | Rank with $+B$ | Rank with $-B$ |
+|---:|---:|---:|---:|---:|---:|
+| −1 | 1 | 0 | −23 | 1 | 0 |
+| −17 | 27 | 2 | −31 | 1 | 0 |
+| −55 | 157 | 4 | −23 | 1 | 0 |
+
+For a general quadratic twist $E_d:y^2=x^3+d^2Ax+d^3B$, put $M=|2d(-4A^3-27B^2)|$, with $d\ne0$. At every index coprime to $M$, the Hasse–Weil coefficient of $E_d$ equals the Jacobi symbol $(d/n)$ times the coefficient $a_n(E)$. The incomplete series $\sum_{(n,M)=1}(d/n)a_n(E)n^{-s}$ agrees with the L-series of $E_d$ times an explicit finite Euler product on $\Re s>3/2$. The multiplier has no zeros on $\Re s>1/2$. A meromorphic continuation of either series gives one of the other with the same order throughout that half-plane. [Coefficient comparison](BSDShortTwistCoefficients.lean) · [Deleted Euler factors](BSDDeletedEuler.lean) · [Continuation and orders](BSDIncompleteTwist.lean)
+
+For each of the three pairs, use the coefficients of the positive-constant model. Retain indices coprime to 46, 62 and 46 respectively. Let $U$ and $V$ continue the partial series at indices congruent to 1 and 3 modulo 4. Lean proves that weak BSD for both curves is equivalent to the existence of meromorphic $U,V$, analytic at 1, satisfying $U(1)+V(1)=0$, $U(1)\ne0$ and $U'(1)+V'(1)\ne0$. The analytic evaluations in this criterion remain open in this development. [Residue-class series](BSDTwistResidueSeries.lean) · [Three joint weak BSD criteria](BSDOppositeTwistCriterion.lean)
