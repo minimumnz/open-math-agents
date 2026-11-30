@@ -6,7 +6,8 @@ namespace BSDTwoIsogeny
 
 def curve {R : Type*} [Ring R] (t : R) : WeierstrassCurve R := ⟨0,0,0,-11,-14*t⟩
 
-private theorem finite_quadratic (a b : ℚ) : {x : ℚ | x^2+a*x+b=0}.Finite := by
+/-- A monic quadratic has finitely many rational roots. -/
+theorem finite_quadratic (a b : ℚ) : {x : ℚ | x^2+a*x+b=0}.Finite := by
   classical
   by_cases he : ∃ z : ℚ, z^2+a*z+b=0
   · obtain ⟨z,hz⟩ := he

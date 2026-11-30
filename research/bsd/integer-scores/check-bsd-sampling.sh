@@ -53,13 +53,14 @@ if [[ ! -f "$cm_source" ]] || [[ $(git hash-object "$cm_source") != "$cm_blob" ]
 fi
 compile "$build" BSDCongruentContinuation
 compile "$here" BSDCongruentSampling
-for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDConductor32; do
+for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDConductor32; do
   compile "$here" "$module"
 done
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
 import BSDConductor32
+import BSDTwoIsogenyDescent
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -68,6 +69,7 @@ import BSDConductor32
 #print axioms BSDRankSampling.congruent_weakBSD_iff_descent_scores
 #print axioms BSDRankSampling.twist_weakBSD_iff_descent_scores
 #print axioms BSDRankSampling.eight_base_curves_descent_scores
+#print axioms BSDTwoIsogeny.two_isogeny_rank_zero_iff
 #print axioms BSDTwoIsogeny.weakBSD_32a1
 #print axioms BSDTwoIsogeny.weakBSD_32a2
 #print axioms BSDTwoIsogeny.weakBSD_class32a

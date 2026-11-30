@@ -14,6 +14,8 @@ For the congruent number curves y² = x³ − N²x with squarefree natural N, Le
 
 BSDConductor32.lean proves weak BSD for the exact models 32.a1 (y²=x³−11x−14) and 32.a2 (y²=x³−11x+14). Starting from the known case y²=x³−x, BSDTwoIsogenyTrace.lean proves the odd-prime trace identity for the two-isogeny via finite-field character sums. The proofs check the additive Euler factor at 2. BSDTwoIsogenyRank.lean uses the explicit map back to the known curve and the fact that its fibers are finite to prove rational rank zero. Together with the earlier results, weakBSD_class32a proves weak BSD for every member of the four-model list for class 32.a. These are additional Lean proofs of classically known cases.
 
+BSDTwoIsogenyDescent.lean also proves rank zero is equivalent for every nonsingular rational pair y²=x(x²+ax+b) and y²=x(x²−2ax+a²−4b). It applies the explicit finite-fiber argument twice, including scaling the dual curve back by 2.
+
 [The four curves in isogeny class 32.a](https://www.lmfdb.org/EllipticCurve/Q/32/a/).
 
 ## Verification
@@ -22,7 +24,7 @@ In a full checkout of the Left to Solve repository with its pinned formal-conjec
 
     bash check-bsd-sampling.sh /path/to/open-math-agents
 
-The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the two additional weak BSD theorems and the complete four-model list. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
+The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the general rank-zero transfer, the two additional weak BSD theorems and the complete four-model list. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
 
 The exact scores and the independent interval experiment for curve 234446.a1 and its twists by 41 and 201 can be reproduced with these commands. The first needs PARI/GP. The second also needs python-flint.
 
