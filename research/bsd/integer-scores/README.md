@@ -1047,3 +1047,14 @@ The projective action proof gives the permutation of the determinant-prime row d
 For every good prime and every index, the integral theta coefficients satisfy the weight-two Hecke recurrence. This includes even indices and multiples of 23. Together with the elliptic trace congruences, the remaining sufficient condition for weak BSD on this curve is `2 |cₚ| < p` at good primes above 16. [Eigenrelations and conditional weak BSD](BSDLevel92Eigenform.lean)
 
 The operator construction and coefficient calculation work on Γ₀(N) for every positive level and every prime coprime to it. Determinant-prime upper triangular matrices give a permutation of the slash terms. A finite Fourier sum selects the indices divisible by the prime in the translated series. [Modular operator](BSDHeckeModularForm.lean) · [Fourier coefficient formula](BSDHeckeExpansion.lean)
+
+### Exact Euler coefficients at inert primes for 92b1
+
+For every odd prime p at which −23 is a nonsquare, every coefficient at pᵏ of the theta series equals the elliptic L-series coefficient as an integer. For the remaining good primes above 16, parity agreement suffices for exact equality and hence weak BSD for this curve. [Integer trace and parity criterion](BSDLevel92ParityComparison.lean) · [All prime powers](BSDLevel92PrimePowers.lean)
+
+The prime 277 is 1 modulo 92 and its theta eigenvalue differs from 278. At every cusp its Hecke operator multiplies the limiting value by 278, so the eigenform vanishes there. The invariant weight-two norm then gives |cₚ| ≤ p+1 for every good prime. Together with the elliptic Hasse bound and agreement modulo p, the difference has absolute value below 2p above the small-prime cutoff. At inert primes the two coefficients already agree modulo two. [Cuspidality at level 92](BSDLevel92CuspEigenform.lean) · [General Hecke estimate](BSDHeckeEigenvalueBound.lean)
+
+There is also a size-independent criterion from the three-term Atkin–Swinnerton-Dyer congruences. A determinant identity for the prime-power recurrence identifies the elliptic trace at ordinary and supersingular primes alike. The congruences at split primes remain hypotheses of this alternative. [Determinant argument](BSDHeckeTraceRigidity.lean)
+
+
+The remaining split-prime parity test follows from the classical formula relating the number of roots of x³−x−1 modulo p to half the difference of the two representation counts at discriminant −23. The Lean implication uses this formula as a hypothesis. Serre states it in §5.3 of *On a Theorem of Jordan*. [Formal bridge](BSDLevel92CubicReciprocity.lean) · [Serre, §5.3](https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf#page=6)

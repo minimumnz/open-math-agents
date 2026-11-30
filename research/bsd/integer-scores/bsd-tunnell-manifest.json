@@ -5981,6 +5981,74 @@
     "BSDLevel92HeckeCertificate"
    ],
    "sha256": "a9094ca6c67acb39f966e343f0265d0eeacc40cf7e54e70b8ea6dce0facbc635"
+  },
+  {
+   "name": "BSDHeckeCuspRepresentatives",
+   "file": "BSDHeckeCuspRepresentatives.lean",
+   "imports": [
+    "BSDHeckeModularForm"
+   ],
+   "sha256": "0bdafed22a4c9912aeb4dfc2542534bffb4d8821a60dc0d7ee170d5c63fb3b7c"
+  },
+  {
+   "name": "BSDHeckeBoundary",
+   "file": "BSDHeckeBoundary.lean",
+   "imports": [
+    "BSDHeckeCuspRepresentatives",
+    "BSDHeckeArguments"
+   ],
+   "sha256": "f77c6fa5fb555a2f2df03eeebbcd4e32b6698544546384375ef5072fa8cf0759"
+  },
+  {
+   "name": "BSDHeckeEigenvalueBound",
+   "file": "BSDHeckeEigenvalueBound.lean",
+   "imports": [
+    "BSDHeckeArguments",
+    "BSDHeckeModularForm"
+   ],
+   "sha256": "765b22a2ab359984d169cb5567d3803651cc09562029b8fbf1cae8ac5e9f745e"
+  },
+  {
+   "name": "BSDLevel92CuspEigenform",
+   "file": "BSDLevel92CuspEigenform.lean",
+   "imports": [
+    "BSDLevel92Eigenform",
+    "BSDHeckeBoundary",
+    "BSDHeckeEigenvalueBound"
+   ],
+   "sha256": "9d3579e2a3328306a6625ec0aaf627d0b25dff1078e88005ea40c4fc3642f920"
+  },
+  {
+   "name": "BSDLevel92ParityComparison",
+   "file": "BSDLevel92ParityComparison.lean",
+   "imports": [
+    "BSDLevel92CuspEigenform",
+    "BSDLevel92PrimeParity"
+   ],
+   "sha256": "7255659dc8a5552f99f369b9e4e83bd910dbe92cb11f1442cd77d984987c7689"
+  },
+  {
+   "name": "BSDHeckeTraceRigidity",
+   "file": "BSDHeckeTraceRigidity.lean",
+   "imports": [],
+   "sha256": "91e3c9d57a15a1215b8e83d88539218e43c15b684883647cf39c5c671e5aa32d"
+  },
+  {
+   "name": "BSDLevel92PrimePowers",
+   "file": "BSDLevel92PrimePowers.lean",
+   "imports": [
+    "BSDLevel92ParityComparison",
+    "BSDHeckeTraceRigidity"
+   ],
+   "sha256": "78d8fc6efff53ba00ab92d6013a4787211e324a87b68c1ec5465d3b9e6178ef0"
+  },
+  {
+   "name": "BSDLevel92CubicReciprocity",
+   "file": "BSDLevel92CubicReciprocity.lean",
+   "imports": [
+    "BSDLevel92ParityComparison"
+   ],
+   "sha256": "8b1d78ec37828b8bcc79008a69aa2dd2c048e26b05feea13409d718ba0a7b36f"
   }
  ],
  "audit": [
@@ -6844,7 +6912,27 @@
   "BSDLevel92Eigenform.modular",
   "BSDLevel92Eigenform.relations",
   "BSDLevel92Eigenform.eigen",
-  "BSDLevel92Eigenform.weakBSD"
+  "BSDLevel92Eigenform.weakBSD",
+  "BSDHeckeCuspRepresentatives.belongs",
+  "BSDHeckeCuspRepresentatives.rearrange",
+  "BSDHeckeBoundary.cuspidal",
+  "BSDHeckeEigenvalueBound.bound",
+  "BSDLevel92CuspEigenform.coefficients",
+  "BSDLevel92CuspEigenform.eigen",
+  "BSDLevel92CuspEigenform.cusp",
+  "BSDLevel92CuspEigenform.bound",
+  "BSDLevel92ParityComparison.exact_of_parity",
+  "BSDLevel92ParityComparison.inert",
+  "BSDLevel92ParityComparison.weakBSD",
+  "BSDHeckeTraceRigidity.determinant",
+  "BSDHeckeTraceRigidity.identify",
+  "BSDLevel92PrimePowers.recurrence",
+  "BSDLevel92PrimePowers.inert",
+  "BSDLevel92PrimePowers.exact_of_congruences",
+  "BSDLevel92PrimePowers.weakBSD",
+  "BSDLevel92CubicReciprocity.theta_parity",
+  "BSDLevel92CubicReciprocity.trace_parity",
+  "BSDLevel92CubicReciprocity.weakBSD"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6896,6 +6984,8 @@
   "BSDLevel92DifferentialIdentity",
   "BSDLevel92HeckeCertificate",
   "BSDHeckeProjectiveRows",
-  "BSDLevel92Eigenform"
+  "BSDLevel92Eigenform",
+  "BSDLevel92PrimePowers",
+  "BSDLevel92CubicReciprocity"
  ]
 }
