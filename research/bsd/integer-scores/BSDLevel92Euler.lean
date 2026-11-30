@@ -58,6 +58,8 @@ theorem local_polynomial : ((short (-1) 1).baseChange (place.adicCompletion ℚ)
   have eq : (short (-1) 1).baseChange K=(model R).map (algebraMap R K) := by
     ext <;> simp [short,model,WeierstrassCurve.baseChange]
   let : ((model R).map (algebraMap R K)).IsElliptic := by
+    let inclusion : ℚ →+* K := algebraMap ℚ K
+    let : CharZero K := charZero_of_injective_ringHom inclusion.injective
     rw [isElliptic_iff,isUnit_iff_ne_zero,map_Δ]; norm_num [model,WeierstrassCurve.Δ,b₂,b₄,b₆,b₈]
   rw [eq]; exact char_local hz
 
@@ -68,8 +70,8 @@ theorem prime_power (k : ℕ) : (short (-1) 1).LFunction (23^k)=1 := by
     let P : Nat.Primes := ⟨23,by decide⟩
     change E.LFunction (P.val^j)=_
     apply (OMABridge.LFunction_prime_pow E P j).trans
-    dsimp only [S]; congr 2
-    ext <;> simp [E,short,WeierstrassCurve.baseChange,Affine.baseChange] <;> rfl
+    dsimp only [S]
+    congr 2 <;> (ext <;> simp [E,short,WeierstrassCurve.baseChange,Affine.baseChange] <;> rfl)
   have prod : ((1-X:Polynomial ℤ):PowerSeries ℤ)*S=1 := by
     dsimp only [S,E,localPowerSeries]; rw [local_polynomial,mul_comm]; apply PowerSeries.invOfUnit_mul; simp
   have coeff := OMABridge.coeff_of_quadratic_mul_eq_one 1 0 S (by simpa using prod)

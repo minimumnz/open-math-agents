@@ -5596,7 +5596,7 @@
     "BSDUnitC4",
     "BSDOddThetaFricke"
    ],
-   "sha256": "a90b1e7e9f6e84d2ae594ef3cff65eeab1f953b60460eda58201bd12e423d01c"
+   "sha256": "3c93af0e4928731b2f2adda44f31f867701ec397386dd7e3f5d273fb50651c18"
   },
   {
    "name": "BSDLevel92Away",
@@ -6142,6 +6142,39 @@
     "BSDLevel92PrimePowers"
    ],
    "sha256": "df2912b4364a6cef8915e35d0a6510baaca0b7dcae419b07d77195ef7859f31e"
+  },
+  {
+   "name": "BSDDiscriminant23Unramified",
+   "file": "BSDDiscriminant23Unramified.lean",
+   "imports": [
+    "BSDDiscriminant23PrincipalPrime"
+   ],
+   "sha256": "83df07defcc812380e6254bfce797c81c8d31a242ed052f7b5e7a72698a8b9f5"
+  },
+  {
+   "name": "BSDDiscriminant23Galois",
+   "file": "BSDDiscriminant23Galois.lean",
+   "imports": [
+    "BSDDiscriminant23Unramified"
+   ],
+   "sha256": "fdfea0b10e088926b79dfe57bb58cb0418170f67254c7145ca067dad23bbdf79"
+  },
+  {
+   "name": "BSDDiscriminant23PrimeIdeal",
+   "file": "BSDDiscriminant23PrimeIdeal.lean",
+   "imports": [
+    "BSDDiscriminant23Galois",
+    "BSDLevel92SplitEuler"
+   ],
+   "sha256": "5c65bb8231a1f06908619f2e106f998ae394af02b5fb87025fd5b9b0cefc7dc3"
+  },
+  {
+   "name": "BSDLevel92PrincipalDegree",
+   "file": "BSDLevel92PrincipalDegree.lean",
+   "imports": [
+    "BSDDiscriminant23PrimeIdeal"
+   ],
+   "sha256": "34d2e29923b76049cc8a6ce83bcccb48cb7c7df1ba16d12f5a476c979c70a8d0"
   }
  ],
  "audit": [
@@ -7063,7 +7096,19 @@
   "BSDDiscriminant23PrincipalPrime.principal_of_root",
   "BSDLevel92SplitEuler.trace",
   "BSDLevel92SplitEuler.prime_powers",
-  "BSDLevel92SplitEuler.weakBSD"
+  "BSDLevel92SplitEuler.weakBSD",
+  "BSDDiscriminant23Unramified.relative_degree",
+  "BSDDiscriminant23Unramified.sextic_discriminant",
+  "BSDDiscriminant23Unramified.quadratic_discriminant",
+  "BSDDiscriminant23Unramified.different",
+  "BSDDiscriminant23Unramified.unramified",
+  "BSDDiscriminant23Galois.splitting",
+  "BSDDiscriminant23Galois.abelian",
+  "BSDDiscriminant23PrimeIdeal.no_real",
+  "BSDDiscriminant23PrimeIdeal.represented_prime",
+  "BSDDiscriminant23PrimeIdeal.root_of_degree_one",
+  "BSDLevel92PrincipalDegree.principal_splits",
+  "BSDLevel92PrincipalDegree.weakBSD_of_principal_degree"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7118,6 +7163,7 @@
   "BSDLevel92Eigenform",
   "BSDLevel92PrimePowers",
   "BSDLevel92CubicReciprocity",
-  "BSDLevel92SplitEuler"
+  "BSDLevel92SplitEuler",
+  "BSDLevel92PrincipalDegree"
  ]
 }
