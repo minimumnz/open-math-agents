@@ -137,6 +137,7 @@ compile "$build" BSDDescentFamilies
 compile "$here" BSDEvenSemiprimeChecks
 compile "$here" BSDQuarticInfinite8
 compile "$here" BSDTriangleRankZero
+compile "$here" BSDTriangleSymbol
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -171,6 +172,7 @@ import BSDCentralValueAlgorithm
 import BSDCentralReductionCertificate
 import BSDEvenSemiprimeChecks
 import BSDTriangleRankZero
+import BSDTriangleSymbol
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -375,5 +377,11 @@ import BSDTriangleRankZero
 #print axioms BSDQuarticInfinite8.infinite_of_quartic
 #print axioms BSDTriangleRankZero.no_triangle
 #print axioms BSDTriangleRankZero.no_triangle_even_pair
+#print axioms BSDCentralReductionCertificate.arithmetic_iff
+#print axioms BSDTriangleSymbol.squarefreePart_mul_square
+#print axioms BSDTriangleSymbol.arithmetic_iff_pairs
+#print axioms BSDTriangleSymbol.arithmetic_iff_test
+#print axioms BSDTriangleSymbol.test_iff_rank_zero_weakBSD
+#print axioms BSDTriangleSymbol.test_small
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

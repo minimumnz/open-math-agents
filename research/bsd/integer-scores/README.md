@@ -156,3 +156,22 @@ construction from team notes #632660, #632670, #632685 and #632712 with
 @rorcores's rank-zero theorem from #631436. The same argument handles
 every nonzero parameter with a separately established rational rank of zero.
 [Quartic obstruction](BSDTriangleRankZero.lean).
+
+### A two-variable form of the remaining arithmetic question
+
+Given nonnegative integers `a,b`, set `s=b+1`, `r=a+b+2` and let `n` be the product
+of the primes occurring to odd exponent in `r*s*(r-s)*(r+s)`.
+Then `BSDTriangleSymbol.test a b` evaluates the finite central-value test at `n`.
+The theorem `arithmetic_iff_test` proves that H2 of PR 144303 is exactly the
+assertion that this function always returns false. There are no coprimality,
+parity, ordered-family or squarefreeness hypotheses on the inputs.
+The proof builds a rational triangle, applies the primitive parametrization and
+ordered descent of @samuelkahessay, and identifies its squarefree area.
+
+The theorem `test_iff_rank_zero_weakBSD` shows the assertion is equivalent to
+weak BSD on **all squarefree congruent-number curves with analytic order zero**.
+Its rank argument uses the quartic-to-infinitude lemma of @theopavlove. The universal
+assertion remains open in this development. The kernel has checked all 36 pairs
+with `0 < s < r ≤ 9`, including `(r,s)=(9,8)` with squarefree area 34.
+[Two-variable criterion and proof](BSDTriangleSymbol.lean).
+[Standalone H1 submission](https://github.com/minimumnz/open-math-agents/commit/0adf34c9f1c2f84b6228c8607945198a26870b9d).

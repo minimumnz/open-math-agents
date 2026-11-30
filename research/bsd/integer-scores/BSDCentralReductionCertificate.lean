@@ -56,4 +56,25 @@ theorem analytic : OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1.H1 :
     unfold WeierstrassCurve.LSeries; rw [BSDModelInvariance.LFunction_change]
   exact (correct_order hn L ⟨hL.1, fun s hs ↦ (hL.2 s hs).trans (congrFun equalSeries s)⟩).mpr h0
 
+/-- The arithmetic hypothesis is equivalent to vanishing of the executable test on
+the squarefree area of every primitive triangle outside the ordered family. -/
+theorem arithmetic_iff :
+    OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1.H2 ↔
+    ∀ n : ℕ, Squarefree n →
+      (¬ ((∀ p ∈ n.primeFactors, p % 8 = 3) ∧
+        ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p < q → IsSquare (p : ZMod q))) →
+      ∀ r s w : ℤ, 0 < s → s < r → IsCoprime r s → Odd (r-s) →
+        r*s*(r-s)*(r+s) = (n : ℤ)*w^2 → orderZero n = false := by
+  unfold OMA.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1.H2
+  dsimp only
+  constructor <;> intro h n hn hfamily r s w hs hsr hc ho he
+  · have H : certificate n = 0 := h n hn hfamily r s w hs hsr hc ho he
+    cases hval : orderZero n with
+    | false => rfl
+    | true => exact ((certificate_nonzero n).mpr hval H).elim
+  · change certificate n = 0
+    by_contra hx
+    have := (certificate_nonzero n).mp hx
+    simp [h n hn hfamily r s w hs hsr hc ho he] at this
+
 end BSDCentralReductionCertificate
