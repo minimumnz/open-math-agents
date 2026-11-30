@@ -691,8 +691,29 @@ real quadratic field is a cube.
 The proof uses the half-integral basis, a Minkowski bound below four,
 and descent on the second integral coordinate to classify units modulo
 cubes. Each nontrivial unit class leads to an obstruction modulo 16.
-The rank argument for this curve also requires the partner descent in
-\(\mathbb Q(\sqrt{-183})\).
+The partner descent is given below.
 [Real descent theorem](BSDMordellReal61.lean) ·
 [Ideal class computation](BSDMordellClass61.lean) ·
 [Unit descent](BSDMordellUnits61.lean)
+
+### Weak BSD for the missing positive prime twist at 61
+
+For $y^2=x^3+61^3$ and its three-isogenous partner $y^2=x^3-183^3$,
+the rational rank and order of vanishing at the center are both zero.
+The positive prime tables now contain every prime from 5 through 113.
+The negative tables contain every prime from 5 through 157.
+[Positive prime tables](BSDMordellPositive61.lean) ·
+[Negative prime tables](BSDMordellNegative37.lean) ·
+[Original tables and central nonvanishing, by @rorcores](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
+
+In the field of discriminant −183, write ω = (1 + √−183)/2.
+The two primes above 2 occur in the principal ideal of 4(14 + ω)
+with exponents 10 and 2. Multiplication by a suitable power of this
+element makes the ideal of the descent numerator a cube. The class
+number is eight, and the two nontrivial possibilities for the element
+then contradict a congruence modulo 27. Combining this with the real
+descent gives surjectivity of multiplication by three on rational
+points and proves the rank statement used by the analytic result.
+[Split primes](BSDMordellPrimes183.lean) ·
+[Partner descent](BSDMordellImag183.lean) ·
+[Correction of the two ideal exponents](BSDMordellSplitDescent.lean)

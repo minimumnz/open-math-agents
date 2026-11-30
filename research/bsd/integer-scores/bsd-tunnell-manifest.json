@@ -236,6 +236,15 @@
    "sha256": "8070f0788ece3957147e6317b6b8284200f5b98a62ac1a3ef96569d57fe6e31e"
   },
   {
+   "name": "BSDMordellImag183",
+   "imports": [
+    "BSDMordellPrimes183",
+    "BSDMordellHalfCube"
+   ],
+   "file": "BSDMordellImag183.lean",
+   "sha256": "972723513de36746e924c78b27f247dec2b3ddca3220b3bf632b6e3061a9cd86"
+  },
+  {
    "name": "BSDMordellNegative37",
    "imports": [
     "BSDMordellPell111",
@@ -260,6 +269,25 @@
    ],
    "file": "BSDMordellPell111.lean",
    "sha256": "a45646e8d4d24bd3e6635263d4deac03b85f4cc72f39a20f1ff9dd0113a90059"
+  },
+  {
+   "name": "BSDMordellPositive61",
+   "imports": [
+    "BSDMordellReal61",
+    "BSDMordellImag183",
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDMordellPositive61.lean",
+   "sha256": "28dd80acc1c19070094ca53ee57b71ab173b814f8ebce0939106e311c1bcf14e"
+  },
+  {
+   "name": "BSDMordellPrimes183",
+   "imports": [
+    "BSDMordellHalfOrder",
+    "BSDMordellSplitDescent"
+   ],
+   "file": "BSDMordellPrimes183.lean",
+   "sha256": "ae9d24457b89183ea54f433b12199aaf93904faa120784e3a6daf8f76bc819c1"
   },
   {
    "name": "BSDMordellPrior",
@@ -316,6 +344,14 @@
    ],
    "file": "BSDMordellScaling.lean",
    "sha256": "4a30f6d753feece13e2d9cf5f4b5ae9462bf039b7f50d126e4edde44dd581c39"
+  },
+  {
+   "name": "BSDMordellSplitDescent",
+   "imports": [
+    "BSDMordellConjugateFactors"
+   ],
+   "file": "BSDMordellSplitDescent.lean",
+   "sha256": "f797ad83e8a86c8969f6714e3b1dfc3d0a22ec89347d67f692d95f30b43854de"
   },
   {
    "name": "BSDMordellThreeChord",
@@ -4487,7 +4523,21 @@
   "BSDMordellClass61.real_classes",
   "BSDMordellHalfCube.of_cube",
   "BSDMordellHalfCube.of_multiple",
-  "BSDMordellReal61.cube"
+  "BSDMordellReal61.cube",
+  "BSDMordellSplitDescent.exp_mul",
+  "BSDMordellSplitDescent.exp_pow",
+  "BSDMordellSplitDescent.exp_map",
+  "BSDMordellSplitDescent.correction",
+  "BSDMordellPrimes183.split_two",
+  "BSDMordellPrimes183.swap",
+  "BSDMordellPrimes183.ng",
+  "BSDMordellPrimes183.exps",
+  "BSDMordellPrimes183.common_away",
+  "BSDMordellImag183.cube",
+  "BSDMordellPositive61.algebraic_rank",
+  "BSDMordellPositive61.ranks",
+  "BSDMordellPositive61.partner_ranks",
+  "BSDMordellPositive61.prime_table"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4501,6 +4551,7 @@
   "BSDMordellCompanions",
   "BSDMordellExceptionalCubes",
   "BSDMordellNegative37",
-  "BSDMordellReal61"
+  "BSDMordellReal61",
+  "BSDMordellPositive61"
  ]
 }
