@@ -35,4 +35,6 @@ Let $h$ be their number. Pick's count applied to $H$ gives $2 "area"(H)=T+5-D_H+
 $ 2 "area"(P)<=T+5-K-(min delta-1)<=T $
 by the table. This contradicts $D<=4$ and proves the theorem.
 
+*Equality.* At $D=5$ the same slicing argument applies. Extending the enumeration to $K<=5$ leaves exactly four frames with $K+min delta-1<=5$, all reflections of one hexagon. In cyclic order its vertices are $(1,2),(2,1),(N-1,0),(N,N-2),(N-2,N),(0,N-1)$. The opposite corner chord has minimum determinant 8 and must stay closed. The first chord has minimum determinant 3 attained only at $(3,3)$. All subsequent triangles must have doubled area 1. Conversely, any simple valid polygon made from this frame by that first insertion and subsequent unit-determinant insertions attains the bound, by adding the signed triangle areas. This gives a necessary and sufficient filling problem.
+
 #text(size:9pt)[Sources: #link("https://oeis.org/A288249")[OEIS A288249], #link("https://dxdy.ru/topic113868-60.html")[2017 contest discussion], and #link("https://dxdy.ru/topic113868-75.html")[Tom Sirgedas's frame constructions]. The finite checker uses only determinants and enumeration of bounded integer tuples.]

@@ -46,6 +46,7 @@ def classify():
     frames = 0
     possible = Counter()
     minimum_heights = {}
+    equality = set()
     for a0, a1, d0, d3 in product((0, 1), repeat=4):
         orientations = [(a0, d0), (a1, 1 - d0),
                         (1 - a1, 1 - d3), (1 - a0, d3)]
@@ -65,18 +66,28 @@ def classify():
             lft, rgt, bot, top = map(first_unused, offsets)
             inner = [(lft, bot), (rgt, bot), (rgt, top), (lft, top)]
             cost = sum(local_cost(t, k) for t, k in zip(corners, inner))
-            if cost > 4:
+            if cost > 5:
                 continue
             heights = [determinant((a, b), (c, d), k)
                        for (a, b, c, d), k in zip(corners, inner)
                        if (a, b) != (c, d)]
             height = min(heights)
             assert height > 0 and cost + height - 1 >= 5
+            if cost + height - 1 == 5:
+                equality.add(corners)
+            if cost > 4:
+                continue
             possible[cost] += 1
             minimum_heights[cost] = min(minimum_heights.get(cost, height), height)
     assert frames == 251842
     assert possible == {1: 4, 2: 24, 3: 40, 4: 140}
     assert minimum_heights == {1: 8, 2: 5, 3: 3, 4: 3}
+    unique = ((1, 2, 2, 1), (1, 0, 1, 0), (0, 2, 2, 0), (0, 1, 0, 1))
+    # Reflecting the square horizontally/vertically permutes corner positions
+    # while preserving the coordinates measured inward from each corner.
+    permutations = [(0,1,2,3), (1,0,3,2), (3,2,1,0), (2,3,0,1)]
+    assert equality == {tuple(unique[i] for i in rot) for rot in permutations}
+    print("Equality requires precisely one frame, up to reflection.")
     print(f"{frames} frames checked. For each preliminary defect:")
     for cost in sorted(possible):
         print(f"{cost}: {possible[cost]} frames, minimum triangle determinant {minimum_heights[cost]}")
