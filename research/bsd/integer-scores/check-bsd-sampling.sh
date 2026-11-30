@@ -101,10 +101,11 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
+python3 "$here/bsd-234446-theta-sign.py"
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
@@ -126,6 +127,8 @@ import BSDInfinitePartners
 import BSDCentralVanishing
 import BSDRankTwoDescent
 import BSDRankTwoModels
+import BSDCongruentVariation
+import BSDRealZeros
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -265,5 +268,22 @@ import BSDRankTwoModels
 #print axioms BSDRankTwoModels.weakBSD_C65
 #print axioms BSDRankTwoModels.rank_and_order
 #print axioms BSDRankTwoModels.partners
+#print axioms BSDMellinVariation.Kernel.entire
+#print axioms BSDMellinVariation.Kernel.derivatives
+#print axioms BSDMellinVariation.Kernel.integrable_weight
+#print axioms BSDMellinVariation.Kernel.central_derivative
+#print axioms BSDMellinVariation.Kernel.chart_integral
+#print axioms BSDMellinVariation.Kernel.order_le_of_chart
+#print axioms BSDMellinVariation.Kernel.order_le_of_cuts
+#print axioms BSDMellinVariation.Kernel.both_signs_of_order_gt
+#print axioms BSDMellinVariation.Kernel.real_derivative_sum_pos
+#print axioms BSDMellinVariation.Kernel.logWeighted_sign
+#print axioms BSDMellinVariation.Kernel.logWeighted_derivative
+#print axioms BSDMellinVariation.Kernel.logWeighted_order
+#print axioms BSDCongruentVariation.completed_zero
+#print axioms BSDCongruentVariation.logWeighted_at_one
+#print axioms BSDCongruentVariation.both_signs
+#print axioms BSDRealZeros.weighted_rolle
+#print axioms BSDRealZeros.no_five_real_zeros
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
