@@ -1,0 +1,80 @@
+# An interval certificate for the Gaussian optimization in friendly graph bisections
+
+This certificate addresses Assumption 1.5 of Minzer, Sah and Sawhney, *On perfectly friendly bisections of random graphs*. It uses their analytic log-concavity lemmas and their convention that an overlap class of weight zero contributes zero to the weighted logarithm. The calculations below replace the numerical optimization in Appendix B. The graph-theoretic implication uses their Theorem 1.3. The interval verifier runs in Arb through python-flint. A Lean formalization of the graph theorem remains open. [Authors’ paper, Sections 1.2.3 and 6 and Appendix B](https://www.mit.edu/~asah/papers/2305.03543.pdf)
+
+## Probability and derivatives
+
+Write \(Q(z)=\operatorname{erfc}(z)/2\), \(z=\gamma+x\), and let \(f(b,z)\) be the paper's joint Gaussian probability with overlap \(b\) and threshold \(z\). Thus the second argument here includes the shift by \(\gamma\). For \(0<b<1\) put \(a=\sqrt{(1-b)/b}\). The two standardized normals have correlation \(2b-1\) and common threshold \(\sqrt2z\). Conditioning on one coordinate when differentiating the common threshold gives
+\[
+f_z=-e^{-z^2}\operatorname{erfc}(az)/\sqrt\pi,\qquad
+f(b,0)=\arctan(1/a)/\pi .
+\]
+For the second equality, the event at zero threshold is a wedge in a rotationally invariant two-dimensional normal. The verifier integrates the first derivative from 0 to \(z\). The complex integrand is entire in the integration variable. Arb's integration routine encloses the integral, including its truncation error.
+
+Differentiating in \(b\) gives
+\[
+f_b=\frac{e^{-z^2/b}}{2\pi\sqrt{b(1-b)}}.
+\]
+This can also be derived by differentiating the first display in \(b\): the \(z\)-derivative of the displayed expression for \(f_b\) equals \(\partial_b f_z\), and its value at zero agrees with the derivative of the wedge angle. In particular \(f\) increases in \(b\) and decreases in \(z\). At \(b=1\) it equals \(Q(z)\), and at \(b=1/2\) it equals \(Q(z)^2\).
+
+Put \(H(b)=-b\log b-(1-b)\log(1-b)\) and
+\[
+g(b,w,x)=-2x^2+2w\log f(b,\gamma+x).
+\]
+Then \(F_2=2\log2+2H(b)+g(b,b,x)+g(1-b,1-b,y)\). For fixed \(b,w>0\), \(g_{xx}\le-4\) by log-concavity of the Gaussian probability in its threshold (MSS Lemma 6.3, also a direct consequence of Prékopa’s theorem). Each one-dimensional maximizer exists, since \(g\le-2x^2\), and is unique. At any test point \(v\),
+\[
+\sup_x g(b,w,x)\le g(b,w,v)+g_x(b,w,v)^2/8.
+\]
+This follows by maximizing the quadratic upper tangent. The bisection used to select \(v\) only affects the sharpness of the bound. Acceptance uses the enclosed value and derivative at that point.
+
+## Critical parameter
+
+Here \(F_1(x)=-x^2+\log2+\log Q(\gamma+x)\) and \(F_1''\le-2\). By the definition of \(\gamma_{\rm crit}\) and strict monotonicity of \(\sup F_1\), it suffices to bracket its zero. At \(\gamma=.24841951\) the verifier evaluates a positive lower bound at \(x=-.445183267\). At \(\gamma=.24841959\) it evaluates a negative upper bound \(F_1(x)+F_1'(x)^2/4\) at \(x=-.44518333\). Thus the full interval \(\gamma_{\rm crit}\pm10^{-25}\) lies in \(I=[.24841950,.24841960]\). At the upper endpoint of \(I\), \(F_1(-.4451833)>-3.624\cdot10^{-8}\). Consequently both \(2\sup F_1\) and \(4\sup F_1\) exceed \(-3\cdot10^{-7}\) throughout \(I\).
+
+## Outer overlap intervals
+
+By symmetry it suffices to take \(b\le1/2\). On any \([l,u]\subset(0,1/2]\), the following is a uniform upper bound on \(F_2\):
+\[
+2\log2+2H(u)+\sup_x g(u,l,x)+\sup_y g(1-l,1-u,y).
+\]
+Indeed entropy increases here, the probability increases in overlap and decreases in threshold, and its logarithm is nonpositive. For an upper bound we evaluate at the lower endpoint of \(I\). The verifier partitions \([.001,.49]\) adaptively using exact rational endpoints. On all 440 accepted intervals this upper bound is below \(-3\cdot10^{-7}\). On \([10^{-6},.001]\) one can discard the nonpositive first supremum. Six intervals establish the same bound.
+
+For \(0<b\le\delta=10^{-6}\), discard the first summand \(g(b,b,x)\). If \(|y|\ge1\), then \(F_2\le2\log2+2H(\delta)-2<2\sup F_1\). For \(|y|\le1\) put \(z=\gamma+y\), so \(|z|\le1.25\), and set
+\[
+q_0=Q(1.25),\qquad c=\exp(-1.25^2/(1-\delta))/\pi .
+\]
+Integrating \(f_b\) over \([1-b,1]\) gives \(Q(z)-f(1-b,z)\ge c\sqrt b\), since \(s^{-1/2}\ge1\) there and \(\int_{1-b}^1 (1-s)^{-1/2}\,ds=2\sqrt b\). Using \(q_0\le Q(z)\le1\), \(\log(1-t)\le-t\), and \(H(b)\le b(1-\log b)\), we get
+\[
+ F_2-2F_1(y)\le 2b(1-\log b-\log q_0)-2(1-b)c\sqrt b<0 .
+\]
+For the last inequality, \(\sqrt b(1-\log b-\log q_0)\) is increasing for \(0<b\le\delta\) by differentiation. The verifier checks the strict inequality at \(\delta\). At \(b=0\) the zero-weight class is omitted and \(F_2=-2x^2+2F_1(y)\). Taking \(x=0\) and maximizing in \(y\) attains the required endpoint value.
+
+## Central interval and Hessian
+
+Let \(G(b,x)=g(b,b,x)\), \(x_*(b)=\arg\max_x G(b,x)\), and \(h(b)=G(b,x_*(b))\). Since \(G_{xx}\le-4\), implicit differentiation gives
+\[
+ h''=G_{bb}-G_{bx}^2/G_{xx}.
+\]
+The verifier covers \([.49,.51]\) with intervals of width .001. On each, for all \(\gamma\in I\), it verifies positive \(G_x\) at \(-.46\) and negative \(G_x\) at \(-.43\), enclosing the maximizer. It covers that range of \(x\) with intervals of width .001 and discards a box only if its enclosed derivative excludes zero. On every one of the 48 remaining boxes it verifies \(h''<4\); the largest interval upper endpoint is below 3.092.
+
+For reproducibility, writing \(L=\log f\), the formulas evaluated are
+\[
+G_{xx}=-4+2b L_{zz},\quad G_{bx}=2L_z+2bL_{bz},\quad G_{bb}=4L_b+2b L_{bb}.
+\]
+The second derivatives of \(f\) are \(f_{zz}=-2zf_z+(2a/\pi)e^{-z^2/b}\), \(f_{bz}=(-2z/b)f_b\), and \(f_{bb}=f_b(z^2/b^2-1/(2b)+1/(2(1-b)))\). Interval bounds on \(f\) use its monotonicity in both arguments.
+
+The profiled objective \(2\log2+2H(b)+h(b)+h(1-b)\) has second derivative strictly below \(-2/[b(1-b)]+8\le0\) on this central interval. Symmetry gives its unique maximum at \(b=1/2\). There \(F_2=2F_1(x)+2F_1(y)\), so the only optimizer is \((1/2,\alpha(\gamma),\alpha(\gamma))\) and the value is \(4\sup F_1\). At that point the block of the full Hessian in \((x,y)\) is diagonal and strictly negative, and its Schur complement is the strictly negative second derivative of the profile. The full Hessian is therefore negative definite. Together with the outer intervals this proves the two supremum identities, uniqueness on the interior interval, and the Hessian assertion of Assumption 1.5 under the paper's endpoint convention.
+
+Under MSS Theorem 1.3 the lower friendly margin is then a positive constant times the square root of the vertex count, with probability tending to one. This implies strict friendliness at every vertex for a balanced partition. On an odd number of vertices choose the smaller side as the distinguished set.
+
+## Reproduction
+
+Run from this directory with Python assertions enabled.
+
+```sh
+uv run --with python-flint==0.9.0 python verify_all.py --bits 100
+uv run --with python-flint==0.9.0 python verify_all.py --bits 150
+uv run --with python-flint==0.9.0 python crosscheck.py
+```
+
+Both precision runs passed with FLINT 3.6.0. Only outward-rounded inequalities decide acceptance. The separate cross-check compared the probability evaluator with an angular integral at 40 points. It supplements the interval proof.
