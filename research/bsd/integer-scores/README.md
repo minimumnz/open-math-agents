@@ -649,3 +649,37 @@ in this construction.
 [Explicit lift](BSDMordellCubicLift.lean) ·
 [Rank criterion](BSDMordellTripling.lean) ·
 [Two conditional applications](BSDMordellExceptionalCubes.lean)
+
+### The missing negative-prime case p = 37
+
+The rational rank of y² = x³ − 37³ is zero. Combining this with the
+central nonvanishing proved in rorcores’s Mordell library gives weak BSD
+and central order zero. The same conclusions hold for its partner
+y² = x³ + 111³. The negative small-prime table and its degree-three
+partner table now hold for every prime from 5 through 157.
+[Final statements](BSDMordellNegative37.lean) ·
+[Original central-value proof and prime table](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
+
+The descent uses the quadratic fields of radicands −37 and 111. For
+a rational point, the norm of the integral numerator of y + √b is
+a cube. Any prime ideal common to that numerator and its conjugate is
+fixed by conjugation, so its exponent is a multiple of three. The
+class number of ℚ(√−37) is two, and its only units are ±1. For ℚ(√111)
+the Minkowski bound is below eleven. Explicit elements of norms
+4, 9 and 25 show that each relevant prime ideal above 2, 3 or 5
+has principal square. There is no ideal of norm 7. Thus the real
+class group has exponent dividing two.
+[Ideal argument](BSDMordellConjugateFactors.lean) ·
+[Ordinary quadratic order](BSDMordellOrdinaryDescent.lean) ·
+[Real class group](BSDMordellRealClass.lean)
+
+The fundamental Pell solution is (295,28). Modulo cubes, the two
+nontrivial unit classes lead to a homogeneous cubic with no primitive
+solution modulo 27. This proves surjectivity of the isogeny on both
+sides and hence rank zero. The negative class-number computation uses
+Frankie Wang’s equivalence between ideal classes and reduced binary
+quadratic forms. The build manifest records the immutable sources,
+compatibility edits and checksums for the imported modules.
+[Pell and local argument](BSDMordellPell111.lean) ·
+[Finite obstruction proofs](BSDMordellCubicObstructions.lean) ·
+[Frankie Wang’s quadratic field library](https://github.com/WangFrankie/QuadraticNumberFields)
