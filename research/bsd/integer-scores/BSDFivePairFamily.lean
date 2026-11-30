@@ -7,7 +7,7 @@ namespace BSDFivePairFamily
 open BSDFivePairHecke BSDFivePairQuadrant BSDEvenPrimeFamily BSDJacobiPeriods
 open BSDCuspEvaluator BSDCentralValueAlgorithm OMACM8
 
-private theorem inter {p q : ℕ} [Fact p.Prime] [Fact q.Prime] (hp : p%8=5) (hq : q%8=5) :
+theorem inter {p q : ℕ} [Fact p.Prime] [Fact q.Prime] (hp : p%4=1) (hq : q%4=1) :
     χ p q=χ q p := by
   have h := jacobiSym.quadratic_reciprocity_one_mod_four (a:=q) (b:=p) (by omega) (Nat.odd_iff.mpr (by omega))
   simpa only [← jacobiSym.legendreSym.to_jacobiSym,legendreSym,Int.cast_natCast,χ] using h
@@ -27,7 +27,7 @@ private theorem product_mod {A B X Y Q U V W S e : ℤ} (ha : A%8=6) (hb : B%8=6
 theorem signed_pair {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
     (hp : p%8=5) (hq : q%8=5) : (mass (χ p) (χ q))%32=16 := by
   let e : ℤ := χ p q
-  have eqe : χ q p=e := (inter hp hq).symm
+  have eqe : χ q p=e := (inter (by omega : p%4=1) (by omega : q%4=1)).symm
   have he := quadraticChar_dichotomy (ZMod.prime_ne_zero p q hne)
   have hsq : e^2=1 := quadraticChar_sq_one (ZMod.prime_ne_zero p q hne)
   let X := ∑ x : ZMod p, χ p x*raw p x
@@ -54,13 +54,11 @@ private theorem fin_sum {n : ℕ} [NeZero n] (f : ZMod n → ℤ) :
 private theorem character {p : ℕ} [Fact p.Prime] (x : ℕ) : jacobiSym x p=χ p (x:ZMod p) := by
   rw [← jacobiSym.legendreSym.to_jacobiSym]; simp [legendreSym,χ]
 
-theorem nonvanishing {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
-    (hp : p%8=5) (hq : q%8=5) : integerCertificate (2*p*q)%32=16 := by
-  have : Fact p.Prime := ⟨ip⟩
-  have : Fact q.Prime := ⟨iq⟩
-  have hN : (p*q)%8=1 := by rw [Nat.mul_mod,hp,hq]
-  have h2 : (2*p*q)%8=2 := by rw [mul_assoc,Nat.mul_mod,hN]
-  have hCRT := merge ip.pos iq.pos ((Nat.coprime_primes ip iq).mpr hne) (1/8)
+theorem certificate_eq {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
+    (hp : p%4=1) (hq : q%4=1) : integerCertificate (2*p*q)=mass (χ p) (χ q) := by
+  have hN : (p*q)%4=1 := by rw [Nat.mul_mod,hp,hq]
+  have h2 : (2*p*q)%8=2 := by rw [mul_assoc]; omega
+  have hCRT := merge ip.out.pos iq.out.pos ((Nat.coprime_primes ip.out iq.out).mpr hne) (1/8)
   have hχ : jacobiSym q p*jacobiSym p q=1 := by
     rw [character,character,inter hp hq,← sq]
     exact quadraticChar_sq_one (ZMod.prime_ne_zero q p hne.symm)
@@ -81,10 +79,16 @@ theorem nonvanishing {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
     unfold integerCertificate; rw [if_neg (by omega),if_pos (by omega)]
     rw [mul_assoc,Nat.mul_div_cancel_left _ (by decide)]
   rw [hc,H']
+
+theorem nonvanishing {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
+    (hp : p%8=5) (hq : q%8=5) : integerCertificate (2*p*q)%32=16 := by
+  have : Fact p.Prime := ⟨ip⟩
+  have : Fact q.Prime := ⟨iq⟩
+  rw [certificate_eq hne (by omega) (by omega)]
   exact signed_pair hne hp hq
 
-private theorem squarefree_param {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
-    (hp : p%8=5) (hq : q%8=5) : Squarefree (2*p*q) := by
+theorem squarefree_param {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
+    (hp : p%4=1) (hq : q%4=1) : Squarefree (2*p*q) := by
   have cp : Nat.Coprime 2 p := (Nat.coprime_primes Nat.prime_two ip).mpr (by omega)
   have cq : Nat.Coprime 2 q := (Nat.coprime_primes Nat.prime_two iq).mpr (by omega)
   exact (Nat.squarefree_mul (cq.mul_left ((Nat.coprime_primes ip iq).mpr hne))).mpr
@@ -95,7 +99,7 @@ theorem rank_order {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
     Module.finrank ℤ (BSDRankSampling.congruentCurve (2*p*q)).Point=0 ∧
     ∀ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation (BSDRankSampling.congruentCurve (2*p*q)) L →
       meromorphicOrderAt L 1=0 := by
-  have hs := squarefree_param ip iq hne hp hq
+  have hs := squarefree_param ip iq hne (by omega) (by omega)
   have hc : BSDRankSampling.congruentCurve (2*p*q)=
       (⟨0,0,0,-(2*(p:ℚ)*q)^2,0⟩ : WeierstrassCurve ℚ) := by
     unfold BSDRankSampling.congruentCurve; push_cast; rfl
@@ -108,7 +112,7 @@ theorem weakBSD {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
     (hp : p%8=5) (hq : q%8=5) :
     WeierstrassCurve.Affine.NumberField.WeakBSD (BSDRankSampling.congruentCurve (2*p*q)) := by
   have H := rank_order ip iq hne hp hq
-  have hs := squarefree_param ip iq hne hp hq
+  have hs := squarefree_param ip iq hne (by omega) (by omega)
   obtain ⟨L,_,_,hL,_⟩ := OMATW.hasseWeil_congruentNumberCurve _ hs
   exact ⟨L,hL,by rw [H.1,H.2 L hL]; rfl⟩
 
@@ -119,7 +123,7 @@ theorem four_models {p q : ℕ} (ip : p.Prime) (iq : q.Prime) (hne : p≠q)
     let n : ℚ := (2*p*q:ℕ)
     NumberField.WeakBSD (congruentCurve (2*p*q)) ∧ NumberField.WeakBSD (M 0 (4*n^2)) ∧
     NumberField.WeakBSD (M (-6*n) (n^2)) ∧ NumberField.WeakBSD (M (6*n) (n^2)) := by
-  have : NeZero (2*p*q) := ⟨(squarefree_param ip iq hne hp hq).ne_zero⟩
+  have : NeZero (2*p*q) := ⟨(squarefree_param ip iq hne (by omega) (by omega)).ne_zero⟩
   have H := weakBSD ip iq hne hp hq
   exact ⟨H,(BSDMarkedPartners.congruent_partners _).mp H⟩
 

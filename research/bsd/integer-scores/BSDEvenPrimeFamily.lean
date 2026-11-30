@@ -10,9 +10,8 @@ open BSDJacobiPeriods BSDCuspEvaluator BSDEighthReciprocity BSDCentralValueAlgor
 open BSDReflectedCusps OMACM8 OMABL Complex
 open scoped BigOperators
 
-theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 := by
+private theorem base_trace {p : ℕ} (hp : p.Prime) (h4 : p%4=1) : (OMACM.cmCoeff p)%8=2 := by
   have : Fact p.Prime := ⟨hp⟩
-  have h4 : p%4=1 := by omega
   obtain ⟨A,B,hAB,hN⟩ := (OMACM.card_point_mod p (by omega)).2 h4
   have h8 := OMACM.card_point_mod_eight p h4
   rw [hN] at h8
@@ -24,8 +23,15 @@ theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 := by
     have hb : B%2=1 := by omega
     rw [Int.add_emod,pow_two,pow_two,Int.mul_emod,Int.mul_emod B,ha,hb] at h
     contradiction
-  rw [cmTw,cm8CntB_chi8Z_five _ h5,OMACM.cmCoeff_prime_one hp h4 A B hA hB hAB]
-  omega
+  rw [OMACM.cmCoeff_prime_one hp h4 A B hA hB hAB]; omega
+
+theorem trace_mod {p : ℕ} (hp : p.Prime) (h5 : p%8=5) : (cmTw p)%8=6 := by
+  have h := base_trace hp (by omega)
+  rw [cmTw,cm8CntB_chi8Z_five _ h5,neg_one_mul]; omega
+
+theorem trace_mod_one {p : ℕ} (hp : p.Prime) (h1 : p%8=1) : (cmTw p)%8=2 := by
+  rw [cmTw,cm8CntB_chi8Z_one _ h1,one_mul]
+  exact base_trace hp (by omega)
 
 def raw (p : ℕ) (a : ZMod p) : ℤ := (evaluate (1/8+(a.val:ℚ)/p)).re
 

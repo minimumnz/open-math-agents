@@ -224,3 +224,20 @@ This builds on the reciprocal symmetry studied by @mallison10 and the
 twice-prime calculation in team note #641439.
 [Quadrant pairing](BSDFivePairQuadrant.lean).
 [Hecke sums](BSDFivePairHecke.lean).
+
+## Weak BSD for mixed prime pairs
+
+Let p be prime and 5 modulo 8, and q prime and 1 modulo 8. For N = 2pq,
+the signed central certificate has residue 16 modulo 32 when q is a
+quadratic nonsquare modulo p. When q is a square modulo p, its residue
+is 0 modulo 32. In the nonsquare case, @rorcores's rank-zero descent
+combines with the nonvanishing certificate to prove weak BSD for C_N
+and its three rational two-isogeny quotients.
+[Character criterion and weak BSD proof](BSDMixedPairFamily.lean).
+
+For each eligible p there are infinitely many nonsquare prime partners q.
+In particular, q in the class 3p+2 modulo 8p is 1 modulo 8 and represents
+2 modulo p, a nonsquare. The proof uses Dirichlet's theorem in that
+progression. For p = 5, q = 17 gives N = 170. The quadrant calculation
+extends team note #643215, with the mixed quadrant now contributing
+0 modulo 8.

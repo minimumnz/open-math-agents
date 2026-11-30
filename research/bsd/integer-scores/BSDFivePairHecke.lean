@@ -55,7 +55,7 @@ theorem sum_principal {p : ℕ} [Fact p.Prime] (f : ZMod p → ℤ) :
 private theorem real_correct (r : ℚ) : (rawAt r:ℝ)=(value r).re := by
   rw [← correct,← GaussianInt.intCast_re]; rfl
 
-private theorem real_distribution {q : ℕ} [Fact q.Prime] (hq : q%8=5) (r : ℚ) :
+private theorem real_distribution {q : ℕ} [Fact q.Prime] (hq : q%4=1) (r : ℚ) :
     (∑ y : ZMod q, rawAt (r+pt y))=cmTw q*rawAt ((q:ℚ)*r)-rawAt ((q:ℚ)^2*r) := by
   apply Int.cast_injective (α:=ℝ)
   push_cast; simp only [real_correct]
@@ -77,22 +77,32 @@ private theorem scaled {p : ℕ} [ip : Fact p.Prime] (m : ℕ) (x : ZMod p) (r :
   apply congrArg Complex.re
   convert h using 2 <;> unfold pt <;> push_cast <;> ring
 
-theorem row {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hq : q%8=5) (x : ZMod p) :
+private theorem reduce_shift (m : ℕ) (r : ℚ) :
+    rawAt ((m:ℚ)*(1/8+r))=rawAt (((m%8:ℕ):ℚ)/8+m*r) := by
+  have he : (m:ℚ)=((m%8:ℕ):ℚ)+8*((m/8:ℕ):ℚ) := by
+    exact_mod_cast (show m=m%8+8*(m/8) by omega)
+  rw [show (m:ℚ)*(1/8+r)=(((m%8:ℕ):ℚ)/8+m*r)+(((m/8:ℕ):ℤ):ℚ) by
+    simp only [Int.cast_natCast]; linear_combination he/8,raw_period]
+
+noncomputable def translatedTrace (q : ℕ) : ℤ := if q%8=5 then -cmTw q else cmTw q
+
+theorem row {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hq : q%4=1) (x : ZMod p) :
     (∑ y : ZMod q, principal y*pair x y)=
-      -(cmTw q)*raw p ((q:ZMod p)*x)-raw p ((q:ZMod p)*((q:ZMod p)*x))-raw p x := by
+      translatedTrace q*raw p ((q:ZMod p)*x)-raw p ((q:ZMod p)*((q:ZMod p)*x))-raw p x := by
   rw [sum_principal]
   change (∑ y : ZMod q, rawAt ((1/8+pt x)+pt y))-rawAt (1/8+pt x+pt (0:ZMod q))=_
-  rw [real_distribution hq]
-  have hs : q^2%8=1 := by rw [Nat.pow_mod,hq]
-  have hqQ : (q:ℚ)=5+8*((q/8:ℕ):ℚ) := by exact_mod_cast (show q=5+8*(q/8) by omega)
-  have hqq : (q:ℚ)^2=1+8*((q^2/8:ℕ):ℚ) := by exact_mod_cast (show q^2=1+8*(q^2/8) by omega)
-  have h₁ : (q:ℚ)*(1/8+pt x)=((1/8+(q:ℚ)*pt x)+1/2)+(((q/8:ℕ):ℤ):ℚ) := by
-    simp only [Int.cast_natCast]; linear_combination hqQ/8
-  have h₂ : (q:ℚ)^2*(1/8+pt x)=(1/8+((q^2:ℕ):ℚ)*pt x)+(((q^2/8:ℕ):ℤ):ℚ) := by
-    simp only [Int.cast_natCast,Nat.cast_pow]; linear_combination hqq/8
-  rw [h₁,h₂,raw_period,raw_period,raw_half,scaled,scaled]
-  simp only [pow_two,Nat.cast_mul,mul_assoc,pt,ZMod.val_zero,Nat.cast_zero,zero_div,add_zero,
-    mul_neg,neg_mul,rawAt,raw]
+  rw [real_distribution hq,reduce_shift,← Nat.cast_pow,reduce_shift]
+  have hs : q^2%8=1 := by
+    rw [Nat.pow_mod]; rcases (show q%8=1 ∨ q%8=5 by omega) with h|h <;> rw [h]
+  rw [hs,Nat.cast_one]
+  have h₁ : cmTw q*rawAt (((q%8:ℕ):ℚ)/8+(q:ℚ)*pt x) = translatedTrace q*raw p ((q:ZMod p)*x) := by
+    unfold translatedTrace
+    split <;> rename_i h
+    · rw [h,show ((5:ℕ):ℚ)/8+(q:ℚ)*pt x=(1/8+(q:ℚ)*pt x)+1/2 by ring,raw_half,scaled]
+      simp only [rawAt,raw,pt,mul_neg,neg_mul]
+    · rw [show q%8=1 by omega,Nat.cast_one,scaled]; rfl
+  rw [h₁,scaled]
+  simp only [pow_two,Nat.cast_mul,mul_assoc,pt,ZMod.val_zero,Nat.cast_zero,zero_div,add_zero,rawAt,raw]
 
 private theorem twist_permute {p : ℕ} [Fact p.Prime] (w f : ZMod p → ℤ) {c : ZMod p} (hc : c≠0)
     {e : ℤ} (he : e^2=1) (h : ∀ x, w (c*x)=e*w x) :
@@ -104,10 +114,10 @@ private theorem twist_permute {p : ℕ} [Fact p.Prime] (w f : ZMod p → ℤ) {c
       rw [h]; linear_combination -(w x*f (c*x))*he
     _ = _ := congrArg (e*·) H
 
-theorem marginal {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
-    (hq : q%8=5) (w : ZMod p → ℤ) {e : ℤ} (he : e^2=1)
+theorem marginal_general {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
+    (hq : q%4=1) (w : ZMod p → ℤ) {e : ℤ} (he : e^2=1)
     (hw : ∀ x, w ((q:ZMod p)*x)=e*w x) :
-    mass w (@principal q _) = (-cmTw q*e-2)*(∑ x, w x*raw p x) := by
+    mass w (@principal q _) = (translatedTrace q*e-2)*(∑ x, w x*raw p x) := by
   have h (x : ZMod p) :
       (∑ y : ZMod q, w x*principal y*pair x y)=w x*∑ y : ZMod q, principal y*pair x y := by
     simp [Finset.mul_sum,mul_assoc]
@@ -115,9 +125,15 @@ theorem marginal {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠
   have tw₂ := twist_permute w (fun x ↦ raw p ((q:ZMod p)*x)) (ZMod.prime_ne_zero p q hne) he hw
   rw [tw] at tw₂
   simp only [mass,h,row hq,mul_sub,Finset.sum_sub_distrib]
-  rw [show (∑ x : ZMod p, w x*(-cmTw q*raw p ((q:ZMod p)*x)))=
-    -cmTw q*(∑ x, w x*raw p ((q:ZMod p)*x)) by
+  rw [show (∑ x : ZMod p, w x*(translatedTrace q*raw p ((q:ZMod p)*x)))=
+    translatedTrace q*(∑ x, w x*raw p ((q:ZMod p)*x)) by
       rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro x _; ring,tw,tw₂]
   linear_combination -(∑ x, w x*raw p x)*he
+
+theorem marginal {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
+    (hq : q%8=5) (w : ZMod p → ℤ) {e : ℤ} (he : e^2=1)
+    (hw : ∀ x, w ((q:ZMod p)*x)=e*w x) :
+    mass w (@principal q _) = (-cmTw q*e-2)*(∑ x, w x*raw p x) := by
+  simpa only [translatedTrace,if_pos hq] using marginal_general hne (by omega) w he hw
 
 end BSDFivePairHecke

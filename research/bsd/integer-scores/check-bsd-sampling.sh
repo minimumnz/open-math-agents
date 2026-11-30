@@ -145,6 +145,7 @@ compile "$here" BSDEvenPrimeFamily
 compile "$here" BSDFivePairQuadrant
 compile "$here" BSDFivePairHecke
 compile "$here" BSDFivePairFamily
+compile "$here" BSDMixedPairFamily
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -182,6 +183,7 @@ import BSDTriangleRankZero
 import BSDTriangleSymbol
 import BSDEvenPrimeFamily
 import BSDFivePairFamily
+import BSDMixedPairFamily
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -433,5 +435,14 @@ import BSDFivePairFamily
 #print axioms BSDFivePairFamily.weakBSD
 #print axioms BSDFivePairFamily.four_models
 #print axioms BSDFivePairFamily.infinite_multiples
+#print axioms BSDFivePairQuadrant.mixed_quadrant
+#print axioms BSDFivePairHecke.marginal_general
+#print axioms BSDFivePairFamily.certificate_eq
+#print axioms BSDMixedPairFamily.single_sum
+#print axioms BSDMixedPairFamily.residue
+#print axioms BSDMixedPairFamily.rank_order
+#print axioms BSDMixedPairFamily.weakBSD
+#print axioms BSDMixedPairFamily.four_models
+#print axioms BSDMixedPairFamily.infinite_partners
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
