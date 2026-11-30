@@ -65,3 +65,22 @@ Through this endpoint the first terms indexed by lengths 1 through 15 are
 Lean also proves the odd-factor criterion used by the sieve and the equivalent criterion that n = ab for some 0 < a ≤ b ≤ 2a. It verifies that a packed arithmetic-progression sieve covers every possible run. Applying that verifier rules out starts of length 13 at k ≤ 1,000,000 and at 5,591,658,324 ≤ k < 5,591,723,860. The length-14 witness also rules out an exact run of 13 at its own start.
 
 The remaining condition of the last Lean lemma is absence at 1,000,000 < k < 5,591,658,324. Both C++ programs exhaust this interval. The formalization imports the [upstream A395533 statement](https://github.com/lefttosolve2/open-math-agents/blob/546b9fb87e/statements/oeis-a395533.lean).
+
+## Replaying the disproof with a verified Lean program
+
+The [array sieve](Sieve.lean) marks products of nearby factors separately in each block. It tests possible starts from left to right. When it finds an unmarked row among the next 13, it can skip every start up to and including that row. Each block includes the 12 rows needed to detect runs crossing its right boundary.
+
+[The soundness proof](SieveSound.lean) shows that every odd row is marked, that each skip excludes only impossible starts, and that a successful scan of the entire interval refutes the conjecture. The kernel accepts the conditional theorem `OMA.SRSFast.refutes_of_pass` with `propext`, `Classical.choice`, and `Quot.sound`. The compiled Lean program returns true on all starts from 1 through 5,591,723,859. Adding the start of the known 14-run gives a failing control. The Boolean value for the entire interval was evaluated by compiled Lean code. A kernel proof of that value is still outstanding.
+
+With Lean 4.33.1 and the compiled upstream statement available in the pinned formal-conjectures environment, run the following from that environment, supplying the path to this directory.
+
+```sh
+lake env bash /path/to/srs-runs/verify-sieve.sh
+```
+
+The script checks the soundness proof, compiles the verifier, and runs both cases. The final lines are
+
+```text
+[1, 5591723860) width=262144 fuel=21332 passed=true
+[5591723860, 5591723861) width=262144 fuel=2 passed=false
+```
