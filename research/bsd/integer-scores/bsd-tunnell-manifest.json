@@ -5647,6 +5647,78 @@
     "BSDLevel92Coordinate"
    ],
    "sha256": "56da4028b51c381e061b08f7c7b9e066799a9c54cd6464d58d0f5abd0fcbfd35"
+  },
+  {
+   "name": "BSDSubgroupSturm",
+   "file": "BSDSubgroupSturm.lean",
+   "imports": [],
+   "sha256": "a798595448b6129ca227cd445a6c9feb02d678cb1a8caf46e9243349c3dfb85d"
+  },
+  {
+   "name": "BSDGamma92Index",
+   "file": "BSDGamma92Index.lean",
+   "imports": [
+    "BSDSubgroupSturm"
+   ],
+   "sha256": "1f26debf4e37310e6a3275650c32c0f33da2065322463d17af82465565a67daf"
+  },
+  {
+   "name": "BSDSturmJets",
+   "file": "BSDSturmJets.lean",
+   "imports": [
+    "BSDLevel92Coordinate"
+   ],
+   "sha256": "2b3e7290cf04afdaa0282557d47d1f4c51f4bf09e53aa2802d44cec386c41e93"
+  },
+  {
+   "name": "BSDLevel92RepTable",
+   "file": "BSDLevel92RepTable.lean",
+   "imports": [
+    "BSDLevel92Coordinate"
+   ],
+   "sha256": "c003d995fa3729dd88565ab36d052fd4fab3a20737d5779a5ecfe9deb50d1705"
+  },
+  {
+   "name": "BSDLevel92Inputs",
+   "file": "BSDLevel92Inputs.lean",
+   "imports": [
+    "BSDLevel92RepTable",
+    "BSDSturmJets"
+   ],
+   "sha256": "26baf8469a3c5cf5a80287abf3fff17057d56a9638e675e41795051d65b7e02b"
+  },
+  {
+   "name": "BSDLevel92Finite",
+   "file": "BSDLevel92Finite.lean",
+   "imports": [
+    "BSDLevel92Inputs"
+   ],
+   "sha256": "18bd67fa69537071e3a5d44a16658e70626a8526e2026447dab0ea2846fb64cc"
+  },
+  {
+   "name": "BSDLevel92Sturm",
+   "file": "BSDLevel92Sturm.lean",
+   "imports": [
+    "BSDLevel92Finite",
+    "BSDGamma92Index",
+    "BSDLevel92Hecke"
+   ],
+   "sha256": "4b63b7d43006593bfe1268c5b69d7c3f42d8da6cb1090cd6b94455e3ff8a429c"
+  },
+  {
+   "name": "BSDSerreExpansion",
+   "file": "BSDSerreExpansion.lean",
+   "imports": [],
+   "sha256": "0814f8812b835fb4bd34d92e3e6bbe43cebf1fde69b8d88e6490c7ce1ad7a6ab"
+  },
+  {
+   "name": "BSDLevel92ThetaForms",
+   "file": "BSDLevel92ThetaForms.lean",
+   "imports": [
+    "BSDLevel92Sturm",
+    "BSDSerreExpansion"
+   ],
+   "sha256": "5e541b09be8b91ae82462c0c591deed10e29c350ec7f769ab4a24590522207ee"
   }
  ],
  "audit": [
@@ -6374,7 +6446,38 @@
   "BSDLevel92Coordinate.raw_identity_iff",
   "BSDLevel92Coordinate.prime_congruence",
   "BSDLevel92Coordinate.exact_prime",
-  "BSDLevel92Hecke.weakBSD"
+  "BSDLevel92Hecke.weakBSD",
+  "BSDSubgroupSturm.order_le_norm",
+  "BSDSubgroupSturm.sturm_bound",
+  "BSDSubgroupSturm.of_coefficients",
+  "BSDGamma92Index.index_le",
+  "BSDGamma92Index.relative_index_le",
+  "BSDGamma92Index.weight_eight",
+  "BSDSturmJets.euler_coeff",
+  "BSDSturmJets.mul",
+  "BSDSturmJets.sub",
+  "BSDSturmJets.add",
+  "BSDSturmJets.scale",
+  "BSDSturmJets.log_deriv",
+  "BSDLevel92RepTable.u_values",
+  "BSDLevel92RepTable.v_values",
+  "BSDLevel92RepTable.u2_values",
+  "BSDLevel92RepTable.v2_values",
+  "BSDLevel92RepTable.u4_values",
+  "BSDLevel92RepTable.v4_values",
+  "BSDLevel92Inputs.numerator_jet",
+  "BSDLevel92Inputs.denominator_jet",
+  "BSDLevel92Inputs.differential_jet",
+  "BSDLevel92Finite.checked",
+  "BSDLevel92Sturm.identity_of_modular",
+  "BSDLevel92Sturm.weakBSD_of_modular",
+  "BSDSerreExpansion.derivative_at_parameter",
+  "BSDSerreExpansion.derivative_bounded",
+  "BSDSerreExpansion.cusp_germ",
+  "BSDSerreExpansion.expansion_derivative",
+  "BSDSerreExpansion.expansion_form",
+  "BSDLevel92ThetaForms.identity_of_weight_two",
+  "BSDLevel92ThetaForms.weakBSD_of_weight_two"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6418,6 +6521,7 @@
   "BSDOddThetaFricke",
   "BSDLevel92PrimeParity",
   "BSDLevel92Away",
-  "BSDLevel92Hecke"
+  "BSDLevel92Hecke",
+  "BSDLevel92ThetaForms"
  ]
 }
