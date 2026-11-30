@@ -600,23 +600,6 @@ theorem at_level (k m : ℕ) (hm : Even m) :
   p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) m (2^k)).ncard := by
   simpa [a] using iterate k m 1 hm
 
-theorem stable (k l m : ℕ) (hm : Even m) (hk : m ≤ (2^k)^2) (hl : m ≤ (2^l)^2) :
-    a (4^k*m) = a (4^l*m) := by
-  rw [at_level _ _ hm,at_level _ _ hm]
-  have incl (s t : ℕ) (ht : m ≤ t^2) : (fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
-  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) m s ⊆ (fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
-  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) m t := by
-    rintro ⟨x,y,z,w⟩ ⟨hx,hy,hz,he⟩
-    refine ⟨hx,hy,?_,he⟩
-    change z ≤ t*w
-    dsimp at *
-    by_cases hw : w=0
-    · subst w; simpa using hz
-    have hx1 : 1 ≤ x^2 := by nlinarith
-    have hb := Nat.mul_le_mul_right (1+y^2+z^2) hx1
-    have hzt : z ≤ t := by nlinarith
-    exact hzt.trans (by simpa using Nat.mul_le_mul_left t (show 1 ≤ w by omega))
-  rw [Set.Subset.antisymm (incl _ _ hl) (incl _ _ hk)]
 end SunTower
 
 
@@ -655,48 +638,6 @@ theorem primitive_three {m : ℕ} (hm : Even m) (h8 : ¬8 ∣ m) :
   obtain ⟨a,b,c,h₁,h₂,he⟩ := sorted_three (OMA280831H1.three_squares_of_squarefree
     OMA280831H1.three_squares_squarefree (m-1) (by omega))
   exact ⟨a,b,c,h₁,h₂,by omega⟩
-
-theorem two_reps {m s a b c : ℕ} (hm : Even m) (hm₂ : 2 < m) (hs : m ≤ s^2)
-    (hab : a ≤ b) (hbc : b ≤ c) (he : 1+a^2+b^2+c^2=m) : 1 < ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
-  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) m s).ncard := by
-  apply (Set.one_lt_ncard_iff (finite_reps m s)).2
-  have hc : c ≤ s := by nlinarith
-  have hs1 : 1 ≤ s := by nlinarith
-  have bound (v : ℕ) (hv : 0 < v) : c ≤ s*v :=
-    hc.trans (by simpa using Nat.mul_le_mul_left s (show 1 ≤ v by omega))
-  have std : (1,a,b,c) ∈ (fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
-  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) m s :=
-    ⟨by norm_num,hab,hbc.trans (by simpa using Nat.mul_le_mul_right c hs1),by dsimp; nlinarith⟩
-  by_cases hb : b=0
-  · have ha : a=0 := by omega
-    subst a; subst b
-    have h : 1<c := by by_contra! h; interval_cases c <;> omega
-    exact ⟨_,(c,0,0,1),std,⟨by omega,by norm_num,by simp,by dsimp; nlinarith⟩,by simp; omega⟩
-  by_cases hdiff : b≠c
-  · exact ⟨_,(1,a,c,b),std,⟨by norm_num,hab.trans hbc,bound b (by omega),by dsimp; nlinarith⟩,
-      by simp; omega⟩
-  have hcb : c=b := by omega
-  subst c
-  have ha : 0<a := by
-    obtain ⟨t,ht⟩ := hm
-    by_contra! hz
-    have hz' : a=0 := by omega
-    simp [hz'] at he
-    omega
-  by_cases hdiff : a≠b
-  · exact ⟨_,(1,b,b,a),std,⟨by norm_num,le_rfl,bound a ha,by dsimp; nlinarith⟩,by simp; omega⟩
-  have hba : b=a := by omega
-  subst b
-  by_cases h : a=1
-  · subst a
-    exact ⟨_,(2,0,0,0),std,⟨by norm_num,by norm_num,by simp,by dsimp; norm_num at *; omega⟩,by norm_num⟩
-  exact ⟨_,(a,1,1,1),std,⟨ha,le_rfl,by simpa using hs1,by dsimp; nlinarith⟩,by simp; omega⟩
-
-theorem primitive_tower_multiple {m : ℕ} (k : ℕ) (hm : Even m) (h8 : ¬8 ∣ m)
-    (hm₂ : 2 < m) (hs : m ≤ (2^k)^2) : 1 < a (4^k*m) := by
-  obtain ⟨u,v,w,h₁,h₂,he⟩ := primitive_three hm h8
-  rw [at_level _ _ hm]
-  exact two_reps hm hm₂ hs h₁ h₂ he
 
 end SunTower
 
@@ -749,48 +690,479 @@ theorem positive_regular {n : ℕ} (hn : 0 < n) (hr : ¬ ∃ j q : ℕ, n-1=4^j*
 end SunTower
 
 
+
+
+namespace SunTower
+open OMA.S_oeis_a275648
+
+theorem two_outer {n u v : ℕ} (hn : Odd n) (hu : 0 < u) (hv : 0 < v)
+    (he : n = u^2+v^2) : 1 < a n := by
+  have hne : u ≠ v := by
+    rintro rfl
+    obtain ⟨t, ht⟩ := hn
+    omega
+  rw [show a n = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard by simp [a]]
+  apply (Set.one_lt_ncard_iff (finite_reps _ _)).2
+  exact ⟨(u,0,0,v),(v,0,0,u),⟨hu,le_rfl,by simp,by dsimp; nlinarith⟩,
+    ⟨hv,le_rfl,by simp,by dsimp; nlinarith⟩,by simp; omega⟩
+
+theorem two_outer_nonsquare {n : ℕ} (hn : Odd n) (hs : ¬IsSquare n)
+    (hval : ∀ q ∈ n.primeFactors, q%4=3 → Even (padicValNat q n)) : 1 < a n := by
+  obtain ⟨u,v,he⟩ := Nat.eq_sq_add_sq_iff.mpr hval
+  have pos (u v : ℕ) (he : n = u^2+v^2) : 0 < u := by
+    by_contra! h
+    have hz : u=0 := by omega
+    exact hs ⟨v,by simpa [hz,pow_two] using he⟩
+  exact two_outer hn (pos u v he) (pos v u (by linarith)) he
+
+theorem two_outer_square {n p : ℕ} (hn : Odd n) (hs : IsSquare n)
+    (hp : p.Prime) (hc : p % 4 = 1) (hd : p ∣ n) : 1 < a n := by
+  obtain ⟨t,ht⟩ := hs
+  have hd' : p ∣ t^2 := by simpa [pow_two,← ht] using hd
+  obtain ⟨d,hd⟩ := hp.dvd_of_dvd_pow hd'
+  have hdpos : 0 < d := by
+    obtain ⟨j,hj⟩ := hn
+    by_contra! hh
+    have : d=0 := by omega
+    simp [this] at hd
+    simp [hd] at ht
+    omega
+  let : Fact p.Prime := ⟨hp⟩
+  obtain ⟨u,v,he⟩ := Nat.Prime.sq_add_sq (p:=p) (by omega)
+  have hs' := (Nat.prime_iff.mp hp).not_isSquare
+  have pos (x y : ℕ) (h : x^2+y^2=p) : 0 < x := by
+    by_contra! h'
+    have hz : x=0 := by omega
+    exact hs' ⟨y,by simpa [hz,pow_two] using h.symm⟩
+  have hu := pos u v he
+  have hv := pos v u (by linarith)
+  have hne : u ≠ v := by
+    rintro rfl
+    omega
+  have result (x y : ℕ) (hx : 0 < x) (hy : 0 < y) (hxy : x<y)
+      (hh : x^2+y^2=p) : 1 < a n := by
+    have hsq : x^2 < y^2 := by nlinarith
+    have hsub : (y^2-x^2) + x^2 = y^2 := by omega
+    have hpos : 0 < y^2-x^2 := by omega
+    apply two_outer hn (u:=d*(y^2-x^2)) (v:=d*(2*x*y)) (by positivity) (by positivity)
+    rw [ht,hd,← hh]
+    zify [hsq.le]
+    ring
+  rcases lt_or_gt_of_ne hne with h|h
+  · exact result u v hu hv h he
+  · exact result v u hv hu h (by linarith)
+
+end SunTower
+
+namespace SunTower
+open OMA.S_oeis_a275648
+
+/-- A unit first coordinate and a scaled unit first coordinate give different witnesses. -/
+theorem multiple_square_lift {m d : ℕ} (hd : 1 < d) (hm : 0 < m)
+    (h₁ : (fun k : ℕ => ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = k) (m-1)) (h₂ : (fun k : ℕ => ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = k) (d^2*m-1)) :
+    1 < a (d^2*m) := by
+  obtain ⟨u,v,w,hu,hv,he⟩ := sorted_three h₁
+  obtain ⟨U,V,W,hU,hV,hE⟩ := sorted_three h₂
+  have hn : 0 < d^2*m := by positivity
+  have he' : 1+u^2+v^2+w^2=m := by omega
+  have hE' : 1+U^2+V^2+W^2=d^2*m := by omega
+  rw [show a (d^2*m) = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) (d^2*m) 1).ncard by simp [a]]
+  apply (Set.one_lt_ncard_iff (finite_reps _ _)).2
+  refine ⟨(1,U,V,W),(d,u,v,d*w),⟨by norm_num,hU,by simpa using hV,by dsimp; nlinarith⟩,
+    ⟨by dsimp; omega,hu,?_,?_⟩,by simp; omega⟩
+  · simpa using hv.trans (by simpa using Nat.mul_le_mul_right w (show 1 ≤ d by omega))
+  · dsimp
+    rw [← he']
+    ring
+
+theorem multiple_three_mod_four {n : ℕ} (hn : n%4=3) (hs : ¬Squarefree n) : 1 < a n := by
+  by_contra! h
+  apply hs
+  intro d hd
+  obtain ⟨m,he⟩ := hd
+  by_contra hunit
+  have hd' : 1 < d := by
+    by_contra! h'
+    interval_cases d <;> simp_all
+  have hdodd : Odd d := by
+    by_contra! hh
+    have hh' : Even d := Nat.not_odd_iff_even.mp hh
+    obtain ⟨q,hq⟩ := hh'
+    have h4 : 4 ∣ n := ⟨q*q*m,by rw [he,hq]; ring⟩
+    omega
+  obtain ⟨q,hq⟩ := hdodd
+  have hm4 : m%4=3 := by
+    have he' : n=4*((q*q+q)*m)+m := by rw [he,hq]; ring
+    omega
+  have hn' : n=d^2*m := by rw [he]; ring
+  have hrep (b : ℕ) (hb : b%4=3) : (fun k : ℕ => ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = k) (b-1) :=
+    OMA280831H1.three_squares_of_squarefree OMA280831H1.three_squares_squarefree (b-1) (by omega)
+  have H := multiple_square_lift hd' (by omega : 0 < m) (hrep m hm4) (hn' ▸ hrep n hn)
+  rw [← hn'] at H
+  omega
+
+
+theorem monotone_square {d : ℕ} (hd : 0 < d) (m : ℕ) : a m ≤ a (d^2*m) := by
+  have level (n : ℕ) : a n = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard := by simp [a]
+  rw [level,level]
+  apply Set.ncard_le_ncard_of_injOn (fun p : ℕ × ℕ × ℕ × ℕ => (d*p.1,p.2.1,p.2.2.1,d*p.2.2.2)) _ _ (finite_reps _ _)
+  · rintro ⟨x,y,z,w⟩ ⟨hx,hy,hz,he⟩
+    dsimp at *
+    refine ⟨Nat.mul_pos hd hx,hy,?_,?_⟩
+    · simp at hz ⊢
+      exact hz.trans (by simpa using Nat.mul_le_mul_right w (show 1 ≤ d by omega))
+    · rw [← he]; ring
+  · rintro ⟨x,y,z,w⟩ _ ⟨x',y',z',w'⟩ _ h
+    simp only [Prod.mk.injEq] at h ⊢
+    obtain ⟨h₁,h₂,h₃,h₄⟩ := h
+    exact ⟨Nat.eq_of_mul_eq_mul_left hd h₁,h₂,h₃,Nat.eq_of_mul_eq_mul_left hd h₄⟩
+
+theorem even_odd_square_multiple {d m : ℕ} (hd : Odd d) (hd' : 1 < d) (hm : Even m)
+    (h8 : ¬8 ∣ m) (hdiv : d^2 ∣ m) (k : ℕ) : 1 < a (4^k*m) := by
+  obtain ⟨t,he⟩ := hdiv
+  have ht : Even t := by
+    rcases Nat.even_or_odd t with ht | ht
+    · exact ht
+    · exact False.elim ((Nat.not_even_iff_odd.mpr ((hd.pow : Odd (d^2)).mul ht)) (he ▸ hm))
+  have ht8 : ¬8 ∣ t := fun h => h8 (he ▸ dvd_mul_of_dvd_right h _)
+  have rep (b : ℕ) (hb : Even b) (h8 : ¬8 ∣ b) : (fun k : ℕ => ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = k) (b-1) := by
+    obtain ⟨q,hq⟩ := hb
+    exact OMA280831H1.three_squares_of_squarefree OMA280831H1.three_squares_squarefree (b-1) (by omega)
+  have H := multiple_square_lift hd' (by omega : 0 < t) (rep t ht ht8) (he ▸ rep m hm h8)
+  rw [← he] at H
+  have HH := monotone_square (d:=2^k) (by positivity) m
+  rw [← pow_mul, Nat.mul_comm k 2, pow_mul] at HH
+  exact H.trans_le HH
+
+end SunTower
+
+namespace SunTower
+open OMA.S_oeis_a275648
+
+theorem positive_two_outer {n : ℕ} (hn : 0 < n) (he : ∃ u v : ℕ, n=u^2+v^2) : 0 < a n := by
+  obtain ⟨u,v,h⟩ := he
+  rw [show a n = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard by simp [a],Set.ncard_pos (finite_reps _ _)]
+  by_cases hu : 0 < u
+  · exact ⟨(u,0,0,v),hu,le_rfl,by simp,by dsimp; nlinarith⟩
+  have hv : 0 < v := by
+    by_contra! h'
+    obtain ⟨hu',hv'⟩ : u=0 ∧ v=0 := by omega
+    simp_all
+  exact ⟨(v,0,0,u),hv,le_rfl,by simp,by dsimp; nlinarith⟩
+
+theorem reduce_existence
+    (H : ∀ n : ℕ, Squarefree n → (∃ j q : ℕ, n=4^(j+1)*(8*q+7)+1) →
+      (∃ p ∈ n.primeFactors, p%4=3) → 0 < a n) (n : ℕ) (hn : 0 < n) : 0 < a n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hf : Squarefree n
+    · by_cases h : Even n
+      · exact positive_even hn h
+      by_cases hr : ∃ j q : ℕ, n-1=4^j*(8*q+7)
+      · by_cases hp : ∃ p ∈ n.primeFactors, p%4=3
+        · apply H n hf _ hp
+          obtain ⟨j,q,he⟩ := hr
+          cases j with
+          | zero => simp at he; exact False.elim (h ⟨4*q+4,by omega⟩)
+          | succ j => exact ⟨j,q,by omega⟩
+        exact positive_two_outer hn (Nat.eq_sq_add_sq_iff.mpr (fun p hq hc => False.elim (hp ⟨p,hq,hc⟩)))
+      exact positive_regular hn hr
+    · unfold Squarefree at hf
+      push Not at hf
+      obtain ⟨d,⟨m,he⟩,hu⟩ := hf
+      have hd : 1 < d := by
+        by_contra! hh
+        interval_cases d <;> simp_all
+      have hn' : n=d^2*m := by simpa [pow_two] using he
+      have hm : 0 < m := by
+        by_contra! h'
+        have : m=0 := by omega
+        simp_all
+      have hlt : m<n := by rw [hn']; nlinarith [Nat.mul_le_mul_right m (show 2 ≤ d^2 by nlinarith)]
+      exact (ih m hlt hm).trans_le (hn' ▸ monotone_square (by omega : 0 < d) m)
+
+end SunTower
+
+namespace SunTower
+open OMA.S_oeis_a275648
+
+private theorem alt_square {p x y z w : ℕ} (hx : 0 < x) (hy : y≤z) (hz : z≤w)
+    (hw : 0 < w) (he : x^2*(1+y^2+z^2)+w^2=p^2) : 1 < a (p^2) := by
+  have hp : 0 < p := by nlinarith
+  rw [show a (p^2) = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) (p^2) 1).ncard by simp [a]]
+  apply (Set.one_lt_ncard_iff (finite_reps _ _)).2
+  exact ⟨(p,0,0,0),(x,y,z,w),⟨hp,le_rfl,by simp,by simp⟩,
+    ⟨hx,hy,by simpa using hz,he⟩,by simp; omega⟩
+
+theorem square_three_mod_four {p : ℕ} (hp : p%4=3) : 1 < a (p^2) := by
+  obtain ⟨u,v,w,hu,hv,hh⟩ := sorted_three (OMA280831H1.three_squares_of_squarefree
+    OMA280831H1.three_squares_squarefree (p-1) (by omega))
+  have he : p=1+u^2+v^2+w^2 := by omega
+  have lift (s y z : ℕ) (hs : 0 < s) (hy : y≤z) (he : p=1+s^2+y^2+z^2)
+      (hz : s^2+z ≤ 1+y^2+z^2) (hw : s^2 < 1+y^2+z^2) : 1 < a (p^2) := by
+    let W := 1+y^2+z^2-s^2
+    apply alt_square (x:=2*s) (y:=y) (z:=z) (w:=W) (by omega) hy (by dsimp [W]; omega)
+      (by dsimp [W]; omega)
+    dsimp [W]
+    rw [he]
+    zify [hw.le]
+    ring
+  by_cases hu0 : u=0
+  · subst u
+    have hv0 : 0 < v := by
+      by_contra! h
+      have hvz : v=0 := by omega
+      have hmod := congrArg (fun n : ℕ => (n:ZMod 4)) he
+      push_cast at hmod
+      have hcast : (p:ZMod 4)=3 := by rw [← ZMod.natCast_mod p 4,hp]; rfl
+      have impossible : ∀ t : ZMod 4, (3 : ZMod 4) ≠ 1+t^2 := by decide
+      exact impossible w (by simpa [hvz,hcast] using hmod)
+    by_cases heq : v=w
+    · subst w
+      have hh : p=1+2*v^2 := by nlinarith
+      have hv1 : 1 ≤ v^2 := by nlinarith
+      apply alt_square (x:=2*v) (y:=0) (z:=1) (w:=2*v^2-1) (by omega) (by decide)
+        (by omega) (by omega)
+      rw [hh]
+      zify [show 1 ≤ 2*v^2 by nlinarith]
+      ring
+    have hh : v+1≤w := by omega
+    have hmul := Nat.mul_self_le_mul_self hh
+    apply lift v 0 w hv0 (by omega) (by nlinarith) _ _ <;> nlinarith
+  have hs := Nat.mul_self_le_mul_self hu
+  exact lift u v w (by omega) hv he (by nlinarith [Nat.le_self_pow (by decide : 2 ≠ 0) w]) (by nlinarith)
+
+theorem square_multiple (p : ℕ) (hp : 1 < p) : 1 < a (p^2) := by
+  obtain ⟨q,hq,hd⟩ := Nat.exists_prime_and_dvd (by omega : p≠1)
+  obtain ⟨d,hd⟩ := hd
+  have hd0 : 0 < d := by
+    by_contra! h
+    have : d=0 := by omega
+    simp_all
+  have hq' : 1 < a (q^2) := by
+    rcases hq.eq_two_or_odd with h|h
+    · subst q
+      exact alt_square (x:=1) (y:=1) (z:=1) (w:=1) (by decide) le_rfl le_rfl (by decide) (by decide)
+    by_cases h4 : q%4=3
+    · exact square_three_mod_four h4
+    have ho : Odd q := Nat.odd_iff.mpr h
+    have ⟨j,hj⟩ := ho
+    exact two_outer_square (ho.pow : Odd (q^2)) ⟨q,by ring⟩ hq
+      (by omega) (dvd_pow_self q (by decide : 2 ≠ 0))
+  have hi := monotone_square hd0 (q^2)
+  have he : d^2*q^2=p^2 := by rw [hd]; ring
+  exact he ▸ hq'.trans_le hi
+
+theorem multiple_seventyseven {d : ℕ} (hd : 3 ≤ d) : 1 < a (d^2*77) := by
+  rw [show a (d^2*77) = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) (d^2*77) 1).ncard by simp [a]]
+  apply (Set.one_lt_ncard_iff (finite_reps _ _)).2
+  exact ⟨(d,2,6,6*d),(d,6,6,2*d),⟨by dsimp; omega,by norm_num,by dsimp; omega,by dsimp; ring⟩,
+    ⟨by dsimp; omega,le_rfl,by dsimp; omega,by dsimp; ring⟩,by simp⟩
+
+end SunTower
+
+namespace SunTower
+open OMA.S_oeis_a275648
+
+theorem squarefree_two_squares {n : ℕ} (h : 2 < n) (hf : Squarefree n)
+    (hs : ∃ x y : ℕ, n=x^2+y^2) : 1 < a n := by
+  obtain ⟨x,y,he⟩ := hs
+  have pos (u v : ℕ) (hu : n=u^2+v^2) : 0 < u := by
+    by_contra! h'
+    have hz : u=0 := by omega
+    have he' : n=v*v := by simpa [hz,pow_two] using hu
+    have h1 := hf v (he' ▸ dvd_refl _)
+    simp at h1
+    rw [h1] at he'
+    omega
+  have hx := pos x y he
+  have hy := pos y x (by linarith)
+  have hxy : x≠y := by
+    rintro rfl
+    have hd : x*x ∣ n := ⟨2,by nlinarith⟩
+    have hh := hf x hd
+    simp at hh
+    simp_all
+  rw [show a n = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard by simp [a]]
+  apply (Set.one_lt_ncard_iff (finite_reps _ _)).2
+  exact ⟨(x,0,0,y),(y,0,0,x),⟨hx,le_rfl,by simp,by dsimp; nlinarith⟩,
+    ⟨hy,le_rfl,by simp,by dsimp; nlinarith⟩,by simp; omega⟩
+
+theorem multiple_four_odd {m : ℕ} (hm : Odd m) (ha : 0 < a m) : 1 < a (4*m) := by
+  have level (n : ℕ) : a n=((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard := by simp [a]
+  rw [level,Set.ncard_pos (finite_reps _ _)] at ha
+  obtain ⟨⟨x,y,z,w⟩,hx,hy,hz,he⟩ := ha
+  obtain ⟨t,ht⟩ := hm
+  obtain ⟨u,v,W,hu,hv,hE⟩ := sorted_three (OMA280831H1.three_squares_of_squarefree
+    OMA280831H1.three_squares_squarefree (4*m-1) (by omega))
+  rw [level,Set.one_lt_ncard_iff (finite_reps _ _)]
+  refine ⟨(1,u,v,W),(2*x,y,z,2*w),⟨by norm_num,hu,by simpa using hv,?_⟩,
+    ⟨by dsimp at *; omega,hy,by dsimp at *; omega,?_⟩,by simp; omega⟩ <;> dsimp at * <;> nlinarith [he,show 4*m-1+1=4*m by omega]
+
+theorem explicit_even_lifts :
+    1 < a 24 ∧ 1 < a 56 ∧ 1 < a 2432 := by
+  have pair (n : ℕ) (x y z w X Y Z W : ℕ) (h : (x,y,z,w) ∈ (fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1)
+      (H : (X,Y,Z,W) ∈ (fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1) (h' : (x,y,z,w) ≠ (X,Y,Z,W)) : 1 < a n := by
+    rw [show a n = ((fun (n s : ℕ) => {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ p.2.1 ≤ p.2.2.1 ∧ p.2.2.1 ≤ s*p.2.2.2 ∧
+  p.1^2*(1+p.2.1^2+p.2.2.1^2)+p.2.2.2^2=n}) n 1).ncard by simp [a],Set.one_lt_ncard_iff (finite_reps _ _)]
+    exact ⟨_,_,h,H,h'⟩
+  refine ⟨pair _ 2 0 1 4 2 0 2 2 ?_ ?_ ?_,pair _ 2 0 2 6 2 0 3 4 ?_ ?_ ?_,
+    pair _ 8 0 1 48 8 0 6 8 ?_ ?_ ?_⟩ <;> norm_num [Set.mem_setOf_eq]
+
+theorem any_higher {m k t : ℕ} (hkt : t≤k) (ht : 1 < a (4^t*m)) : 1 < a (4^k*m) := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hkt
+  have H := monotone_square (d:=2^j) (by positivity) (4^t*m)
+  have he : (2^j)^2*(4^t*m) = 4^(t+j)*m := by
+    rw [← pow_mul,Nat.mul_comm j 2,pow_mul,pow_add]; ring
+  exact he ▸ ht.trans_le H
+end SunTower
+
+
 namespace OMA.R_oeis_a275648_R2
 open OMA.S_oeis_a275648 SunTower
 
-/-- The odd values whose predecessor is excluded by Legendre's theorem. -/
-def H1 : Prop := ∀ j q : ℕ, 0 < a (4^(j+1)*(8*q+7)+1)
+/-- Remaining existence cases after square descent and the two- and three-square theorems. -/
+def H1 : Prop := ∀ n : ℕ, Squarefree n → (∃ j q : ℕ, n=4^(j+1)*(8*q+7)+1) →
+  (∃ p ∈ n.primeFactors, p%4=3) → 0 < a n
 
-/-- The finite exceptional list on odd inputs. -/
-def H2 : Prop := ∀ n : ℕ, Odd n → a n = 1 →
-  n ∈ ({1,3,7,11,15,23,47,71,77,143,191} : Finset ℕ)
+/-- The only squarefree singleton candidates requiring classification have a prime divisor
+congruent to three modulo four. The cases one and two are accounted for directly. -/
+def H2 : Prop := ∀ n : ℕ, Squarefree n → (∃ p ∈ n.primeFactors, p%4=3) →
+  a n = 1 → n ∈ ({3,6,7,11,14,15,23,38,47,71,77,143,191} : Finset ℕ)
 
-/-- Only the levels below the explicit stabilization bound need classification. -/
-def H3 : Prop := ∀ k m : ℕ, Even m → ¬8 ∣ m → 2 < m → (2^k)^2 < m →
-  a (4^k*m) = 1 → 4^k*m ∈ ({6,14,38,152,608} : Finset ℕ)
+theorem odd_list (h₁ : H1) (h₂ : H2) (n : ℕ) (hn : Odd n)
+    (hc : a n=1) : n ∈ ({1,3,7,11,15,23,47,71,77,143,191} : Finset ℕ) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    obtain ⟨v,hv⟩ := hn
+    have hn : Odd n := ⟨v,hv⟩
+    by_cases hf : Squarefree n
+    · by_cases hq : ∃ p ∈ n.primeFactors, p%4=3
+      · have hh := h₂ n hf hq hc
+        simp only [Finset.mem_insert,Finset.mem_singleton] at hh ⊢
+        omega
+      have hs : IsSquare n := by
+        by_contra h
+        have := two_outer_nonsquare hn h (fun p hp h' => False.elim (hq ⟨p,hp,h'⟩))
+        omega
+      obtain ⟨t,ht⟩ := hs
+      have ht1 : IsUnit t := hf t (ht ▸ dvd_refl _)
+      simp at ht1
+      simp [ht,ht1]
+    have hmod : n%4=1 := by
+      by_contra h
+      have := multiple_three_mod_four (by omega : n%4=3) hf
+      omega
+    rw [Nat.squarefree_iff_prime_squarefree] at hf
+    push Not at hf
+    obtain ⟨p,hp,b,he⟩ := hf
+    have he' : n=p^2*b := by simpa [pow_two] using he
+    have hp1 := hp.one_lt
+    have hb : 0 < b := by
+      by_contra! h
+      have hb0 : b=0 := by omega
+      simp [hb0] at he
+      omega
+    have hpb : Odd p ∧ Odd b := by
+      have hn' : Odd ((p*p)*b) := he ▸ hn
+      rw [Nat.odd_mul, Nat.odd_mul] at hn'
+      exact ⟨hn'.1.1,hn'.2⟩
+    have hb4 : b%4=1 := by
+      obtain ⟨u,hu⟩ := hpb.1
+      have h : n=4*((u*u+u)*b)+b := by rw [he,hu]; ring
+      omega
+    have hlt : b<n := by
+      rw [he']
+      nlinarith [Nat.mul_le_mul_right b (show 2 ≤ p^2 by nlinarith)]
+    have ha : a b=1 := by
+      have := reduce_existence h₁ b hb
+      have hh := monotone_square hp.pos b
+      rw [← he'] at hh
+      omega
+    have hlist := ih b hlt hpb.2 ha
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hlist
+    have hexb : b=1 ∨ b=77 := by omega
+    rcases hexb with rfl|rfl
+    · have H := square_multiple p hp1
+      have hx : n=p^2 := by simpa only [Nat.mul_one] using he'
+      rw [hx] at hc
+      omega
+    · have H := multiple_seventyseven (d:=p) (by obtain ⟨j,hj⟩ := hpb.1; omega)
+      rw [← he'] at H
+      omega
 
-theorem main : H1 → H2 → H3 → type_of% @OMA.S_oeis_a275648.main := by
-  intro h₁ h₂ h₃ n hn
-  constructor
-  · by_cases h : Even n
-    · exact positive_even hn h
-    by_cases hr : ∃ j q : ℕ, n-1=4^j*(8*q+7)
-    · obtain ⟨j,q,he⟩ := hr
-      cases j with
-      | zero => simp at he; exact False.elim (h ⟨4*q+4,by omega⟩)
-      | succ j => convert h₁ j q using 2 <;> omega
-    exact positive_regular hn hr
-  intro hcount
-  by_cases h : Even n
-  · obtain ⟨k,m,rfl,hm,h8⟩ := normalize_even n hn h
-    have ⟨t,ht⟩ := hm
-    by_cases hsmall : m ≤ 2
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a275648.main := by
+  intro h₁ h₂ n hn
+  refine ⟨reduce_existence h₁ n hn,?_⟩
+  intro hc
+  by_cases hn' : Even n
+  · obtain ⟨k,m,rfl,hm,h8⟩ := normalize_even n hn hn'
+    have ⟨v,hv⟩ := hm
+    by_cases h2 : m≤2
     · have he : m=2 := by omega
       right
       exact ⟨k,by rw [he,pow_succ,pow_mul]; norm_num⟩
-    have hs : (2^k)^2 < m := by
-      by_contra! hlarge
-      exact (by omega : ¬1 < a (4^k*m)) (primitive_tower_multiple k hm h8 (by omega) hlarge)
+    have hm1 : a m=1 := by
+      have := positive_even (by omega : 0 < m) hm
+      have H := monotone_square (d:=2^k) (by positivity) m
+      rw [← pow_mul,Nat.mul_comm k 2,pow_mul] at H
+      norm_num at H
+      omega
+    have h4 : ¬4 ∣ m := by
+      rintro ⟨t,ht⟩
+      have htodd : Odd t := by
+        apply Nat.not_even_iff_odd.mp
+        rintro ⟨j,hj⟩
+        exact h8 ⟨j,by omega⟩
+      have H := multiple_four_odd htodd (reduce_existence h₁ t (by omega))
+      rw [← ht] at H
+      omega
+    have hf : Squarefree m := by
+      rw [Nat.squarefree_iff_prime_squarefree]
+      intro p hp hdiv
+      rcases hp.eq_two_or_odd with hp2|hpo
+      · subst p; exact h4 hdiv
+      have H := even_odd_square_multiple (Nat.odd_iff.mpr hpo) hp.one_lt hm h8
+        (by simpa [pow_two] using hdiv) k
+      omega
+    have hq : ∃ q ∈ m.primeFactors, q%4=3 := by
+      by_contra h
+      have H := squarefree_two_squares (by omega : 2 < m) hf
+        (Nat.eq_sq_add_sq_iff.mpr (fun q hq hc => False.elim (h ⟨q,hq,hc⟩)))
+      omega
+    have hmList := h₂ m hf hq hm1
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hmList
+    have hm' : m=6 ∨ m=14 ∨ m=38 := by omega
+    obtain ⟨h6,h14,h38⟩ := explicit_even_lifts
     left
-    have he := h₃ k m hm h8 (by omega) hs hcount
-    simp only [Finset.mem_insert,Finset.mem_singleton] at he ⊢
-    tauto
+    rcases hm' with rfl|rfl|rfl
+    · have hk : k<1 := by
+        by_contra! h
+        have H := any_higher (m:=6) (t:=1) h (by simpa using h6)
+        omega
+      interval_cases k <;> decide
+    · have hk : k<1 := by
+        by_contra! h
+        have H := any_higher (m:=14) (t:=1) h (by simpa using h14)
+        omega
+      interval_cases k <;> decide
+    · have hk : k<3 := by
+        by_contra! h
+        have H := any_higher (m:=38) (t:=3) h (by simpa using h38)
+        omega
+      interval_cases k <;> decide
   left
-  have he := h₂ n (Nat.not_even_iff_odd.mp h) hcount
+  have he := odd_list h₁ h₂ n (Nat.not_even_iff_odd.mp hn') hc
   simp only [Finset.mem_insert,Finset.mem_singleton] at he ⊢
   tauto
 end OMA.R_oeis_a275648_R2
