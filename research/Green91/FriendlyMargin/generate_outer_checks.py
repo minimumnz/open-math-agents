@@ -47,7 +47,7 @@ def declaration(i, row):
 
 def assembly(tree, group_count):
     lines = [*(f"import OuterGroup{i:03d}" for i in range(group_count)),
-             "import MeshAssembly", "namespace FriendlyGaussian", "open Real Set"]
+             "import MeshAssembly", "import NumericalRate", "namespace FriendlyGaussian", "open Real Set"]
     indices = iter(range(440))
 
     def visit(node, lower, upper, number):
@@ -70,7 +70,10 @@ def assembly(tree, group_count):
               "    ∃ c, firstPeak c=0 ∧ (∀ η, firstPeak η=0 → η=c) ∧",
               "      ∀ γ∈Icc (c-10^(-25:ℤ)) (c+10^(-25:ℤ)), ∃ v, VariationalConclusion γ v :=",
               f"  conclusion_of_checked_range {root}",
-              "#print axioms checked_assumption_1_5", "end FriendlyGaussian"]
+              "#print axioms checked_assumption_1_5",
+              "theorem checked_numerical_rate : FriendlyGraph.numericalRate :=",
+              "  FriendlyGraph.numericalRate_of_variation checked_assumption_1_5",
+              "#print axioms checked_numerical_rate", "end FriendlyGaussian"]
     (DEST / "CheckedAssumption.lean").write_text("\n\n".join(lines) + "\n")
 
 

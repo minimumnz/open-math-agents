@@ -6,10 +6,10 @@ namespace FriendlyGraph
 open Green91 Finset
 open scoped Classical symmDiff
 
-private noncomputable def edgeSign {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) (v w : Fin n) : ℤ :=
+noncomputable def edgeSign {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) (v w : Fin n) : ℤ :=
   if G.Adj v w then (if w∈s ↔ v∈s then 1 else -1) else 0
 
-private theorem signed_sum {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) (v : Fin n) :
+theorem signed_sum {n : ℕ} (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) (v : Fin n) :
     friendliness G s v = ∑ w, edgeSign G s v w := by
   classical
   unfold friendliness

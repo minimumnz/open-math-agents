@@ -22,7 +22,7 @@ private theorem fair_atom {n : ℕ} (G : SimpleGraph (Fin n)) :
   simp only [ENNReal.coe_inv (by norm_num : (2:NNReal)≠0),ENNReal.coe_ofNat,←pow_add,Nat.card_fin,
     Nat.add_sub_of_le hn]
 
-private theorem prob_count (n : ℕ) (P : SimpleGraph (Fin n) → Prop) :
+theorem prob_count (n : ℕ) (P : SimpleGraph (Fin n) → Prop) :
     prob n P = (Nat.card {G // P G} : ENNReal) * (2:ENNReal)⁻¹ ^ n.choose 2 := by
   classical
   let _ : MeasurableSingletonClass (SimpleGraph (Fin n)) := ⟨fun G => by
