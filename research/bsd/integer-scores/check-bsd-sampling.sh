@@ -55,6 +55,8 @@ compile "$build" BSDCongruentContinuation
 compile "$here" BSDCongruentSampling
 compile "$here" BSDLocalPrefixes
 compile "$here" BSDPairingCounts
+compile "$here" BSDQuarticDescent
+compile "$here" BSDCongruentDescent
 for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDConductor32; do
   compile "$here" "$module"
 done
@@ -65,6 +67,7 @@ import BSDConductor32
 import BSDTwoIsogenyDescent
 import BSDLocalPrefixes
 import BSDPairingCounts
+import BSDCongruentDescent
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -89,5 +92,9 @@ import BSDPairingCounts
 #print axioms BSDPairingCounts.singular_nonzero_count
 #print axioms BSDPairingCounts.card_torsion_of_halving
 #print axioms BSDPairingCounts.splitting_factor
+#print axioms BSDQuarticDescent.x_class_supported
+#print axioms BSDQuarticDescent.small_dual_x_classes
+#print axioms BSDCongruentDescent.ranks_C3_C6
+#print axioms BSDCongruentDescent.weakBSD_C3_C6
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

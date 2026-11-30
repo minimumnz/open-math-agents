@@ -18,6 +18,10 @@ BSDTwoIsogenyDescent.lean also proves rank zero is equivalent for every nonsingu
 
 [The four curves in isogeny class 32.a](https://www.lmfdb.org/EllipticCurve/Q/32/a/).
 
+## Congruent numbers 3 and 6
+
+[BSDCongruentDescent.lean](BSDCongruentDescent.lean) proves weak BSD for $y^2=x^3-9x$ and $y^2=x^3-36x$. The rational ranks are 0 and 1. [BSDQuarticDescent.lean](BSDQuarticDescent.lean) bounds the image of the descent map using squarefree divisors and primitive quartics modulo prime powers. For these two parameters the nonzero rational abscissas on the dual curve are all squares, so every point in the kernel of the first character is divisible by two. The rank calculation uses the four rational 2-torsion points. The analytic orders 0 and 1 are the team's CM theta-series theorems.
+
 ## Twists with matching Euler data
 
 For any prescribed finite cutoff, a positive-density set of prime twists of 234446.a1 shares that Euler prefix and the entire 2-Selmer subspace while its rational rank is zero. A separate kernel-checked theorem constructs positive-rank congruent-number curves that exactly copy any finite Euler prefix of a rank-zero curve. The same pair has respectively zero and nonzero central L-values. [Proof, density and numerical controls](BSDLocalPrefixes.md).
