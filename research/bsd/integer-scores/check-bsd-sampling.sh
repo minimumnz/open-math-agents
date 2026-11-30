@@ -72,6 +72,9 @@ done
 compile "$here" BSDGoodTraces
 compile "$here" BSDTwoIsogenyMap
 compile "$here" BSDMarkedPartners
+compile "$here" BSDWeilTheta
+compile "$here" BSDPrimaryTheta
+python3 "$here/bsd-level32-weil.py"
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
@@ -85,6 +88,7 @@ import BSDTunnellParity
 import BSDPrimitiveModels
 import BSDGoodTraces
 import BSDMarkedPartners
+import BSDPrimaryTheta
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -149,5 +153,15 @@ import BSDMarkedPartners
 #print axioms BSDMarkedPartners.weakBSD_at_two_torsion
 #print axioms BSDMarkedPartners.congruent_partners
 #print axioms BSDMarkedPartners.thirty_partners
+#print axioms BSDWeilTheta.harmonic_inversion
+#print axioms BSDWeilTheta.split_fourier
+#print axioms BSDWeilTheta.component_S
+#print axioms BSDWeilTheta.component_T
+#print axioms BSDWeilTheta.component_congr
+#print axioms BSDWeilTheta.component_neg
+#print axioms BSDPrimaryTheta.primary_iff
+#print axioms BSDPrimaryTheta.coeff_eq_primary
+#print axioms BSDPrimaryTheta.hasSum_LFunction
+#print axioms BSDPrimaryTheta.hasSum_primary_vector
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
