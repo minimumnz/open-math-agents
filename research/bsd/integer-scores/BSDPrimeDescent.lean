@@ -195,4 +195,6 @@ theorem rank_le_one_prime_five_seven {p : ℕ} (hp : p.Prime) (hr : p%8=5 ∨ p%
   exact (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
     (by omega : 2^Module.finrank ℤ (congruentCurve p).Point ≤ 2^1)
 
+alias prime_class_obstruction := no_prime_class
+
 end BSDPrimeDescent

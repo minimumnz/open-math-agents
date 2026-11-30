@@ -101,7 +101,7 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary BSDPeriodMatrices BSDCuspAction BSDPeriodResidues BSDReflectedCusps BSDPrimeQuadrants BSDSemiprimeCuspSum BSDHeckeCusps BSDCharacterQuadrants BSDSemiprimeCharacters BSDDoubleBirch BSDSemiprimeCentral BSDSemiprimeDual BSDSemiprimeRank BSDSemiprimeModels; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
@@ -130,6 +130,9 @@ import BSDRankTwoModels
 import BSDCongruentVariation
 import BSDRealZeros
 import BSDPrimePairTernary
+import BSDSemiprimeCentral
+import BSDSemiprimeDual
+import BSDSemiprimeModels
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -292,5 +295,27 @@ import BSDPrimePairTernary
 #print axioms BSDPrimePairTernary.counts
 #print axioms BSDPrimePairTernary.signed_count
 #print axioms BSDPrimePairTernary.unequal
+#print axioms BSDPeriodMatrices.exists_word
+#print axioms BSDPeriodMatrices.factor_symmetric
+#print axioms BSDCuspAction.at_matrix
+#print axioms BSDCuspAction.adj_action
+#print axioms BSDPeriodResidues.regular_phase
+#print axioms BSDPeriodResidues.fixed
+#print axioms BSDReflectedCusps.good
+#print axioms BSDReflectedCusps.same_inverse
+#print axioms BSDReflectedCusps.fixed_inverse
+#print axioms BSDPrimeQuadrants.paired_sum
+#print axioms BSDSemiprimeCuspSum.quadrant
+#print axioms BSDHeckeCusps.distribution
+#print axioms BSDCharacterQuadrants.correction
+#print axioms BSDSemiprimeCharacters.signed
+#print axioms BSDDoubleBirch.birch_pair
+#print axioms BSDSemiprimeCentral.central
+#print axioms BSDSemiprimeCentral.order_zero
+#print axioms BSDSemiprimeDual.dual
+#print axioms BSDSemiprimeRank.rank_zero
+#print axioms BSDSemiprimeModels.weakBSD
+#print axioms BSDSemiprimeModels.four_models
+#print axioms BSDSemiprimeModels.infinite_multiples
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

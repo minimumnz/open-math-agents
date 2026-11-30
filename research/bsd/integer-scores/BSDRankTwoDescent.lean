@@ -92,4 +92,6 @@ theorem rank_65 : Module.finrank ℤ (congruentCurve 65).Point=2 := by
   have hl := Nat.pow_le_pow_right (by decide : 0<2) (show 3≤Module.finrank ℤ (congruentCurve 65).Point by omega)
   omega
 
+alias rational_quartic_obstruction := signed_obstruction
+
 end BSDRankTwoDescent
