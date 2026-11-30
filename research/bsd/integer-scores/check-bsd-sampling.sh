@@ -59,6 +59,8 @@ compile "$here" BSDQuarticDescent
 compile "$here" BSDCongruentDescent
 compile "$here" BSDPrimeDescent
 compile "$here" BSDCentralCertificate
+lake build FormalConjectures.Wikipedia.CongruentNumber
+compile "$here" BSDTunnellParity
 for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDConductor32; do
   compile "$here" "$module"
 done
@@ -71,6 +73,7 @@ import BSDLocalPrefixes
 import BSDPairingCounts
 import BSDCongruentDescent
 import BSDCentralCertificate
+import BSDTunnellParity
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -108,5 +111,10 @@ import BSDCentralCertificate
 #print axioms BSDCentralCertificate.lowerHorner_sound
 #print axioms BSDCentralCertificate.weakBSD_of_certificate
 #print axioms BSDCentralCertificate.weakBSD_prime_three_le_100
+#print axioms BSDTunnellParity.binaryFiber_card
+#print axioms BSDTunnellParity.signedTernary_odd
+#print axioms BSDTunnellParity.triple_count_mod_eight
+#print axioms BSDTunnellParity.upstream_counts_ne
+#print axioms BSDTunnellParity.weakBSD_of_tunnell_vanishing
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
