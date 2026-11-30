@@ -18,7 +18,7 @@ def matching_counts(m, k):
     total, log = [F(1)], [F(0)]
     for j in range(1, m + 1):
         total.append(total[-1] * F((2*j-1)*(k+2*j-1), 2*j))
-        log.append(total[j] - sum(i * log[i] * total[j-i] for i in range(1,j))/j)
+        log.append(total[j] - sum((i * log[i] * total[j-i] for i in range(1,j)), F(0))/j)
     return 2*m*log[m], 2*m*total[m]
 
 
