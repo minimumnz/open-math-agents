@@ -146,3 +146,24 @@ if __name__=='__main__':
  assert W.subs(t,rho)==s.Rational(81,8)
  assert -rho*W.diff(t).subs(t,rho)==s.Rational(63,4)
  print("First relative asymptotic correction: -14/9.")
+
+ # Check the three lower-order recurrences used in the Lean reduction.
+ # Each row lists the coefficients, in ascending powers of n, of one shift.
+ branch_recurrences = [[[-4], [0], [1]], [[0, 0, 19747840, 80044672, 133152768, 117509616, 59262840, 17023608, 2571912, 157464], [44800, -37760, 5436464, 28406924, 58672404, 62838909, 37449216, 12330306, 2073276, 137781], [0, -6800, -1550780, -7042064, -13341321, -13030227, -7025130, -2095146, -321489, -19683]], [[0, 36556800, -1348732160, -5006670016, -6075426976, -1151069120, 4304065152, 5092868352, 2896022112, 998133120, 220293216, 31126464, 2700864, 129600, 2592], [-182784000, -30636800, -1498492800, -7542301328, -10687863048, -3294213056, 6286919856, 8283948336, 4867849896, 1703189952, 378823608, 53764992, 4681152, 225504, 4536], [-43008000, 96876800, -742983040, -3809492976, -5078314928, -1254497156, 3126834180, 3763249332, 2094453276, 699660432, 149253840, 20416644, 1724652, 81324, 1620], [16128000, -17203200, 88236880, 787858748, 1377515402, 672802912, -613011120, -1054062276, -684447294, -256026384, -59973750, -8875872, -799308, -39528, -810], [-1344000, -46253600, 278622120, 1299555820, 1671783918, 391689709, -1050032217, -1259092305, -704614701, -237298428, -51081786, -7049565, -599967, -28431, -567], [1344000, -3659200, 75886880, 291561996, 334858090, 40749388, -239339511, -254219052, -133128795, -42442776, -8683038, -1141344, -92745, -4212, -81]]]
+ basis_branch = [0, 1, 1, 2, 2]
+ for branch_index, shift_rows in enumerate(branch_recurrences):
+  order = len(shift_rows) - 1
+  columns = [s.Poly(sum(v*(x-k)**i for i,v in enumerate(row)),x)
+             for k,row in enumerate(shift_rows)]
+  state = [cv(v) if group==branch_index else K.zero
+           for group,v in zip(basis_branch,ratgf())]
+  result = [K.zero]*5
+  for derivative in range(max(poly.degree() for poly in columns)+1):
+   multiplier = sum((cv(poly.nth(derivative))*T**(order-k)
+                     for k,poly in enumerate(columns)), K.zero)
+   result = [old+multiplier*new for old,new in zip(result,state)]
+   state = dif(state)
+  assert result[1:] == [K.zero]*4
+  expected = [-11*t**2/2+6*t-s.Rational(37,8),0,0][branch_index]
+  assert result[0] == cv(expected)
+  print("Verified branch",branch_index,"of order",order)
