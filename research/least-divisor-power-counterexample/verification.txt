@@ -1,0 +1,4 @@
+At exponent -2 the strongest earlier canonical competitor is 27935107200
+Exact positive margin: 959310258175/4818112083937152
+Earlier canonical integers by certificate: {'endpoint': 91, 'prefix': 2315, 'uniform': 13, 'split': 3}
+Least counterexample: 32125373280
