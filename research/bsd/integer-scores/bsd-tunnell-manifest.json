@@ -62,6 +62,56 @@
    "file": "BSDFastGaussianTrace.lean"
   },
   {
+   "name": "BSDFermatCubicBSD",
+   "imports": [
+    "BSDFermatCubicRank",
+    "BSDFermatCubicTheta",
+    "BSDFermatCubicCentral"
+   ],
+   "file": "BSDFermatCubicBSD.lean",
+   "sha256": "77c3679ecbde05b6594253c7a2b3366397d75ebd2b371a6dcd0d925ef10df66c"
+  },
+  {
+   "name": "BSDFermatCubicCentral",
+   "imports": [
+    "BSDFermatCubicDual"
+   ],
+   "file": "BSDFermatCubicCentral.lean",
+   "sha256": "d22342c2ac1d6782e6d90bea7004004b51da03e05911c0cd59439975cf4abef2"
+  },
+  {
+   "name": "BSDFermatCubicCoefficients",
+   "imports": [
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDFermatCubicCoefficients.lean",
+   "sha256": "92b506e040d71dc033f98d04a49d3b9675ab6e316b92981879345f4f8fccc34f"
+  },
+  {
+   "name": "BSDFermatCubicDual",
+   "imports": [
+    "BSDFermatCubicCoefficients"
+   ],
+   "file": "BSDFermatCubicDual.lean",
+   "sha256": "3250597b7b74b9da2d601311e37e1c8b3f82f20e97b3fd9c5639a1297abb0739"
+  },
+  {
+   "name": "BSDFermatCubicRank",
+   "imports": [
+    "BSDMordellThreeIsogeny"
+   ],
+   "file": "BSDFermatCubicRank.lean",
+   "sha256": "25308e5d47ba305c0b943db47f550fe1df6ae9ac49e89ec916d692990dfd9d4b"
+  },
+  {
+   "name": "BSDFermatCubicTheta",
+   "imports": [
+    "BSDFermatCubicDual"
+   ],
+   "file": "BSDFermatCubicTheta.lean",
+   "sha256": "7aeb6f729f30984335ab2df1c27c073bb833282a052a1f48fec2cca8ecad769a"
+  },
+  {
    "name": "BSDFirstMellinMoment",
    "imports": [
     "BSDSignedMellinModel"
@@ -4676,7 +4726,22 @@
   "BSDMordellRankTwoTwists.negative433",
   "BSDMordellRankTwoTwists.positive877",
   "BSDMordellRankTwoTwists.partner433",
-  "BSDMordellRankTwoTwists.partner877"
+  "BSDMordellRankTwoTwists.partner877",
+  "BSDFermatCubicRank.affine_points",
+  "BSDFermatCubicRank.finite_points",
+  "BSDFermatCubicRank.rank_neg432",
+  "BSDFermatCubicRank.rank_16",
+  "BSDFermatCubicCoefficients.coeff",
+  "BSDFermatCubicCoefficients.coeff_zero",
+  "BSDFermatCubicDual.dual_sum",
+  "BSDFermatCubicDual.primary_sum",
+  "BSDFermatCubicDual.bound",
+  "BSDFermatCubicTheta.inversion",
+  "BSDFermatCubicCentral.leading_bound",
+  "BSDFermatCubicCentral.positive",
+  "BSDFermatCubicBSD.central_nonzero",
+  "BSDFermatCubicBSD.atRank16",
+  "BSDFermatCubicBSD.atRankNeg432"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4694,6 +4759,7 @@
   "BSDMordellPositive61",
   "BSDMordellRankByCubes",
   "BSDMordellRankFamily",
-  "BSDMordellRankTwoTwists"
+  "BSDMordellRankTwoTwists",
+  "BSDFermatCubicBSD"
  ]
 }

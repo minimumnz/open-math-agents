@@ -762,3 +762,25 @@ second-derivative criterion with cutoff 2113 to each of the two signed twists.
 [Rank at +877](BSDMordellRank877.lean) ·
 [Central order at +877](BSDMordellOrder877.lean) ·
 [Analytic criteria and rank bounds by @rorcores](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
+
+### Weak BSD for the Fermat cubic
+
+For the models $y^2=x^3+16$ and $y^2=x^3-432$, the rational rank and
+the order at $s=1$ are both zero. The latter curve has exactly two affine
+rational points, $(12,36)$ and $(12,-36)$. The point calculation uses
+Fermat's last theorem for exponent three. The rational three-isogeny
+transfers the rank between the models.
+
+On the analytic side, @rorcores's Eisenstein-lattice coefficient theorem
+identifies the trivial-character model at $b=16$. Summing over the six
+units gives a dual formula with the odd character modulo three. Poisson
+summation then gives the conductor-27 theta inversion. For any sequence with
+$|a_n|\le 3n$ and first three coefficients $1,0,0$, the damped sum
+$\sum_{n\ge 1}a_n x^n/n$ is at least $x/4$ for $0<x\le 1/2$.
+At the conductor-27 scale this proves central nonvanishing.
+[Weak BSD for both models](BSDFermatCubicBSD.lean) ·
+[Rational points](BSDFermatCubicRank.lean) ·
+[Dual coefficient formula](BSDFermatCubicDual.lean) ·
+[Theta inversion](BSDFermatCubicTheta.lean) ·
+[Central inequality](BSDFermatCubicCentral.lean) ·
+[Eisenstein and Poisson results by @rorcores](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
