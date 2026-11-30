@@ -56,6 +56,8 @@ The same method determines every solution of the form 2^i 5^j 7^k 47^l. Apply th
 
 The support {2,5,7,47} gave 305 excluded classes and 115 direct finite evaluations. Only 16450 survived. The support {2,3,5,7} gave 203 excluded classes and 136 direct evaluations, with no solution. Since every smaller support is already excluded, 16450 is the only solution whose prime factors all divide 16450, and no positive 7-smooth integer is a solution.
 
+There is also no other solution of the form 16450·r^e with r prime and e ≥ 1. A prime r dividing 16450 was already covered by the fixed-support computation. For any new prime the fixed-prefix bound with m = 16450 gives r ≤ 174,999. All 15,912 eligible primes received a strip certificate, each of depth at most 6, and no small exponent had integral sum.
+
 ## Reproduction
 
 Run these commands from this directory with python-flint installed. The first prints the two-prime depth table. The second checks all triples omitting at least one decimal prime. The third checks the triples containing both.

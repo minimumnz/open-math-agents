@@ -7,7 +7,11 @@ from functools import cache
 from itertools import product
 from math import prod
 
-from powers import check_pair
+from flint import fmpz
+
+from classify import prefix_bound
+from crosscheck import limit as independent_bound
+from powers import check_pair, divisors
 from three_prime_windows import intervals, normalize, reflected
 from three_primes import exact
 from two_primes import exponent_cutoff
@@ -77,6 +81,25 @@ def visit(ps, ranges, h, found, counts):
         visit(ps, es, h + 1, found, counts)
 
 
+def check_prime_power_multiples():
+    """Exclude extending the known solution by all positive powers of any new prime."""
+    m = 16450
+    ds = divisors(m)
+    cap = prefix_bound(m, ds)
+    if cap != independent_bound(m, ds):
+        raise ValueError("prime bounds disagree")
+    depths = Counter()
+    for p in range(2, cap + 1):
+        if m % p == 0 or not fmpz(p).is_prime():
+            continue
+        h, hits = check_pair(m, p, ds, 30)
+        if h is None or hits:
+            raise ValueError((m, p, h, hits))
+        verify(m, tuple(ds), (p,), h)
+        depths[h] += 1
+    print("New prime in a prime-power multiple of 16450", cap, dict(depths))
+
+
 if __name__ == "__main__":
     for primes, expected in [((2, 5, 7, 47), {16450}), ((2, 5, 3, 7), set())]:
         hits = set()
@@ -85,3 +108,5 @@ if __name__ == "__main__":
         if hits != expected:
             raise ValueError((primes, hits))
         print(primes, sorted(hits), dict(counts))
+
+    check_prime_power_multiples()
