@@ -27,10 +27,9 @@ def center():
         assert info(b,L)[0]>0 and info(b,R)[0]<0
         for j in range(-460,-430):
             x=interval(ball(Fraction(j,1000)),ball(Fraction(j+1,1000)))
-            gr,curv=info(b,x)
-            if not gr.contains(0):
-                continue
+            _,curv=info(b,x)
             assert curv<4,(b,x,curv)
             peak.append(curv.upper())
-    print('Central profiled half curvature upper bound',max(peak),'active boxes',len(peak))
+    assert len(peak) == 600
+    print('Central Schur complement contribution upper bound',max(peak),'boxes',len(peak))
 if __name__=='__main__':center()

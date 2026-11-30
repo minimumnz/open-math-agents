@@ -53,11 +53,11 @@ For the last inequality, \(\sqrt b(1-\log b-\log q_0)\) is increasing for \(0<b\
 
 ## Central interval and Hessian
 
-Let \(G(b,x)=g(b,b,x)\), \(x_*(b)=\arg\max_x G(b,x)\), and \(h(b)=G(b,x_*(b))\). Since \(G_{xx}\le-4\), implicit differentiation gives
+Let \(G(b,x)=g(b,b,x)\). For each of the 20 overlap intervals of width .001 covering \([.49,.51]\), the verifier checks that \(G_x\) is positive at \(-.46\) and negative at \(-.43\), uniformly over \(\gamma\in I\). Strict concavity in the threshold coordinate therefore confines its maximizer to that interval. On all 600 cells of the resulting rectangle, the verifier checks
 \[
- h''=G_{bb}-G_{bx}^2/G_{xx}.
+G_{xx}<0,\qquad G_{bb}-G_{bx}^2/G_{xx}<4.
 \]
-The verifier covers \([.49,.51]\) with intervals of width .001. On each, for all \(\gamma\in I\), it verifies positive \(G_x\) at \(-.46\) and negative \(G_x\) at \(-.43\), enclosing the maximizer. It covers that range of \(x\) with intervals of width .001 and discards a box only if its enclosed derivative excludes zero. On every one of the 48 remaining boxes it verifies \(h''<4\); the largest interval upper endpoint is below 3.092.
+The largest certified upper bound for the second expression is below 3.144.
 
 For reproducibility, writing \(L=\log f\), the formulas evaluated are
 \[
@@ -65,7 +65,7 @@ G_{xx}=-4+2b L_{zz},\quad G_{bx}=2L_z+2bL_{bz},\quad G_{bb}=4L_b+2b L_{bb}.
 \]
 The second derivatives of \(f\) are \(f_{zz}=-2zf_z+(2a/\pi)e^{-z^2/b}\), \(f_{bz}=(-2z/b)f_b\), and \(f_{bb}=f_b(z^2/b^2-1/(2b)+1/(2(1-b)))\). Interval bounds on \(f\) use its monotonicity in both arguments.
 
-The profiled objective \(2\log2+2H(b)+h(b)+h(1-b)\) has second derivative strictly below \(-2/[b(1-b)]+8\le0\) on this central interval. Symmetry gives its unique maximum at \(b=1/2\). There \(F_2=2F_1(x)+2F_1(y)\), so the only optimizer is \((1/2,\alpha(\gamma),\alpha(\gamma))\) and the value is \(4\sup F_1\). At that point the block of the full Hessian in \((x,y)\) is diagonal and strictly negative, and its Schur complement is the strictly negative second derivative of the profile. The full Hessian is therefore negative definite. Together with the outer intervals this proves the two supremum identities, uniqueness on the interior interval, and the Hessian assertion of Assumption 1.5 under the paper's endpoint convention.
+For \((b,x,y)\) in \([.49,.51]\times[-.46,-.43]^2\), the threshold block of the Hessian of \(F_2\) is diagonal with negative entries. Its Schur complement is the sum of the two contributions bounded above and the entropy curvature \(-2/[b(1-b)]\le -8\). It is strictly negative throughout the rectangle, so the full Hessian is negative definite and \(F_2\) is strictly concave there. The rectangle is compact and invariant under \((b,x,y)\mapsto(1-b,y,x)\). Its unique maximum must be fixed by this symmetry. At the resulting overlap \(1/2\), \(F_2=2F_1(x)+2F_1(y)\), giving the value \(4\sup F_1\) and the unique threshold pair \((\alpha(\gamma),\alpha(\gamma))\). The threshold derivative signs exclude exterior thresholds at each central overlap. Together with the outer intervals this gives both supremum identities, uniqueness on the interior interval, and the Hessian assertion in Assumption 1.5 under the paper's endpoint convention.
 
 Under MSS Theorem 1.3 the lower friendly margin is then a positive constant times the square root of the vertex count, with probability tending to one. This implies strict friendliness at every vertex for a balanced partition. On an odd number of vertices choose the smaller side as the distinguished set.
 
