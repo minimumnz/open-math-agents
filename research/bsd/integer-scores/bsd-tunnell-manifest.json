@@ -307,7 +307,7 @@
     "BSDMordellCubicObstructions"
    ],
    "file": "BSDMordellCubicIdeals.lean",
-   "sha256": "6b68ee74c628aa899d699f15a0501a61b34bad967d89ab536b8a9462d4ef26d0"
+   "sha256": "71b7f3fc45411d18ac7229ca5c767e69deb238cc33d9038127e775a4d1a9be5b"
   },
   {
    "name": "BSDMordellCubicLift",
@@ -5210,6 +5210,80 @@
     "BSDFermatSecondOrderTest"
    ],
    "sha256": "863847397adf169238ad7d02e626a05d3e6cf013b9aeb6c88be06aad4763dd0f"
+  },
+  {
+   "name": "BSDShortIntegralPoints",
+   "file": "BSDShortIntegralPoints.lean",
+   "imports": [
+    "BSDMordellCubicIdeals"
+   ],
+   "sha256": "e0f529b9810905f83e93ee194bd9610ac6440abbd53332ab064710c6834d547a"
+  },
+  {
+   "name": "BSDShortCubicIntegers",
+   "file": "BSDShortCubicIntegers.lean",
+   "imports": [
+    "BSDShortCubicField",
+    "BSDShortIntegralPoints"
+   ],
+   "sha256": "ccb9f711fd0e0ac58f37a49bde8ea4ad31085f82ef62c679fbe36ec3eaf55ae3"
+  },
+  {
+   "name": "BSDShortCubicIndex",
+   "file": "BSDShortCubicIndex.lean",
+   "imports": [
+    "BSDShortCubicIntegers"
+   ],
+   "sha256": "14c658148cce61d3bfcbac3439a6bab2ac1a282ddbdef37d0b40c1b5abb3df90"
+  },
+  {
+   "name": "BSDCubicGoodPrimes",
+   "file": "BSDCubicGoodPrimes.lean",
+   "imports": [],
+   "sha256": "de86b2ddf95c0ea69fd0dc8365dde24c61121dc46b5ddd05400ccdb726a0e04e"
+  },
+  {
+   "name": "BSDIdealSquareSupport",
+   "file": "BSDIdealSquareSupport.lean",
+   "imports": [],
+   "sha256": "b55f0401b775afec4f1059b221ff3ad251604239d2a049413e122047fe42ed52"
+  },
+  {
+   "name": "BSDCubicDescentCount",
+   "file": "BSDCubicDescentCount.lean",
+   "imports": [
+    "BSDIdealSquareSupport"
+   ],
+   "sha256": "1130926988ec8e5754323b7bb099227111a5b5acd56cf23218f9587a99aed694"
+  },
+  {
+   "name": "BSDShortDescentBound",
+   "file": "BSDShortDescentBound.lean",
+   "imports": [
+    "BSDCubicDescentCount",
+    "BSDCubicGoodPrimes",
+    "BSDShortCubicIndex",
+    "BSDShortCubicRank"
+   ],
+   "sha256": "23590fd7cb68eba16b7fdd98a4d8ced25806053fc70e1452865b8309d0993217"
+  },
+  {
+   "name": "BSDShortSmallDiscriminant",
+   "file": "BSDShortSmallDiscriminant.lean",
+   "imports": [
+    "BSDShortDescentBound",
+    "BSDShortRankWitness"
+   ],
+   "sha256": "de733629c129e1fb9f683e4f1d4aa39dcd58198123f7b39453587db50cc58cd9"
+  },
+  {
+   "name": "BSDRationalCubicDescent",
+   "file": "BSDRationalCubicDescent.lean",
+   "imports": [
+    "BSDShortDescentBound",
+    "BSDPrimitiveModels"
+   ],
+   "sha256": "6730c4fdb71e60320a09d8f180c6596735890b61165248ecc4b4d2ef180e8335"
   }
  ],
  "audit": [
@@ -5792,7 +5866,34 @@
   "BSDFermatRankOneCertificate.sound",
   "BSDFermatLocalExamples.rank_one_models",
   "BSDFermatLocalRankCertificates.rank_iff",
-  "BSDFermatLocalRankCertificates.weakBSD_rank_two_iff"
+  "BSDFermatLocalRankCertificates.weakBSD_rank_two_iff",
+  "BSDMordellCubicIdeals.denominators_of_powers",
+  "BSDShortIntegralPoints.powers",
+  "BSDShortIntegralPoints.primitive",
+  "BSDShortCubicIntegers.trace",
+  "BSDShortCubicIntegers.norm",
+  "BSDShortCubicIntegers.power_discr",
+  "BSDShortCubicIntegers.point_norm",
+  "BSDShortCubicIndex.discr_index",
+  "BSDShortCubicIndex.coordinates",
+  "BSDCubicGoodPrimes.even_away",
+  "BSDIdealSquareSupport.factor",
+  "BSDIdealSquareSupport.class_square",
+  "BSDIdealSquareSupport.same_class",
+  "BSDCubicDescentCount.bound",
+  "BSDShortDescentBound.field_degree",
+  "BSDShortDescentBound.numerator_ne",
+  "BSDShortDescentBound.norm_pos",
+  "BSDShortDescentBound.index_ne_zero",
+  "BSDShortDescentBound.rank_bound",
+  "BSDShortDescentBound.squarefree_bound",
+  "BSDShortSmallDiscriminant.rank_le_one",
+  "BSDShortSmallDiscriminant.rank_neg_one_one",
+  "BSDShortSmallDiscriminant.rank_one_one",
+  "BSDShortSmallDiscriminant.rank_one_neg_one",
+  "BSDRationalCubicDescent.rank_bound",
+  "BSDShortSmallDiscriminant.rank_m17_27",
+  "BSDShortSmallDiscriminant.rank_m55_157"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -5824,6 +5925,8 @@
   "BSDTwoCosetCertificates",
   "BSDFermatOddBSD",
   "BSDFermatLocalRankCertificates",
-  "BSDFermatLocalExamples"
+  "BSDFermatLocalExamples",
+  "BSDShortSmallDiscriminant",
+  "BSDRationalCubicDescent"
  ]
 }

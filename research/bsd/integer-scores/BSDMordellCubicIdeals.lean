@@ -6,12 +6,8 @@ import Mathlib.RingTheory.ClassGroup.Basic
 namespace BSDMordellCubicIdeals
 open UniqueFactorizationMonoid
 
-/-- The two denominators of a rational point are a square and a cube of the
-same positive integer. Its numerator is coprime to that integer. -/
-theorem denominators {x y : ℚ} {b : ℤ} (hp : y^2=x^3+(b:ℚ)) :
+theorem denominators_of_powers {x y : ℚ} (e : y.den^2=x.den^3) :
     ∃ t : ℕ, 0<t ∧ x.den=t^2 ∧ y.den=t^3 ∧ y.num.natAbs.Coprime t := by
-  have e := congrArg Rat.den hp
-  simp only [Rat.den_pow,Rat.add_intCast_den] at e
   let a : ℚ := (y.den:ℚ)/x.den
   have hx : (x.den:ℚ)≠0 := by exact_mod_cast x.den_ne_zero
   have hy : (y.den:ℚ)≠0 := by exact_mod_cast y.den_ne_zero
@@ -27,12 +23,18 @@ theorem denominators {x y : ℚ} {b : ℤ} (hp : y^2=x^3+(b:ℚ)) :
   let t := a.num.natAbs
   have ht : (t:ℚ)=a := by
     rw [←ha']
-    exact_mod_cast (show (t:ℤ)=a.num by simp [t,Int.natCast_natAbs,abs_of_pos hn])
+    exact_mod_cast (show (t:ℤ)=a.num by simp [t,abs_of_pos hn])
   have h2 : x.den=t^2 := by exact_mod_cast (show (x.den:ℚ)=(t:ℚ)^2 by rw [ht,sq])
   have h3 : y.den=t^3 := by exact_mod_cast (show (y.den:ℚ)=(t:ℚ)^3 by rw [ht,cu])
   have hc := y.reduced
   rw [h3] at hc
   exact ⟨t,by exact_mod_cast (show (0:ℚ)<t by rwa [ht]),h2,h3,hc.of_dvd_right (dvd_pow_self _ (by decide : 3≠0))⟩
+
+/-- The two denominators of a rational Mordell point are a square and cube
+of the same positive integer. -/
+theorem denominators {x y : ℚ} {b : ℤ} (hp : y^2=x^3+(b:ℚ)) :
+    ∃ t : ℕ, 0<t ∧ x.den=t^2 ∧ y.den=t^3 ∧ y.num.natAbs.Coprime t :=
+  denominators_of_powers (by simpa only [Rat.den_pow,Rat.add_intCast_den] using congrArg Rat.den hp)
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 

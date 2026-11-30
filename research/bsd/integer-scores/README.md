@@ -944,3 +944,21 @@ The local bound also gives exact rank tests. If the product is less than $2^{r+1
 For $D=-23,29,-35,41,-47,53,65,77,-95$, both $E_D$ and $y^2=x^3-432D^3$ satisfy weak BSD at rank one. The finite certificates verify the rational point, separation modulo doubling, local upper rank bound and strict positivity of the first logarithmic moment. The point for $D=-95$ lies on the three-isogenous partner. The table in the Lean file gives each point, its two modular tests and both analytic cutoffs. [Eighteen models and certificate data](BSDFermatLocalExamples.lean) · [Certificate soundness](BSDFermatRankOneCertificate.lean)
 
 For $t\ge1$ the bound $\log t\le49/40+(t-1)/8$ follows from the tangent at eight. Integrating the tangent bounds the losses from negative Fourier terms. Positive terms use the dyadic lower bound on the logarithm. The nine proofs use Fourier cutoffs from 64 to 336 and a geometric majorant beyond each cutoff. [First-derivative estimate](BSDFermatLogTangent.lean)
+
+### Cubic two-descent on rational elliptic curves without rational two-torsion
+
+For $E:y^2=x^3+Ax+B$ with integral coefficients and irreducible cubic, let $K=\mathbb Q(\theta)$, where $\theta^3+A\theta+B=0$. Let $S$ be the prime ideals of $K$ dividing the index of $\mathbb Z[\theta]$ in the full ring of integers. If $r$ is the rational rank, $u$ is the unit rank of $K$, and $h_2$ is the number of ideal classes whose square is principal, Lean proves
+$$2^r\le 2^{|S|}h_2\,2^u.$$
+When the cubic discriminant $\delta=-4A^3-27B^2$ is squarefree, $S$ is empty. A second theorem supplies a primitive integral model and this bound for every rational Weierstrass equation with trivial rational two-torsion. [Descent bound and squarefree specialization](BSDShortDescentBound.lean) · [Original rational models](BSDRationalCubicDescent.lean)
+
+For $x=m/n^2$ in lowest terms, $m-n^2\theta$ has square norm. Away from the power-order index, its prime ideals occur to even exponent. After fixing the prime ideals of odd exponent, the remaining square ideal contributes at most $h_2$ choices for its ideal class. The units contribute at most $2^u$ choices since the point numerators have positive norm and the cubic field has odd degree. The rational point at infinity is included. [Denominators](BSDShortIntegralPoints.lean) · [Norm](BSDShortCubicIntegers.lean) · [Index](BSDShortCubicIndex.lean) · [Prime exponents](BSDCubicGoodPrimes.lean) · [Ideal factorization](BSDIdealSquareSupport.lean) · [Counting](BSDCubicDescentCount.lean)
+
+If $-49\le\delta<0$ is squarefree, Minkowski's bound gives class number one. The cubic field has a single complex place and unit rank one. Hence $r\le 1$. Each point in the table fails the rational halving test, giving exact rational rank one. The analytic orders for these examples remain open in this contribution. [Rank theorem and five witnesses](BSDShortSmallDiscriminant.lean)
+
+| $A$ | $B$ | Cubic discriminant | Point |
+|---:|---:|---:|---:|
+| −1 | 1 | −23 | (0, 1) |
+| 1 | 1 | −31 | (0, 1) |
+| 1 | −1 | −31 | (1, 1) |
+| −17 | 27 | −31 | (2, 1) |
+| −55 | 157 | −23 | (4, 1) |
