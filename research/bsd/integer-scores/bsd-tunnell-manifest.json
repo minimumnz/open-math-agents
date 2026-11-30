@@ -5563,6 +5563,49 @@
     "BSDOddThetaCoefficients"
    ],
    "sha256": "aae958a2770839d0383b053956c9555c2456ada495856be6876a9a54a4bd5fec"
+  },
+  {
+   "name": "BSDRamifiedLattice",
+   "file": "BSDRamifiedLattice.lean",
+   "imports": [
+    "BSDOddThetaCoefficients"
+   ],
+   "sha256": "8376eb2523a2848d206bd7dc70893d88b31cfc415733024bfc166cc7724834f1"
+  },
+  {
+   "name": "BSDRamifiedTheta",
+   "file": "BSDRamifiedTheta.lean",
+   "imports": [
+    "BSDRamifiedLattice"
+   ],
+   "sha256": "a613030837c19c93fc8af8746d5f1180e560f97030d647af1d1c048877be367e"
+  },
+  {
+   "name": "BSDUnitC4",
+   "file": "BSDUnitC4.lean",
+   "imports": [
+    "BSDModelInvariance",
+    "BSDShortFourierCoefficients"
+   ],
+   "sha256": "686a4f2578f07ab9af642c6105ec7a75cc0c70c331733a9521a4b66df60e5a5d"
+  },
+  {
+   "name": "BSDLevel92Euler",
+   "file": "BSDLevel92Euler.lean",
+   "imports": [
+    "BSDUnitC4",
+    "BSDOddThetaFricke"
+   ],
+   "sha256": "a90b1e7e9f6e84d2ae594ef3cff65eeab1f953b60460eda58201bd12e423d01c"
+  },
+  {
+   "name": "BSDLevel92Away",
+   "file": "BSDLevel92Away.lean",
+   "imports": [
+    "BSDRamifiedTheta",
+    "BSDLevel92Euler"
+   ],
+   "sha256": "beeb6f5d6008e65d053fe207b153dd6a72419cd1371b36064c3862a5dfe78bf3"
   }
  ],
  "audit": [
@@ -6270,7 +6313,18 @@
   "BSDInertCubic.square_discriminant",
   "BSDInertCubic.root_of_nonsquare",
   "BSDLevel92PrimeParity.elliptic_trace_odd",
-  "BSDLevel92PrimeParity.inert"
+  "BSDLevel92PrimeParity.inert",
+  "BSDRamifiedLattice.square_support",
+  "BSDRamifiedLattice.ramified_rep",
+  "BSDRamifiedTheta.coefficient_23",
+  "BSDUnitC4.minimal",
+  "BSDUnitC4.split_polynomial",
+  "BSDLevel92Euler.local_polynomial",
+  "BSDLevel92Euler.prime_power",
+  "BSDLevel92Euler.coefficient_23",
+  "BSDLevel92Away.agrees_23",
+  "BSDLevel92Away.towers",
+  "BSDLevel92Away.weakBSD_of_away"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6312,6 +6366,7 @@
   "BSDLevel92Prefix",
   "BSDHasseInvariant",
   "BSDOddThetaFricke",
-  "BSDLevel92PrimeParity"
+  "BSDLevel92PrimeParity",
+  "BSDLevel92Away"
  ]
 }

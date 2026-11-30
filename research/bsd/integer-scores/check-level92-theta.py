@@ -37,7 +37,28 @@ def theta_numerators(limit):
     v2 = v.inflate(2).truncate(limit + 1)
     second = (product(u - w - v2 + u4, 2 * w - 3 * v4)
               + product(v - 2 * w + v4, -w - v2 + 3 * u4))
-    return first, second
+    return first, second, v2 + w, v2 - w
+
+
+def check_differential(second, numerator, denominator, limit):
+    # X = N/D. Cross multiplication keeps all coefficients integral, even
+    # though the Laurent series X starts with q^(-2).
+    def product(f, g):
+        return f.mul_low(g, limit + 1)
+
+    def logarithmic_derivative(f):
+        return f.derivative().left_shift(1)
+
+    wronskian = (product(logarithmic_derivative(numerator), denominator)
+                 - product(numerator, logarithmic_derivative(denominator)))
+    n2 = product(numerator, numerator)
+    d2 = product(denominator, denominator)
+    cubic = product(numerator, n2 - d2) + product(denominator, d2)
+    lhs = product(wronskian, wronskian)
+    rhs = product(product(second, second), product(denominator, cubic))
+    if lhs != rhs:
+        raise ValueError("The proposed elliptic differential identity fails")
+    print(f"The integral theta differential identity agrees in degrees 0 through {limit}.")
 
 
 def check(limit, gp):
@@ -51,7 +72,8 @@ def check(limit, gp):
     elliptic = [0] + list(map(int, output[1:-1].split(",")))
     if len(elliptic) != limit + 1:
         raise ValueError("The elliptic coefficient list is incomplete")
-    first, second = theta_numerators(limit)
+    first, second, numerator, denominator = theta_numerators(limit)
+    check_differential(second, numerator, denominator, limit)
     for n, a_n in enumerate(elliptic):
         if first[n] != 4 * a_n or second[n] != 2 * a_n:
             raise ValueError(f"Mismatch at {n}: first {first[n]}/4, second {second[n]}/2, elliptic {a_n}")
