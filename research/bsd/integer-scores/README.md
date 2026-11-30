@@ -880,3 +880,13 @@ libraries in the manifest.
 [Weak BSD for both curves](BSDFermatMinus31BSD.lean) ·
 [Cusp transformations](BSDFermatThirdPeriods.lean) · [Positive second moment](BSDFermatMinus31Moment.lean) ·
 [Central order](BSDFermatMinus31Order.lean) · [Modular-symbol certificate](BSDFermatMinus31Symbols.lean)
+
+### An exact central-value test for squarefree Fermat twists
+
+Let $E_D$ be $y^2=x^3+16D^3$, with $D\equiv1\pmod4$ and $d=|D|$ squarefree and coprime to 6. Lean constructs a finite integer $S(d)$ for which
+$$d\,|L(E_D,1)|^2=\Omega^2 S(d).$$
+Here $\Omega>0$ is the positive period computed from the untwisted Fourier coefficients. The magnitude identity holds for every continuation continuous at 1. For every meromorphic continuation, the order at 1 is zero exactly when $S(d)\ne0$. When the rational rank is zero this gives a finite decision for weak BSD. The computation works for composite $d$. [Central-value formula and rank-zero criterion](BSDFermatCentralTest.lean)
+
+The evaluator reaches any rational cusp by translations through one third and Fricke inversion. A decreasing integer bound proves termination. It returns two integer coordinates in the basis $1,\zeta_3$ for the actual normalized Fourier primitive. Successive quadratic-character sums at the primes dividing $d$ give the twisted symbol. In even sign $S(d)$ is its Eisenstein norm $A^2-AB+B^2$. In odd sign the central value vanishes. For $d>1$ both coordinates of the central symbol are divisible by 3, so a nonzero $S(d)$ is at least 9. [Cusp evaluator](BSDFermatCuspEvaluator.lean) · [Twisted periods](BSDFermatEisensteinSymbol.lean) · [Congruences at cusps](BSDFermatCuspModThree.lean) · [Divisibility and gap](BSDFermatSymbolDivisibility.lean)
+
+Hecke distribution gives a shorter nonvanishing certificate. Modulo two the central symbol equals the product of the untwisted Frobenius traces at the primes dividing $d$. A trace is odd precisely when 2 has no cube root modulo that prime. If every prime passes this test, the analytic rank is zero. For example, seven finite-field tests certify order zero for $D=-19{,}086{,}408{,}523$, whose absolute value is $7\cdot13\cdot19\cdot37\cdot61\cdot67\cdot73$. Direct evaluation gives order zero for $D=-91$ and order at least two for $D=85,109$. [Hecke distribution](BSDFermatCuspHecke.lean) · [Factorization modulo two](BSDFermatSymbolParity.lean) · [Noncube criterion and seven-prime example](BSDFermatNoncubePrimes.lean) · [Direct examples](BSDFermatCentralExamples.lean)

@@ -4768,6 +4768,83 @@
     "BSDFermatMinus31Order"
    ],
    "sha256": "5def0257bc54d131f86691c74bb731ace7f914e7bc104022fb3fe9a26aa20ef1"
+  },
+  {
+   "name": "BSDFermatCuspEvaluator",
+   "file": "BSDFermatCuspEvaluator.lean",
+   "imports": [
+    "BSDFermatThirdPeriods"
+   ],
+   "sha256": "5c9e5fd3f077461c2d0be2ca3645cd03d036799d165587eb2200a519baba4f3d"
+  },
+  {
+   "name": "BSDFermatEisensteinSymbol",
+   "file": "BSDFermatEisensteinSymbol.lean",
+   "imports": [
+    "BSDFermatCuspEvaluator",
+    "BSDFermatTwistParity",
+    "BSDIteratedBirch"
+   ],
+   "sha256": "77d429ae90aa0658717bfc90252329ccfb7a90fdc7014a279409277f55736efb"
+  },
+  {
+   "name": "BSDFermatCentralTest",
+   "file": "BSDFermatCentralTest.lean",
+   "imports": [
+    "BSDFermatEisensteinSymbol",
+    "BSDFermatMinus31Order",
+    "BSDCentralMagnitude"
+   ],
+   "sha256": "585916e02022ce38838d469295bcdc66354c50234a6c17f89f9f9eca32da0c5a"
+  },
+  {
+   "name": "BSDFermatCuspModThree",
+   "file": "BSDFermatCuspModThree.lean",
+   "imports": [
+    "BSDFermatEisensteinSymbol"
+   ],
+   "sha256": "b1a633e9915bb3a11f7a2ef1e068ea2940ba117b053d15dd74f589b65fbf62b8"
+  },
+  {
+   "name": "BSDFermatSymbolDivisibility",
+   "file": "BSDFermatSymbolDivisibility.lean",
+   "imports": [
+    "BSDFermatCuspModThree",
+    "BSDFermatCentralTest"
+   ],
+   "sha256": "2bc6a538ac76227e49bcaf3cc69494a102d7c4a83c0b1511529ec3daeaaf7abd"
+  },
+  {
+   "name": "BSDFermatCentralExamples",
+   "file": "BSDFermatCentralExamples.lean",
+   "imports": [
+    "BSDFermatSymbolDivisibility"
+   ],
+   "sha256": "47de3e7772c2d66556ed2436ad49ee2d62c36c2a2a1242334926209e809273fe"
+  },
+  {
+   "name": "BSDFermatCuspHecke",
+   "file": "BSDFermatCuspHecke.lean",
+   "imports": [
+    "BSDFermatSymbolDivisibility"
+   ],
+   "sha256": "b25cef7f08f05dbb558fb75a213a53175fd0042a3b2469879b6545942f9b239a"
+  },
+  {
+   "name": "BSDFermatSymbolParity",
+   "file": "BSDFermatSymbolParity.lean",
+   "imports": [
+    "BSDFermatCuspHecke"
+   ],
+   "sha256": "eb72f65c36e03c1194612e290db3adbfa26457f7a902fc9a8822bd993493cdb3"
+  },
+  {
+   "name": "BSDFermatNoncubePrimes",
+   "file": "BSDFermatNoncubePrimes.lean",
+   "imports": [
+    "BSDFermatSymbolParity"
+   ],
+   "sha256": "5d84c966a9a6ce4fb58f97729d19051e3fb8df4018b81e6891897921f60e773a"
   }
  ],
  "audit": [
@@ -5166,7 +5243,42 @@
   "BSDFermatMinus31BSD.partner",
   "BSDFermatIntegralDescent.ideal_representative",
   "BSDFermatTwistRankBound.real_unit_cover",
-  "BSDFermatTwistRankBound.imaginary_units"
+  "BSDFermatTwistRankBound.imaginary_units",
+  "BSDFermatCuspEvaluator.point",
+  "BSDFermatCuspEvaluator.good",
+  "BSDFermatEisensteinSymbol.embed_eq",
+  "BSDFermatEisensteinSymbol.injective",
+  "BSDFermatEisensteinSymbol.embed_cusp",
+  "BSDFermatEisensteinSymbol.radial_list",
+  "BSDFermatEisensteinSymbol.radial",
+  "BSDFermatCentralTest.norm_eq",
+  "BSDFermatCentralTest.omega_pos",
+  "BSDFermatCentralTest.nonneg",
+  "BSDFermatCentralTest.exists_magnitude",
+  "BSDFermatCentralTest.magnitude",
+  "BSDFermatCentralTest.order_zero_iff",
+  "BSDFermatCentralTest.weakBSD_rank_zero_iff",
+  "BSDFermatCentralTest.gap",
+  "BSDFermatCuspModThree.coordinates",
+  "BSDFermatSymbolDivisibility.sum_weight",
+  "BSDFermatSymbolDivisibility.symbol_three",
+  "BSDFermatSymbolDivisibility.div_three",
+  "BSDFermatSymbolDivisibility.nine_dvd_score",
+  "BSDFermatSymbolDivisibility.nine_gap",
+  "BSDFermatCentralExamples.order_ge_two_iff",
+  "BSDFermatCentralExamples.values",
+  "BSDFermatCentralExamples.order_85",
+  "BSDFermatCentralExamples.order_neg91",
+  "BSDFermatCentralExamples.order_109",
+  "BSDFermatCuspHecke.good_prime",
+  "BSDFermatCuspHecke.recurrence",
+  "BSDFermatCuspHecke.distribution",
+  "BSDFermatSymbolParity.factor_list",
+  "BSDFermatSymbolParity.factor_symbol",
+  "BSDFermatSymbolParity.order_zero_of_odd_traces",
+  "BSDFermatNoncubePrimes.trace_odd_iff",
+  "BSDFermatNoncubePrimes.order_zero",
+  "BSDFermatNoncubePrimes.order_seven_primes"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -5189,6 +5301,8 @@
   "BSDMordellFiniteMoments",
   "BSDEisensteinValueCertificate",
   "BSDFermatTwistBSD",
-  "BSDFermatMinus31BSD"
+  "BSDFermatMinus31BSD",
+  "BSDFermatCentralExamples",
+  "BSDFermatNoncubePrimes"
  ]
 }
