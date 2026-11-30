@@ -546,7 +546,7 @@ Let Iⱼ be the half-line integral of the actual Fourier series of Cₙ
 against (log t)ʲ from 1 to infinity. The scale comes from the proven
 functional equation. For C₁₂₅₄ weak BSD is equivalent to I₁ = 0 and
 I₃ ≠ 0. For C₂₉₂₇₄ the constant moment vanishes unconditionally and
-weak BSD is equivalent to I₂ = 0 and I₄ ≠ 0. The cubic moment for 1254 is positive by the certificate below. The linear moment for 1254 and the quadratic and quartic moments for 29274 remain to be settled in Lean. [Integral criteria](BSDHigherRankMoments.lean)
+weak BSD is equivalent to I₂ = 0 and I₄ ≠ 0. The certificates below prove that the cubic moment for 1254 and the quartic moment for 29274 are positive. The remaining vanishing conditions are the linear moment for 1254 and the quadratic moment for 29274. [Integral criteria](BSDHigherRankMoments.lean)
 
 The shared reduction R3.H4.R1 asks for rational points separated by
 binary characters and a bound on points of small height. Its height
@@ -583,3 +583,34 @@ the coefficients through m = 3999 and bounds the infinite remainder by
 a geometric series. The calculation uses the actual elliptic-curve
 coefficients and rational bounds throughout. [Weight bounds](BSDCubicMellinKernel.lean) ·
 [Gaussian coefficients](BSDEvenGaussianCoefficients.lean) · [Finite certificate](BSDCubicTailCertificate.lean)
+
+## The remaining quadratic moment for the rank-four curve
+
+For the curve y² = x³ − 29274²x, the fourth logarithmic moment I₄ is
+strictly positive. Combined with the functional equation and the
+vanishing of the central value, this leaves just two possible analytic
+ranks, 2 and 4. The rational rank is 4. Weak BSD for the curve is
+therefore equivalent to the single equality I₂ = 0. The same two
+analytic ranks and the same criterion apply to its three specified
+rational two-isogeny partners and to every rational change of the four
+models. [Moment and central orders](BSDRankFourMellin.lean) ·
+[Transfer to the partner models](BSDRankFourPartners.lean)
+
+On the shared reduction R3.H4.R1, the independent-character condition H1
+now holds at every possible analytic rank for C₂₉₂₇₄. The height bound
+H2 at that rank remains equivalent to I₂ = 0.
+[Character condition](BSDRankFourMellin.lean) ·
+[Height bound](BSDHigherRankCertificates.lean)
+
+The positivity proof uses the weight (log t)⁴/5. Seven steps in the
+first coefficient and sharper estimates at indices 5, 13, 25, 29, 37
+and 53 give a lower bound greater than 4/25 for the sum of the selected
+corrected terms. An independent upper bound for the entire
+negative-coefficient majorant is 159907224/1000000000. The calculation
+checks signed coefficients through index 5119, bounds later blocks one
+vertical line of Gaussian lattice points at a time, and includes a
+geometric remainder starting at index 196608. The strict inequality
+proves positivity of the actual integral. [First coefficient](BSDQuarticHead.lean) ·
+[Six corrected terms](BSDQuarticRebates.lean) ·
+[Lattice bound](BSDQuarticLatticeBound.lean) ·
+[Tail certificate](BSDQuarticTailCertificate.lean)

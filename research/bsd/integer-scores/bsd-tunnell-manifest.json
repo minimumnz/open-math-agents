@@ -12,6 +12,14 @@
    "sha256": "ec84335f7dd605fcacd7b75c389bf86bb432b42830c5bd57270bf210bdbc050c"
   },
   {
+   "name": "BSDCongruentPartnerOrders",
+   "imports": [
+    "BSDRankZeroIsogenyClass"
+   ],
+   "file": "BSDCongruentPartnerOrders.lean",
+   "sha256": "bea1e742ab74c58a8ae60be3a75fabed1cf7b693a3ec128f84ef58756859a4d4"
+  },
+  {
    "name": "BSDCorrectedMellinFamily",
    "imports": [
     "BSDLogarithmicOrderBound"
@@ -190,6 +198,14 @@
    ]
   },
   {
+   "name": "BSDQuarticBlockMasses",
+   "imports": [
+    "BSDQuarticLatticeBound"
+   ],
+   "file": "BSDQuarticBlockMasses.lean",
+   "sha256": "52130e5c0832c6ccf30f06e43a1ac4086ad0c19a1c2c13f065b32f85818d3be3"
+  },
+  {
    "name": "BSDQuarticCMPoints",
    "imports": [
     "BSDRankZeroIsogenyClass"
@@ -198,12 +214,100 @@
    "file": "BSDQuarticCMPoints.lean"
   },
   {
+   "name": "BSDQuarticCoefficients",
+   "imports": [
+    "BSDFastGaussianTrace",
+    "BSDSignedMellinModel"
+   ],
+   "file": "BSDQuarticCoefficients.lean",
+   "sha256": "ccb77b4b0b731c53b78fcbcd88c2a0d85a1bd3928e6fec593205a5d0349990b4"
+  },
+  {
+   "name": "BSDQuarticHead",
+   "imports": [
+    "BSDQuarticMellinKernel"
+   ],
+   "file": "BSDQuarticHead.lean",
+   "sha256": "fd5b7523c499a1f1743a7b0109094f97c7c93e972baac6f4eeadf118d843f879"
+  },
+  {
+   "name": "BSDQuarticLatticeBound",
+   "imports": [
+    "BSDQuarticCoefficients"
+   ],
+   "file": "BSDQuarticLatticeBound.lean",
+   "sha256": "3a097b11746bdce88ca7a1d453410d942de5536d46b716a0a882795bba4f3577"
+  },
+  {
+   "name": "BSDQuarticMellinKernel",
+   "imports": [
+    "BSDCubicMellinKernel"
+   ],
+   "file": "BSDQuarticMellinKernel.lean",
+   "sha256": "041f82522c5fc0d857e3b8e3848e4de708656e19e954a312bfbcae106136e2cb"
+  },
+  {
+   "name": "BSDQuarticRebates",
+   "imports": [
+    "BSDQuarticHead",
+    "BSDQuarticCoefficients"
+   ],
+   "file": "BSDQuarticRebates.lean",
+   "sha256": "6ca4245720f97249f6e3747146db778e25e4eb44fa9f30ab073700a280127124"
+  },
+  {
+   "name": "BSDQuarticTailBounds",
+   "imports": [
+    "BSDQuarticCoefficients",
+    "BSDMomentBlocks"
+   ],
+   "file": "BSDQuarticTailBounds.lean",
+   "sha256": "f11ec5674b6fa0c2377767fe9cc17aba10da784b873de7f349c527e74b308c31"
+  },
+  {
+   "name": "BSDQuarticTailCertificate",
+   "imports": [
+    "BSDQuarticBlockMasses",
+    "BSDQuarticTailData"
+   ],
+   "file": "BSDQuarticTailCertificate.lean",
+   "sha256": "cf295f7c5564d4a6f492cc84f5e0e3e2907e8bea03053efaece17124ba3ca2af"
+  },
+  {
+   "name": "BSDQuarticTailData",
+   "imports": [
+    "BSDQuarticTailBounds",
+    "BSDQuarticBlockMasses"
+   ],
+   "file": "BSDQuarticTailData.lean",
+   "sha256": "83d238622360480a71d2157d0931629db11f3e92a6dd6d5c24998e8ce262074a"
+  },
+  {
    "name": "BSDRamifiedQuartics",
    "imports": [
     "BSDInertPrimeDescent"
    ],
    "file": "BSDRamifiedQuartics.lean",
    "sha256": "dc5ea7e9b8410e2a15f8673ece126ef65590fc04e6a0631b6659158b80235a94"
+  },
+  {
+   "name": "BSDRankFourMellin",
+   "imports": [
+    "BSDQuarticRebates",
+    "BSDQuarticTailCertificate",
+    "BSDHigherRankCertificates"
+   ],
+   "file": "BSDRankFourMellin.lean",
+   "sha256": "32ef1a9329fce27aed4cd7ef78abc93481da8d28e70bceb3427ab98cfc6505fd"
+  },
+  {
+   "name": "BSDRankFourPartners",
+   "imports": [
+    "BSDRankFourMellin",
+    "BSDCongruentPartnerOrders"
+   ],
+   "file": "BSDRankFourPartners.lean",
+   "sha256": "3176963613f9873f4d830736e5986d7f2dc9bb10392f79d211b981b9f7dd58ed"
   },
   {
    "name": "BSDRankThreeMellin",
@@ -364,7 +468,7 @@
     "BSDSteppedMellin"
    ],
    "file": "BSDWeightedMellinBounds.lean",
-   "sha256": "c3f3fd16dc194cbd64d2aea29dfaf53ddb1fcee314e0768ca5b703e7f28d2ffa"
+   "sha256": "587164ce5a983ba15a68ec6d1b0a4f5ec36c03258cbb561f5b4ab925d645cf4d"
   },
   {
    "name": "BSDWitnesses1254",
@@ -3460,7 +3564,34 @@
   "BSDRankThreePartners.of_same_rank_and_orders",
   "BSDRankThreePartners.partner_models",
   "BSDRankThreePartners.weakBSD_iff_rank_one_bound",
-  "BSDRankThreePartners.weakBSD_of_board_H3"
+  "BSDRankThreePartners.weakBSD_of_board_H3",
+  "BSDWeightedMellinBounds.finite_lower",
+  "BSDQuarticCoefficients.twist",
+  "BSDQuarticCoefficients.actual",
+  "BSDQuarticMellinKernel.log_four",
+  "BSDQuarticMellinKernel.log_eight",
+  "BSDQuarticMellinKernel.integral_cap",
+  "BSDQuarticMellinKernel.scale_bounds",
+  "BSDQuarticHead.term",
+  "BSDQuarticRebates.finite_credit",
+  "BSDQuarticRebates.positive",
+  "BSDQuarticLatticeBound.mass_le",
+  "BSDQuarticBlockMasses.mass_bound",
+  "BSDQuarticTailBounds.decay",
+  "BSDQuarticTailBounds.coarse",
+  "BSDQuarticTailBounds.head_block",
+  "BSDQuarticTailData.head",
+  "BSDQuarticTailData.numeric",
+  "BSDQuarticTailData.last",
+  "BSDQuarticTailData.total",
+  "BSDQuarticTailCertificate.upper",
+  "BSDCongruentPartnerOrders.models",
+  "BSDRankFourMellin.quartic_positive",
+  "BSDRankFourMellin.order_two_or_four",
+  "BSDRankFourMellin.weakBSD_iff",
+  "BSDRankFourMellin.characters",
+  "BSDRankFourPartners.of_same_rank_and_orders",
+  "BSDRankFourPartners.partner_models"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -3469,6 +3600,7 @@
   "BSDRepairedTailWindow",
   "BSDHigherRankMoments",
   "BSDHigherRankCertificates",
-  "BSDRankThreePartners"
+  "BSDRankThreePartners",
+  "BSDRankFourPartners"
  ]
 }

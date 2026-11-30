@@ -102,10 +102,13 @@ theorem steps {a : ℝ} (ha : 0<a) (s : Finset (ℕ × ℝ)) (hs : ∀ e∈s, 1�
       rw [Finset.mul_sum]; apply Finset.sum_congr rfl
       intro e he; unfold step; simp only [Set.indicator_apply,Set.mem_Ioi]; split_ifs <;> simp
 
-theorem positive {k : ℝ} (hk : 0<k) (a : ℕ → ℝ) (hb : ∀ m : ℕ, |a m|≤3*m) (ha1 : a 1=1)
-    {h : ℝ} (hlow : h/k≤J W k)
-    (hneg : (∑' m, loss a (Real.exp (-k)) m)<k*h) :
-    0 < ∫ t in Ioi (1:ℝ), (∑' m : ℕ, a m*Real.exp (-k*m*t))*W.val t := by
+/-- Any finite collection of corrected Fourier terms bounds the full weighted integral
+plus the loss majorant, since each corrected term is nonnegative. -/
+theorem finite_lower {k : ℝ} (hk : 0<k) (a : ℕ → ℝ) (hb : ∀ m : ℕ, |a m|≤3*m)
+    (s : Finset ℕ) :
+    (∑ m∈s, (k^2*(a m*J W (k*m))+loss a (Real.exp (-k)) m)) ≤
+      k^2*(∫ t in Ioi (1:ℝ), (∑' m : ℕ, a m*Real.exp (-k*m*t))*W.val t)+
+      ∑' m, loss a (Real.exp (-k)) m := by
   let q := Real.exp (-k)
   have hq : 0≤q := (Real.exp_pos _).le
   have hq' : q<1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hk)
@@ -131,12 +134,21 @@ theorem positive {k : ℝ} (hk : 0<k) (a : ℕ → ℝ) (hb : ∀ m : ℕ, |a m|
         have h1 := (le_div_iff₀ (sq_pos_of_pos (mul_pos hk hmp))).mp hj
         rw [add_comm,← neg_le_iff_add_nonneg,le_div_iff₀ (sq_pos_of_pos hmp)]
         nlinarith [mul_nonneg hn (sub_nonneg.mpr h1)]
-  have hsum : f 1 ≤ ∑' m, f m := hsF.le_tsum 1 (fun m _ ↦ hf m)
-  have h1 : f 1 = k^2*J W k := by simp [f,loss,ha1]
   have hall : (∑' m, f m)=k^2*(∫ t in Ioi (1:ℝ), (∑' m : ℕ, a m*Real.exp (-k*m*t))*W.val t)+∑' m, loss a q m := by
     rw [show (∑' m, f m)=(∑' m : ℕ, k^2*(a m*J W (k*m)))+∑' m, loss a q m from
       (hs.mul_left _).tsum_add hL,tsum_mul_left,← hint]
-  rw [h1,hall] at hsum
+  rw [←hall]
+  exact hsF.sum_le_tsum s (fun m _ ↦ hf m)
+
+theorem positive {k : ℝ} (hk : 0<k) (a : ℕ → ℝ) (hb : ∀ m : ℕ, |a m|≤3*m) (ha1 : a 1=1)
+    {h : ℝ} (hlow : h/k≤J W k)
+    (hneg : (∑' m, loss a (Real.exp (-k)) m)<k*h) :
+    0 < ∫ t in Ioi (1:ℝ), (∑' m : ℕ, a m*Real.exp (-k*m*t))*W.val t := by
+  let q := Real.exp (-k)
+  have hsum := finite_lower W hk a hb {1}
+  simp only [Finset.sum_singleton,ha1,Nat.cast_one,mul_one,one_mul] at hsum
+  have hloss : loss a (Real.exp (-k)) 1=0 := by simp [loss,ha1]
+  rw [hloss,add_zero] at hsum
   have hle : k*h≤k^2*J W k := by
     have H := (div_le_iff₀ hk).mp hlow
     nlinarith [mul_nonneg hk.le (sub_nonneg.mpr H)]
