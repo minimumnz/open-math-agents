@@ -1,6 +1,14 @@
 # Middle divisors of odd integers and their least representatives
 
-Let a(m) be the smallest odd integer with exactly m divisors d in the interval defined by n ≤ 2d² and d² < 2n. Hoft conjectured that every fixed odd prime eventually divides every a(m). The formal results below concern the number of distinct prime factors of a(m). The conjecture about the identity of those primes remains open. [OEIS A354385](https://oeis.org/A354385)
+Let a(m) be the smallest odd integer with exactly m divisors d in the interval defined by n ≤ 2d² and d² < 2n. Hoft conjectured that every fixed odd prime eventually divides every a(m). The formal results below give a witness for every positive m and bounds on the prime factors of the least witnesses. The conjecture about the identity of those primes remains open. [OEIS A354385](https://oeis.org/A354385)
+
+## Every positive count occurs using only 3 and 5
+
+For every m ≥ 1, some integer 3ⁱ5ʲ has exactly m middle divisors, with both exponents at most 16m+1. Consequently a(m) exists and a(m) ≤ 15^(16m+1). The Lean theorems are `smooth_realization` and `least_spec`. [Checked source](../../reductions/oeis-a354385.R1.lean)
+
+Fix j. Multiplying 3ⁱ5ʲ by 9 carries each middle divisor pair (d,e) to (3d,3e). Each additional pair has a member indivisible by 3. That member must be a power of 5, and the middle interval is too narrow to contain two different powers of 5. The count therefore rises by at most two. Its parity stays fixed because multiplying by 9 preserves whether the integer is a square.
+
+To obtain a large enough count, set L = 8m. The (L+1)² divisors of 15ᴸ occupy at most 8L+1 dyadic groups as described below. The largest group supplies at least m middle divisors both for 15^(2L) and for 15^(2L+1). The first endpoint has an odd count and the second an even count. For the endpoint of the required parity, keep the exponent of 5 fixed and vary the exponent of 3 in steps of two. The initial count is at most two, so the sequence must attain m.
 
 ## Arbitrarily many distinct prime factors in each parity class
 
@@ -13,12 +21,12 @@ For every r and B there is an even m ≥ B for which a(m) has more than r distin
 
 ## Restrictions on a minimum
 
-Suppose m ≥ 2 and n = a(m) is positive. For every factorization n = pᵉs with p prime and e positive, the reduction proves
+Suppose m ≥ 2 and n = a(m). For every factorization n = pᵉs with p prime and e positive, the reduction proves
 
 - pᵉ ≤ 2s. If pᵉ > 2s then both members of every middle divisor pair contain p. For e ≥ 2, dividing each member by p gives a bijection with the middle divisors of n/p², contradicting minimality. For e = 1 there are no middle divisors.
 - m ≤ τ(s), where τ counts positive divisors. Each middle divisor can be written pʲu with u dividing s. At most one power of p above each such u lies in the middle interval.
 
-An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. The open two-prime replacement step compares indices differing by two, so it can treat square and nonsquare witnesses independently.
+An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. For m ≥ 18, a two-prime minimum also satisfies pq ≤ 15¹⁷, since (pq)^(m−1) ≤ a(m) ≤ 15^(16m+1) ≤ (15¹⁷)^(m−1). The open two-prime replacement step compares indices differing by two, so it can treat square and nonsquare witnesses independently.
 
 ## Computed values
 
