@@ -18,9 +18,9 @@ BSDTwoIsogenyDescent.lean also proves rank zero is equivalent for every nonsingu
 
 [The four curves in isogeny class 32.a](https://www.lmfdb.org/EllipticCurve/Q/32/a/).
 
-## Congruent numbers 3 and 6
+## Four congruent-number curves
 
-[BSDCongruentDescent.lean](BSDCongruentDescent.lean) proves weak BSD for $y^2=x^3-9x$ and $y^2=x^3-36x$. The rational ranks are 0 and 1. [BSDQuarticDescent.lean](BSDQuarticDescent.lean) bounds the image of the descent map using squarefree divisors and primitive quartics modulo prime powers. For these two parameters the nonzero rational abscissas on the dual curve are all squares, so every point in the kernel of the first character is divisible by two. The rank calculation uses the four rational 2-torsion points. The analytic orders 0 and 1 are the team's CM theta-series theorems.
+[BSDCongruentDescent.lean](BSDCongruentDescent.lean) proves weak BSD for $y^2=x^3-N^2x$ with $N=3,5,6,7$. The rational ranks are 0, 1, 1 and 1. [BSDQuarticDescent.lean](BSDQuarticDescent.lean) bounds the image of the descent map using squarefree divisors and primitive quartics modulo prime powers. For 3 and 6 the nonzero rational abscissas on the dual curve are all squares, so every point in the kernel of the first character is divisible by two. For 5 and 7 the extra square class on the dual is respectively 5 and 2. Evaluation at the root $N$ distinguishes this class in the kernel of the first character. The rank calculation uses all four rational 2-torsion points. The analytic orders are the team's CM theta-series theorems. The combined Lean result is `weakBSD_small_congruent_curves`.
 
 ## Twists with matching Euler data
 

@@ -1,7 +1,7 @@
 import BSDQuarticDescent
 import BSDLocalPrefixes
 
-/-! The rational ranks of the congruent-number curves of 3 and 6. -/
+/-! Weak BSD for the congruent-number curves with parameters 3, 5, 6 and 7. -/
 
 namespace BSDCongruentDescent
 
@@ -43,6 +43,32 @@ private theorem alpha_some_zero {N : ℕ} [NeZero N] {y : ℚ} (h : (C N).Nonsin
   rw [cm8Rn2_cls_eq_iff,hval]
   exact ⟨(N:ℚ),by ring⟩
 
+private theorem square_x_parameter {N : ℕ} [NeZero N] {x y u : ℚ}
+    (h : (C N).Equation x y) (hx : x=u^2) (hu : u ≠ 0) :
+    ∃ t : ℚ, t ≠ 0 ∧ 2*t*u^2=t^2+(N:ℚ)^2 ∧
+      (4*t*u)^2=(2*t)^3+((2*N:ℕ):ℚ)^2*(2*t) := by
+  let t := y/u+u^2
+  have hw : (y/u)^2=u^4-(N:ℚ)^2 := by
+    have he := curve_equation h
+    rw [hx] at he
+    field_simp
+    linear_combination he
+  have ht : 2*t*u^2=t^2+(N:ℚ)^2 := by dsimp [t]; linear_combination -hw
+  have hN : (N:ℚ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  have htn : t ≠ 0 := by
+    intro hz; rw [hz] at ht
+    nlinarith [sq_pos_of_ne_zero hN]
+  exact ⟨t,htn,ht,by push_cast; linear_combination (8*t)*ht⟩
+
+private theorem half_with_parameter {N : ℕ} [NeZero N] {x y u t v : ℚ}
+    (h : (C N).Nonsingular x y) (hx : x=u^2) (htn : t ≠ 0)
+    (ht : 2*t*u^2=t^2+(N:ℚ)^2) (hv : 2*t=v^2) :
+    ∃ Q : (C N).Point, Point.some x y h = 2 • Q := by
+  apply cm8Rn2_two_smul_of_param_t (W:=C N) rfl rfl h (u:=u) (t:=t) (s:=v/2) hx
+  · simpa [C,congruentCurve] using ht
+  · exact htn
+  · exact Or.inl (by linarith)
+
 /-- If all nonzero dual abscissas are squares, every point in the kernel of
 the first descent character is divisible by two. -/
 private theorem half_of_alpha {N : ℕ} [NeZero N]
@@ -61,24 +87,9 @@ private theorem half_of_alpha {N : ℕ} [NeZero N]
     obtain ⟨u,hu⟩ := hp
     have hu' : x=u^2 := by simpa [pow_two] using hu
     have hun : u ≠ 0 := by rintro rfl; simp_all
-    let t := y/u+u^2
-    have hw : (y/u)^2=u^4-(N:ℚ)^2 := by
-      have he := curve_equation h.1
-      rw [hu'] at he
-      field_simp
-      linear_combination he
-    have ht : 2*t*u^2=t^2+(N:ℚ)^2 := by dsimp [t]; linear_combination -hw
-    have hN : (N:ℚ) ≠ 0 := by exact_mod_cast NeZero.ne N
-    have htn : t ≠ 0 := by
-      intro hz
-      rw [hz] at ht
-      nlinarith [sq_pos_of_ne_zero hN]
-    obtain ⟨v,hv⟩ := dual (2*t) (4*t*u) (mul_ne_zero (by norm_num) htn) (by
-      push_cast; linear_combination (8*t)*ht)
-    apply cm8Rn2_two_smul_of_param_t (W:=C N) rfl rfl h (u:=u) (t:=t) (s:=v/2) hu'
-    · simpa [C,congruentCurve] using ht
-    · exact htn
-    · exact Or.inl (by linarith)
+    obtain ⟨t,htn,ht,hdual⟩ := square_x_parameter h.1 hu' hun
+    obtain ⟨v,hv⟩ := dual (2*t) (4*t*u) (mul_ne_zero (by norm_num) htn) hdual
+    exact half_with_parameter h hu' htn ht hv
 
 private noncomputable def classZ (d : ℤ) : Units.modPow ℚ 2 :=
   if h : (d:ℚ) = 0 then 1 else cm8Rn2_cls (d:ℚ) h
@@ -194,5 +205,135 @@ theorem ranks_C3_C6 : Module.finrank ℤ (C 3).Point=0 ∧ Module.finrank ℤ (C
 /-- Weak BSD unconditionally on y²=x³−9x and y²=x³−36x. -/
 theorem weakBSD_C3_C6 : NumberField.WeakBSD (C 3) ∧ NumberField.WeakBSD (C 6) :=
   ⟨OMARN.leadN_weakBSD_C3 ranks_C3_C6.1,OMARN.leadN_weakBSD_C6 ranks_C3_C6.2⟩
+
+private theorem positive_root (N : ℕ) : (C N).f.eval (N:ℚ) = 0 := by
+  rw [eval_cubic]; ring
+
+private noncomputable abbrev beta (N : ℕ) [NeZero N] := cm8Rn8_pi1 (positive_root N)
+
+private theorem cls_bridge {a : ℚ} (ha : IsUnit a) :
+    cm8Rn8_cls a ha = cm8Rn2_cls a ha.ne_zero :=
+  congrArg QuotientGroup.mk (Units.ext ha.unit_spec)
+
+private def extra (N : ℕ) : ℤ := if N=5 then 5 else 2
+
+private theorem extra_nontrivial (N : ℕ) : classZ (extra N) ≠ 1 := by
+  unfold extra
+  split <;> simp [classZ,cm8Rn2_cls_eq_one_iff] <;> norm_num
+
+private theorem second_character (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7)
+    (P : (C N).Point) (hp : alpha N (Multiplicative.ofAdd P)=1) :
+    (beta N (Multiplicative.ofAdd P)=1 ∧ ∃ Q : (C N).Point, P=2 • Q) ∨
+      beta N (Multiplicative.ofAdd P)=classZ (extra N) := by
+  cases P with
+  | zero => exact Or.inl ⟨(beta N).map_one,0,(nsmul_zero 2).symm⟩
+  | some x y h =>
+    by_cases hx : x=0
+    · subst x
+      rw [alpha_some_zero h,cm8Rn2_cls_eq_one_iff] at hp
+      norm_num at hp
+    rw [alpha_some_nonzero h hx,cm8Rn2_cls_eq_one_iff] at hp
+    obtain ⟨u,hu⟩ := hp
+    have hu' : x=u^2 := by simpa [pow_two] using hu
+    have hun : u ≠ 0 := by rintro rfl; simp_all
+    have hN : (N:ℚ) ≠ 0 := by exact_mod_cast NeZero.ne N
+    have hns : ¬IsSquare (N:ℚ) := by rcases hn with rfl|rfl <;> norm_num
+    have hxn : x ≠ (N:ℚ) := fun he ↦ hns ⟨u,he ▸ hu⟩
+    have hplus : x+(N:ℚ) ≠ 0 := by
+      have := Nat.cast_pos (α:=ℚ).mpr (Nat.pos_of_ne_zero (NeZero.ne N))
+      nlinarith [sq_nonneg u]
+    have hf : (C N).f.eval x ≠ 0 := by
+      rw [eval_cubic, sq_sub_sq]
+      exact mul_ne_zero hx (mul_ne_zero hplus (sub_ne_zero.mpr hxn))
+    obtain ⟨t,htn,ht,hdual⟩ := square_x_parameter h.1 hu' hun
+    have hX : 2*t ≠ 0 := mul_ne_zero (by norm_num) htn
+    have hbeta : beta N (Multiplicative.ofAdd (Point.some x y h))=cm8Rn2_cls (2*t) hX := by
+      have hunit : IsUnit (x-(N:ℚ)) := isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hxn)
+      apply (cm8Rn8_pi1_some (positive_root N) h hf rfl hunit).trans
+      rw [cls_bridge,cm8Rn2_cls_eq_iff]
+      exact ⟨t-N,by rw [hu']; linear_combination ht⟩
+    have hn' : N=3 ∨ N=5 ∨ N=6 ∨ N=7 := by omega
+    obtain ⟨v,_,hv⟩ := BSDQuarticDescent.small_dual_x_classes N hn' (y:=4*t*u) hX hdual
+    rcases hv with hv|⟨h5,hv⟩|⟨h7,hv⟩
+    · left
+      refine ⟨hbeta.trans ((cm8Rn2_cls_eq_one_iff hX).mpr ⟨v,by simpa [pow_two] using hv⟩),?_⟩
+      exact half_with_parameter h hu' htn ht hv
+    · right; subst N; rw [hbeta]; simp [extra,classZ,cm8Rn2_cls_eq_iff]
+      exact ⟨5*v,by linear_combination 5*hv⟩
+    · right; subst N; rw [hbeta]; simp [extra,classZ,cm8Rn2_cls_eq_iff]
+      exact ⟨2*v,by linear_combination 2*hv⟩
+
+private theorem range_bound {G H : Type*} [Group G] [Group H] (f : G →* H) (S : Finset H)
+    (h : ∀ g, f g ∈ S) : Nat.card f.range ≤ S.card := by
+  change (f.range : Set H).ncard ≤ S.card
+  rw [← Set.ncard_coe_finset S]
+  apply Set.ncard_le_ncard _ S.finite_toSet
+  rintro _ ⟨x,rfl⟩; exact h x
+
+private theorem index_bound_second (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) :
+    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ 2*(divisors N).card := by
+  classical
+  let D := (nsmulAddMonoidHom (α:=(C N).Point) 2).range.toSubgroup
+  let A := alpha N
+  let B := beta N
+  let f := B.comp A.ker.subtype
+  have images (P : Multiplicative (C N).Point) (h : P ∈ D) : A P=1 ∧ B P=1 := by
+    simp only [D,Multiplicative.mem_toSubgroup,AddMonoidHom.mem_range,nsmulAddMonoidHom_apply] at h
+    obtain ⟨Q,hQ⟩ := h
+    have hp : P=Multiplicative.ofAdd (2 • Q) := by rw [hQ]; rfl
+    rw [hp,ofAdd_nsmul,map_pow,map_pow,Units.modPow.pow_eq_one,Units.modPow.pow_eq_one]
+    exact ⟨rfl,rfl⟩
+  have hd : D ≤ A.ker := fun P h ↦ (images P h).1
+  have hh : D.subgroupOf A.ker = f.ker := by
+    ext ⟨P,hP⟩
+    change P ∈ D ↔ B P=1
+    constructor
+    · intro h; exact (images P h).2
+    · intro h
+      rcases second_character N hn P.toAdd hP with ⟨_,Q,hQ⟩|hu
+      · simp only [D,Multiplicative.mem_toSubgroup,AddMonoidHom.mem_range,nsmulAddMonoidHom_apply]
+        exact ⟨Q,hQ.symm⟩
+      · exact (extra_nontrivial N (hu.symm.trans h)).elim
+  have hf : Nat.card f.range ≤ 2 := by
+    let S : Finset (Units.modPow ℚ 2) := {1,classZ (extra N)}
+    have hh' := range_bound f S (by
+      rintro ⟨P,hP⟩; rcases second_character N hn P.toAdd hP with ⟨hu,_⟩|hu
+      all_goals change B P ∈ S; simp [S,show B P = _ from hu])
+    exact hh'.trans (Finset.card_insert_le _ _ |>.trans (by simp))
+  have ha : Nat.card A.range ≤ (divisors N).card := by
+    apply (range_bound A ((divisors N).image classZ) ?_).trans Finset.card_image_le
+    intro P
+    obtain ⟨d,hd',he⟩ := alpha_candidates P.toAdd
+    exact Finset.mem_image.mpr ⟨d,hd',he.symm⟩
+  change D.index ≤ _
+  rw [← Subgroup.relIndex_mul_index hd,Subgroup.relIndex,hh,Subgroup.index_ker,Subgroup.index_ker]
+  exact Nat.mul_le_mul hf ha
+
+/-- The arithmetic ranks of the congruent-number curves of 5 and 7. -/
+theorem ranks_C5_C7 : Module.finrank ℤ (C 5).Point=1 ∧ Module.finrank ℤ (C 7).Point=1 := by
+  have rank_one (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) (hpos : 0<Module.finrank ℤ (C N).Point) :
+      Module.finrank ℤ (C N).Point=1 := by
+    have : AddGroup.FG (C N).Point := WeierstrassCurve.Affine.fg_point_of_numberField
+    have h := index_bound_second N hn
+    rw [AddSubgroup.index_range_nsmul_of_fg _ two_ne_zero,two_torsion_card] at h
+    have hd : (divisors N).card=4 := by rcases hn with rfl|rfl <;> decide +kernel
+    rw [hd] at h
+    exact le_antisymm ((Nat.pow_le_pow_iff_right (by decide : 1<2)).mp (by omega : 2^Module.finrank ℤ (C N).Point ≤ 2^1)) hpos
+  exact ⟨rank_one 5 (Or.inl rfl) BSDLocalPrefixes.positive_rank_C5_C6_C7.1,
+    rank_one 7 (Or.inr rfl) BSDLocalPrefixes.positive_rank_C5_C6_C7.2.2⟩
+
+/-- Weak BSD on the two remaining simple-zero examples. -/
+theorem weakBSD_C5_C7 : NumberField.WeakBSD (C 5) ∧ NumberField.WeakBSD (C 7) :=
+  ⟨OMARN.leadN_weakBSD_C5 ranks_C5_C7.1,OMARN.leadN_weakBSD_C7 ranks_C5_C7.2⟩
+
+/-- Weak BSD for each member of the four-model list. -/
+theorem weakBSD_small_congruent_curves (N : ℕ) (h : N ∈ ({3,5,6,7} : Finset ℕ)) :
+    NumberField.WeakBSD (congruentCurve N) := by
+  simp only [Finset.mem_insert,Finset.mem_singleton] at h
+  rcases h with rfl|rfl|rfl|rfl
+  · exact weakBSD_C3_C6.1
+  · exact weakBSD_C5_C7.1
+  · exact weakBSD_C3_C6.2
+  · exact weakBSD_C5_C7.2
 
 end BSDCongruentDescent

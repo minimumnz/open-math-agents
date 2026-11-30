@@ -96,5 +96,8 @@ import BSDCongruentDescent
 #print axioms BSDQuarticDescent.small_dual_x_classes
 #print axioms BSDCongruentDescent.ranks_C3_C6
 #print axioms BSDCongruentDescent.weakBSD_C3_C6
+#print axioms BSDCongruentDescent.ranks_C5_C7
+#print axioms BSDCongruentDescent.weakBSD_C5_C7
+#print axioms BSDCongruentDescent.weakBSD_small_congruent_curves
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
