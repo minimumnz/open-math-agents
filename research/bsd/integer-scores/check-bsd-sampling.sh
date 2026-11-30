@@ -165,14 +165,21 @@ compile_tunnell_reduction() {
 }
 compile_tunnell_reduction OMAReductions/R_CongruentNumber_Tunnell_even_R1 79638a1ba056eddc686b50350a94523e07c8a408
 compile_tunnell_reduction OMAReductions/R_CongruentNumber_Tunnell_even_R1_H2_R1 eec4e6d2b295d74d27fa5d4286f594ac66e25007
-period_module=CW_T_R1_H2_R1_H1
-{
-  git -C "$repo" cat-file blob 74b8e6debf57f1b92f5189debe9c6b25a4be87f7 |
-    awk 'BEGIN {print "module"} /^import / {print "public " $0; next} /^def (indices|quatShell) \(/ {print "noncomputable " $0; next} {print}'
-  echo
-  echo 'public theorem VerifiedCW.CW_T_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.H1 := OMA.solution'
-} > "$build/$period_module.lean"
-compile "$build" "$period_module"
+compile_tunnell_leaf() {
+  local name=$1 blob=$2 target=$3
+  {
+    git -C "$repo" cat-file blob "$blob" |
+      awk 'BEGIN {print "module"} /^import / {print "public " $0; next} /^def (indices|quatShell) \(/ {print "noncomputable " $0; next} {print}'
+    echo
+    echo "public theorem VerifiedCW.$name : $target := OMA.solution"
+  } > "$build/$name.lean"
+  compile "$build" "$name"
+}
+compile_tunnell_leaf CW_T_R1_H2_R1_H1 74b8e6debf57f1b92f5189debe9c6b25a4be87f7 OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.H1
+compile_tunnell_reduction OMAReductions/R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1 5450c679a378926ebd56e5fe40d59c5193621da9
+compile_tunnell_leaf CW_T_R1_H2_R1_H2_R1_H1 1ba27772780a1bdff46bd88eb38da5ad8fbf107e OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1_H2_R1.H1
+compile "$here" BSDOddCharacter
+compile "$here" BSDTunnellWeights
 compile "$here" BSDTunnellEuler
 compile "$here" BSDTunnellPeriods
 
@@ -217,6 +224,7 @@ import BSDOddPairFamily
 import BSDNormalizedTwists
 import BSDCentralMagnitude
 import BSDTunnellPeriods
+import BSDTunnellWeights
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -515,5 +523,7 @@ import BSDTunnellPeriods
 #print axioms BSDTunnellEuler.even_triangle_of_coates
 #print axioms BSDTunnellPeriods.base_rational
 #print axioms BSDTunnellPeriods.odd_central_rational
+#print axioms BSDOddCharacter.norm_nonresidue
+#print axioms BSDTunnellWeights.weight_sum_zero
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

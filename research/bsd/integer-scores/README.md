@@ -338,3 +338,18 @@ The rebuild uses the immutable upstream proof blob and audits both theorems.
 
 The upstream even Coates–Wiles reduction and its constituent proofs retain
 their original authorship. [Upstream reduction](https://github.com/lefttosolve2/open-math-agents/pull/1578)
+
+## Cancellation of the odd elliptic-unit weights
+
+For every odd squarefree n > 1, there are integers a and b congruent to 1
+and 0 modulo 4 such that a²+b² is coprime to 4n and its quadratic twist
+character is −1. The construction selects a nonsquare modulo one prime
+divisor of n, writes it as a sum of two squares there, and uses the Chinese
+remainder theorem at the other primes.
+
+Multiplication by a+bi permutes the Gaussian residue pairs modulo 4n. It
+preserves the primary congruence and reverses the sign of each nonzero
+weight in the elliptic-unit construction. Consequently the whole sum is
+zero. The theorem `BSDTunnellWeights.weight_sum_zero` uses the exact weights
+appearing in the upstream proof. Both the construction and cancellation
+are audited by the rebuild.
