@@ -77,4 +77,4 @@ uv run --with python-flint==0.9.0 python verify_all.py --bits 150
 uv run --with python-flint==0.9.0 python crosscheck.py
 ```
 
-Both precision runs passed with FLINT 3.6.0. Only outward-rounded inequalities decide acceptance. The separate cross-check compared the probability evaluator with an angular integral at 40 points. It supplements the interval proof.
+The accompanying [Profile.lean](Profile.lean) checks the quadratic upper tangent, the Hessian Schur-complement implication, and the entropy curvature comparison with the Lean kernel. The Gaussian enclosures and the remaining analytic arguments use the derivations above and Arb. Both precision runs passed with FLINT 3.6.0. Only outward-rounded inequalities decide acceptance. The separate cross-check compared the probability evaluator with an angular integral at 40 points. It supplements the interval proof.
