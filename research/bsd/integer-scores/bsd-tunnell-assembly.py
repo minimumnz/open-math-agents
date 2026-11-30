@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from urllib.request import urlopen
 
 
 def digest(data):
@@ -15,12 +16,21 @@ def digest(data):
 
 
 def materialize(module, directory, repository, snapshot, research):
+    dest = (directory / Path(*module["name"].split("."))).with_suffix(".lean")
+    if "url" in module and dest.is_file() and digest(dest.read_bytes()) == module["sha256"]:
+        return dest
     if "file" in module:
         contents = (research / module["file"]).read_bytes()
-    elif "source" in module:
-        original = subprocess.check_output(
-            ["git", "-C", str(repository), "show", snapshot + ":" + module["source"]]
-        )
+    elif "source" in module or "url" in module:
+        if "url" in module:
+            with urlopen(module["url"], timeout=60) as response:
+                original = response.read()
+            if digest(original) != module["source_sha256"]:
+                raise ValueError("Upstream checksum mismatch in " + module["name"])
+        else:
+            original = subprocess.check_output(
+                ["git", "-C", str(repository), "show", snapshot + ":" + module["source"]]
+            )
         lines = original.decode().splitlines(keepends=True)
         for start, stop, replacement in reversed(module["edits"]):
             lines[start:stop] = replacement.splitlines(keepends=True)
@@ -29,7 +39,6 @@ def materialize(module, directory, repository, snapshot, research):
         contents = module["text"].encode()
     if digest(contents) != module["sha256"]:
         raise ValueError("Source checksum mismatch in " + module["name"])
-    dest = (directory / Path(*module["name"].split("."))).with_suffix(".lean")
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists() or dest.read_bytes() != contents:
         dest.write_bytes(contents)

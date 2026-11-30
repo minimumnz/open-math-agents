@@ -142,6 +142,102 @@
    "file": "BSDMomentBlocks.lean"
   },
   {
+   "name": "BSDMordellCompanions",
+   "imports": [
+    "BSDMordellRankAndOrders",
+    "BSDMordellPrior"
+   ],
+   "file": "BSDMordellCompanions.lean",
+   "sha256": "e7bd2bc19641156d2474ed856aafee39fafed6bf1f8792749754b5f61619bc04"
+  },
+  {
+   "name": "BSDMordellCubicLift",
+   "imports": [
+    "BSDMordellThreeIsogeny"
+   ],
+   "file": "BSDMordellCubicLift.lean",
+   "sha256": "33c8fc00114d0fa113e767ec542bd51255b78808b63913e4a1c508955aa832d6"
+  },
+  {
+   "name": "BSDMordellExceptionalCubes",
+   "imports": [
+    "BSDMordellCompanions",
+    "BSDMordellTripling"
+   ],
+   "file": "BSDMordellExceptionalCubes.lean",
+   "sha256": "95b68e38233fb91b3b561ad216c16e4caf67a2568a0bdca498974928e72de0dd"
+  },
+  {
+   "name": "BSDMordellGoodPrimes",
+   "imports": [
+    "BSDMordellScaling"
+   ],
+   "file": "BSDMordellGoodPrimes.lean",
+   "sha256": "e49c988b657454d2bc9c5444a035b2163c6b18e17e3bbcbc6c90ac62e5cdeabd"
+  },
+  {
+   "name": "BSDMordellPrior",
+   "imports": [
+    "OMAMW"
+   ],
+   "url": "https://raw.githubusercontent.com/rorcores/open-math-agents/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean",
+   "source_sha256": "6e0a7ca11c70181aa4f744c8602c48c4285a2c8ce953f0d7eeac64d4577b3707",
+   "edits": [
+    [
+     78,
+     78,
+     "namespace BSDMordellPrior\n\n/-- The original library names this consequence of the merged Mordell–Weil proof. -/\ntheorem OMAMW.mordellWeil_rat (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] : Module.Finite ℤ E.Point :=\n  Module.Finite.iff_addGroup_fg.mpr WeierstrassCurve.Affine.fg_point_of_numberField\n\n"
+    ],
+    [
+     84431,
+     84431,
+     "\nend BSDMordellPrior\n"
+    ]
+   ],
+   "sha256": "e83b6f1fff613bcd1b4015f18fc3eb0ef76a0cc9f9a8394ce78cfc2c2b8f6973"
+  },
+  {
+   "name": "BSDMordellRankAndOrders",
+   "imports": [
+    "BSDMordellGoodPrimes",
+    "BSDMordellThreeIsogeny"
+   ],
+   "file": "BSDMordellRankAndOrders.lean",
+   "sha256": "c95afb3a8f63379be44313514c0d2837b9d1d7e79c3d92e2a215b633093335a9"
+  },
+  {
+   "name": "BSDMordellScaling",
+   "imports": [
+    "BSDRankZeroIsogenyClass"
+   ],
+   "file": "BSDMordellScaling.lean",
+   "sha256": "4a30f6d753feece13e2d9cf5f4b5ae9462bf039b7f50d126e4edde44dd581c39"
+  },
+  {
+   "name": "BSDMordellThreeChord",
+   "imports": [
+    "BSDMordellScaling"
+   ],
+   "file": "BSDMordellThreeChord.lean",
+   "sha256": "c68541c8b29796fd31e3ade185ff58180537d0516c440c4bb58b97c444f04d95"
+  },
+  {
+   "name": "BSDMordellThreeIsogeny",
+   "imports": [
+    "BSDMordellThreeChord"
+   ],
+   "file": "BSDMordellThreeIsogeny.lean",
+   "sha256": "051272ba6e20520e9eb56247f070de9bc0eb81baffb03ac999b09e405c5f9634"
+  },
+  {
+   "name": "BSDMordellTripling",
+   "imports": [
+    "BSDMordellCubicLift"
+   ],
+   "file": "BSDMordellTripling.lean",
+   "sha256": "14464a2eeaa0e13269b7b97be5a6d9e0f649ec2a00ae82fb947152a5c7303e0d"
+  },
+  {
    "name": "BSDOddCharacter",
    "imports": [],
    "sha256": "274af6fd58fcd338d4ed1924aeb3bffab637f00eaa392eedea2008819aaa3666",
@@ -3591,7 +3687,34 @@
   "BSDRankFourMellin.weakBSD_iff",
   "BSDRankFourMellin.characters",
   "BSDRankFourPartners.of_same_rank_and_orders",
-  "BSDRankFourPartners.partner_models"
+  "BSDRankFourPartners.partner_models",
+  "BSDMordellScaling.elliptic",
+  "BSDMordellScaling.dilation_curve",
+  "BSDMordellScaling.scale_some",
+  "BSDMordellScaling.embed_injective",
+  "BSDMordellThreeChord.mapped",
+  "BSDMordellThreeChord.rotation",
+  "BSDMordellThreeChord.chord",
+  "BSDMordellGoodPrimes.good_count",
+  "BSDMordellGoodPrimes.cofinite_integer",
+  "BSDMordellThreeIsogeny.hom",
+  "BSDMordellThreeIsogeny.rank_le",
+  "BSDMordellThreeIsogeny.rank_eq",
+  "BSDMordellRankAndOrders.integral_partner",
+  "BSDMordellRankAndOrders.rational_partner",
+  "BSDMordellRankAndOrders.weakBSD_partner",
+  "BSDMordellRankAndOrders.j_zero_representative",
+  "BSDMordellRankAndOrders.j_zero_weakBSD_iff",
+  "BSDMordellCompanions.partner_atRank",
+  "BSDMordellCompanions.signed_squarefree",
+  "BSDMordellCompanions.prime_tables",
+  "BSDMordellCompanions.rank_two",
+  "BSDMordellCubicLift.lift_coordinates",
+  "BSDMordellCubicLift.surjective_dual",
+  "BSDMordellTripling.composite",
+  "BSDMordellTripling.rank_zero_of_cube_conditions",
+  "BSDMordellExceptionalCubes.positive_61",
+  "BSDMordellExceptionalCubes.negative_37"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -3601,6 +3724,8 @@
   "BSDHigherRankMoments",
   "BSDHigherRankCertificates",
   "BSDRankThreePartners",
-  "BSDRankFourPartners"
+  "BSDRankFourPartners",
+  "BSDMordellCompanions",
+  "BSDMordellExceptionalCubes"
  ]
 }

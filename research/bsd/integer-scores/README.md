@@ -614,3 +614,38 @@ proves positivity of the actual integral. [First coefficient](BSDQuarticHead.lea
 [Six corrected terms](BSDQuarticRebates.lean) ·
 [Lattice bound](BSDQuarticLatticeBound.lean) ·
 [Tail certificate](BSDQuarticTailCertificate.lean)
+
+### The three-isogeny on rational Mordell curves
+
+For every nonzero rational coefficient b, the rational point groups of
+y² = x³ + b and y² = x³ − 27b have equal rank. Their Hasse–Weil
+continuations have the same possible orders at the center. This gives an
+equivalence of weak BSD for each pair. Every rational elliptic curve with
+j = 0 has the same rank and central orders as one of the models with
+positive integral b divisible by no prime sixth power.
+[Rational partner theorem](BSDMordellRankAndOrders.lean) ·
+[Explicit homomorphism](BSDMordellThreeIsogeny.lean) ·
+[Good local factors](BSDMordellGoodPrimes.lean)
+
+Applying this equivalence to the Mordell results in rorcores’s library
+gives rank and central order zero for both coefficients ±27d³ whenever
+d is squarefree and every prime divisor of d is 5 modulo 12. It also
+gives rank and central order two for b = (−3t)³ when t is one of
+37, −61, 193, −157, 349, 373 and −397. The same equivalence transfers
+both small-prime weak BSD tables with their original exclusions.
+The original rank and order inputs are credited to the pinned source.
+[Checked applications](BSDMordellCompanions.lean) ·
+[Original Lean library](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean) ·
+[Classical three-isogeny background](https://arxiv.org/abs/1610.05759)
+
+There is also a sufficient condition for rational rank zero. For each
+point (x,y) on the curve with coefficient b, require rational u,v
+satisfying y = u³ + 3buv² and 1 = 3u²v + bv³. If this condition holds
+for both b and −27b, the rank is zero. The proof constructs lifts of the
+dual isogeny and computes the composite as tripling on an infinite point
+group. For b = 61³ and b = (−37)³ the library already proves central
+nonvanishing. The arithmetic conditions in these two cases remain open
+in this construction.
+[Explicit lift](BSDMordellCubicLift.lean) ·
+[Rank criterion](BSDMordellTripling.lean) ·
+[Two conditional applications](BSDMordellExceptionalCubes.lean)
