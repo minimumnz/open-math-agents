@@ -101,6 +101,9 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing; do
+  compile "$here" "$module"
+done
 python3 "$here/bsd-level32-weil.py"
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
@@ -120,6 +123,7 @@ import BSDManinTwists
 import BSDAntisymmetricPeriods
 import BSDPrimeAbel
 import BSDInfinitePartners
+import BSDCentralVanishing
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -223,5 +227,20 @@ import BSDInfinitePartners
 #print axioms OMAINF.infinite_weakBSD
 #print axioms BSDInfinitePartners.four_models
 #print axioms BSDInfinitePartners.infinite_parameters
+#print axioms BSDPrimeAbel.even_theta
+#print axioms BSDPrimeAbel.continuation_even
+#print axioms BSDExplicitCusps.word_good
+#print axioms BSDExplicitCusps.points41
+#print axioms BSDExplicitCusps.points65
+#print axioms BSDExplicitCusps.sum41
+#print axioms BSDExplicitCusps.sum65
+#print axioms BSDCuspTwist.birch
+#print axioms BSDCuspTwist.gauss_nonzero
+#print axioms BSDCuspTwist.twist_5_13
+#print axioms BSDCuspTwist.central_eq_omega
+#print axioms BSDCuspTwist.order_lower
+#print axioms BSDCentralVanishing.omega41
+#print axioms BSDCentralVanishing.omega65
+#print axioms BSDCentralVanishing.central_vanishing
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

@@ -23,21 +23,26 @@ private theorem bound (p m : ℕ) : |c p m|≤3*m := by
   unfold c
   exact_mod_cast leadN_twCoeff_bound 1 (p:ℤ) (fun j ↦ OMACM8.abs_cmTw_le j) m
 
-private theorem FE {p : ℕ} (hp : p.Prime) (hr : p%8=3) (t : ℝ) (ht : 0<t) :
+theorem even_theta {p : ℕ} (hsq : Squarefree p) (ho : Odd p) (hr : p%8=1 ∨ p%8=3)
+    (t : ℝ) (ht : 0<t) :
     (∑' m : ℕ, c p m*Real.exp (-scale p*m/t))=t^2*theta p t := by
-  simpa [c,theta,scale,hr] using theta_fe_odd p hp.squarefree (hp.odd_of_ne_two (by omega)) ht
+  simpa [c,theta,scale,hr] using theta_fe_odd p hsq ho ht
 
-theorem continuation {p : ℕ} (hp : p.Prime) (hr : p%8=3) :
+private theorem FE {p : ℕ} (hp : p.Prime) (hr : p%8=3) (t : ℝ) (ht : 0<t) :
+    (∑' m : ℕ, c p m*Real.exp (-scale p*m/t))=t^2*theta p t :=
+  even_theta hp.squarefree (hp.odd_of_ne_two (by omega)) (.inr hr) t ht
+
+theorem continuation_even {p : ℕ} (hsq : Squarefree p) (ho : Odd p) (hr : p%8=1 ∨ p%8=3) :
     Differentiable ℂ (canonical p) ∧
     HasseWeil.HasMeromorphicContinuation (BSDRankSampling.congruentCurve p) (canonical p) := by
-  have hκ := scale_pos hp
+  have hn : 0<(p:ℝ) := by exact_mod_cast ho.pos
+  have hκ : 0<scale p := by unfold scale; positivity
   have hκc := Complex.ofReal_ne_zero.mpr hκ.ne'
-  have hd : Differentiable ℂ (canonical p) := ((cm8HE_mellin_theta_entire hκ (bound p) (FE hp hr)).1.mul
+  have hd : Differentiable ℂ (canonical p) := ((cm8HE_mellin_theta_entire hκ (bound p) (even_theta hsq ho hr)).1.mul
       (differentiable_id.const_cpow (Or.inl hκc))).mul Complex.differentiable_one_div_Gamma
   refine ⟨hd,fun s ↦ (hd.analyticAt s).meromorphicAt,?_⟩
   intro s hs
-  have ho := hp.odd_of_ne_two (by omega)
-  obtain ⟨hsum,_⟩ := exists_entire_twCoeff 1 (by decide) (p:ℤ) (by exact_mod_cast hp.ne_zero)
+  obtain ⟨hsum,_⟩ := exists_entire_twCoeff 1 (by decide) (p:ℤ) (by exact_mod_cast ho.pos.ne')
   have hs0 : 0<s.re := by linarith
   have hpow : (scale p:ℂ)^s≠0 := Complex.cpow_ne_zero_iff.mpr (Or.inl hκc)
   have hG := Complex.Gamma_ne_zero_of_re_pos hs0
@@ -46,8 +51,13 @@ theorem continuation {p : ℕ} (hp : p.Prime) (hr : p%8=3) :
   rw [cm8HE_mellin_theta_eq hκ (cm8HE_c_zero (bound p)) (bound p) hs0 H,Complex.cpow_neg]
   have eqc : (fun n : ℕ ↦ (c p n:ℂ))=(↑) ∘ (BSDRankSampling.congruentCurve p).LFunction := by
     have eqn : ETw 1 (p:ℤ)=BSDRankSampling.congruentCurve p := by simp [ETw,BSDRankSampling.congruentCurve]
-    rw [← eqn]; funext n; simp [c,LFunction_ETw 1 (by decide) (p:ℤ) (Int.squarefree_natCast.mpr hp.squarefree) (by exact_mod_cast ho) n]
+    rw [← eqn]; funext n; simp [c,LFunction_ETw 1 (by decide) (p:ℤ) (Int.squarefree_natCast.mpr hsq) (by exact_mod_cast ho) n]
   rw [eqc]; field_simp; rfl
+
+theorem continuation {p : ℕ} (hp : p.Prime) (hr : p%8=3) :
+    Differentiable ℂ (canonical p) ∧
+    HasseWeil.HasMeromorphicContinuation (BSDRankSampling.congruentCurve p) (canonical p) :=
+  continuation_even hp.squarefree (hp.odd_of_ne_two (by omega)) (.inr hr)
 
 private theorem tail {p : ℕ} (hp : p.Prime) {x : ℝ} (hx : 0<x) :
     twisted p (Real.exp (-(scale p*x))) =
