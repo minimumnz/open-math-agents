@@ -23,6 +23,8 @@ Subtracting the two counts leaves the number of ordered factorizations with a < 
 n = 2^v a b,     a and b odd,     a ≤ b < 2^(v+1) a.
 ```
 
+The parity connection with middle divisors was previously recorded in [A237271](https://oeis.org/A237271) and [A067742](https://oeis.org/A067742). The [odd-divisor condition for the symmetric representation](https://oeis.org/A071562/a071562.pdf) gives further background.
+
 The first program marks exactly these products in consecutive blocks and collects the first completed run of each length. It does not require factoring each input individually. [Factor-pair sieve](scan.cpp)
 
 ## Independent verification from the defining sums
@@ -36,7 +38,7 @@ The terminal widths at consecutive positions, including the zero on each side, p
 | 5,591,723,860 | 14 | 0, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 4, 2, 0 |
 | 11,890,646,440 | 13 | 0, 4, 4, 2, 2, 2, 4, 2, 2, 4, 2, 2, 2, 2, 0 |
 
-These local widths establish the two runs. The exhaustive scans establish their minimal starting positions, which is essential to refute monotonicity. For the direct scan below j is at most 187,669, so the signed 32-bit accumulator covers the sum even if every term had the same sign. Products of the input-sized indices use 64 bits or wider.
+These local widths establish the two runs. The exhaustive scans establish their minimal starting positions, which is essential to refute monotonicity. For the direct scan below j is at most 187,668, so the signed 32-bit accumulator covers the sum even if every term had the same sign. Products of the input-sized indices use 64 bits or wider.
 
 ## Reproduce
 
@@ -60,4 +62,6 @@ Through this endpoint the first terms indexed by lengths 1 through 15 are
 
 [Rows.lean](Rows.lean) proves that an odd number of parts is equivalent to nonzero terminal width for every positive index. It proves a divisor-sum evaluator correct and uses certified prime factorizations of 2n to check all the individual widths in the four runs above, including both neighbors. The kernel verifies the four exact run starts and the implication from absence of an earlier exact run of 13 to a disproof of the project statement.
 
-The global absence check is performed by the two C++ programs. It remains the hypothesis of the final Lean lemma. The formalization imports the [upstream A395533 statement](https://github.com/lefttosolve2/open-math-agents/blob/546b9fb87e/statements/oeis-a395533.lean).
+Lean also proves the odd-factor criterion used by the sieve and the equivalent criterion that n = ab for some 0 < a ≤ b ≤ 2a. It verifies that a packed arithmetic-progression sieve covers every possible run. Applying that verifier rules out starts of length 13 at k ≤ 1,000,000 and at 5,591,658,324 ≤ k < 5,591,723,860. The length-14 witness also rules out an exact run of 13 at its own start.
+
+The remaining condition of the last Lean lemma is absence at 1,000,000 < k < 5,591,658,324. Both C++ programs exhaust this interval. The formalization imports the [upstream A395533 statement](https://github.com/lefttosolve2/open-math-agents/blob/546b9fb87e/statements/oeis-a395533.lean).
