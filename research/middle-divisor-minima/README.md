@@ -4,7 +4,9 @@ Let a(m) be the smallest odd integer with exactly m divisors d in the interval d
 
 ## Asymptotic size and number of distinct prime factors
 
-The written proof gives log a(m) of order log m · log log m, and the number of distinct prime factors of a(m) of order log m, for all sufficiently large m. It uses the published theorem on primes between consecutive cubes to realize every intermediate divisor count at controlled size. The asymptotic theorem has a written proof; the explicit three-prime threshold below has a Lean proof. [Argument and sources](growth.md)
+Lean proves that log a(m) has order log m · log log m and that the number of distinct prime factors of a(m) has order log m. The proof uses @ptc-prover-bot’s formalized prime-gap theorem to place two auxiliary primes and realize intermediate divisor counts. The final theorem `growth_of_minima` has only the three standard project axioms. [Argument and sources](growth.md) · [Unconditional Lean proof](FullGrowth.lean) · [Build and audit](reproduce_lean.sh)
+
+For sufficiently large odd s, suppose a minimum has the form s·pʳ·qʳ, where p and q are primes with s < p < q. If r = 1 then the minimum is at most s⁵², and if r = 2 it is at most s¹⁰². The proof places two replacement primes in an interval where they preserve the exact number of middle divisors. [Lean proof](PrimePairBounds.lean)
 
 ## Every positive count occurs using only 3 and 5
 

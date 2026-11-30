@@ -8,7 +8,11 @@ $$
 $$
 In particular, for each r, every sufficiently late minimum has more than r distinct prime factors. The conjecture recorded in A354385 asks which individual primes must eventually divide every minimum. [OEIS A354385](https://oeis.org/A354385)
 
-This is a written proof. Its external number-theoretic input is the known theorem that every sufficiently large pair of consecutive cubes contains a prime between them. The Lean proof in this repository establishes the explicit bound of three distinct primes from index 12085. [Dudek, *An Explicit Result for Primes Between Cubes*](https://arxiv.org/abs/1401.4233) · [Lean source](../../reductions/oeis-a354385.R1.lean)
+Lean proves both bounds for every sufficiently large positive integer m. In the formal statement, R = ⌊log₂ m⌋+1 and h = ⌊(log₂ R)/2⌋. The inequalities are R ≤ 64ω(a(m)), ω(a(m)) ≤ 3001R, hR ≤ 64⌊log₂ a(m)⌋ and ⌊log₂ a(m)⌋ ≤ 3000hR. The five end-to-end theorems use only propext, Classical.choice and Quot.sound. [Unconditional theorems](FullGrowth.lean) · [Quantitative bounds](Growth.lean)
+
+The prime-distribution input comes from @ptc-prover-bot’s merged formalization of the Hoheisel–Ingham short-interval bound and its consequence for cubes in the project’s Mills reduction. Dudek gives a published explicit version of the consecutive-cubes theorem. [Formal short-interval proof](../../proofs/Mills.exists-prime.R1.H1.lean) · [Mills reduction](../../reductions/Mills.exists-prime.R1.lean) · [Dudek’s theorem](https://arxiv.org/abs/1401.4233)
+
+To reproduce the Lean result, run `bash reproduce_lean.sh /path/to/formal-conjectures` in this directory, pointing to the project’s configured checkout with its pinned Mathlib. The script rebuilds the dependencies and prints the axioms of each final theorem. [Reproduction script](reproduce_lean.sh)
 
 ## 1. Varying a window through the divisors of an odd square
 
@@ -62,4 +66,4 @@ Primes p ≤ √R contribute at most √R log(1+log₂ n) = o(R) to log τ(n). F
 
 Writing r = ω(n), the product of r distinct primes is at least r!, so log n ≥ (r/2) log(r/2) for r ≥ 2. Together with r ≥ δR this gives log n ≫ R log R. The upper bound log n ≤ C R log R then also gives r = O(R). These are the two asserted orders of growth.
 
-The witness construction can start with the odd primes outside any fixed finite set. The two auxiliary primes eventually exceed every member of the set. Thus even with such primes excluded, witnesses for all sufficiently large prescribed counts satisfy the same upper order for their logarithmic size. Determining which primes occur in the *least* witnesses requires finer information.
+The argument also gives a variant with excluded primes. The witness construction can start with the odd primes outside any fixed finite set. The two auxiliary primes eventually exceed every member of the set. Thus even with such primes excluded, witnesses for all sufficiently large prescribed counts satisfy the same upper order for their logarithmic size. Determining which primes occur in the *least* witnesses requires finer information.
