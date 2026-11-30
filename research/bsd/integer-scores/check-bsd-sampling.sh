@@ -101,7 +101,7 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
@@ -124,6 +124,7 @@ import BSDAntisymmetricPeriods
 import BSDPrimeAbel
 import BSDInfinitePartners
 import BSDCentralVanishing
+import BSDRankTwoDescent
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -242,5 +243,11 @@ import BSDCentralVanishing
 #print axioms BSDCentralVanishing.omega41
 #print axioms BSDCentralVanishing.omega65
 #print axioms BSDCentralVanishing.central_vanishing
+#print axioms BSDCongruentDescent.rank_bound_of_classes
+#print axioms BSDRankTwoPoints.rank_ge_two
+#print axioms BSDRankTwoPoints.rank_lower_41
+#print axioms BSDRankTwoPoints.rank_lower_65
+#print axioms BSDRankTwoDescent.rank_41
+#print axioms BSDRankTwoDescent.rank_65
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

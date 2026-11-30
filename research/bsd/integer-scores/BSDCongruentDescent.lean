@@ -273,9 +273,10 @@ private theorem range_bound {G H : Type*} [Group G] [Group H] (f : G →* H) (S 
   apply Set.ncard_le_ncard _ S.finite_toSet
   rintro _ ⟨x,rfl⟩; exact h x
 
-private theorem index_bound_dual (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
-    {S : Finset ℕ} (hS : CoversDual N S) :
-    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ S.card*(divisors N).card := by
+private theorem index_bound_sets (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S)
+    (Aset : Finset ℤ) (hA : ∀ P : (C N).Point, ∃ d ∈ Aset, alpha N (Multiplicative.ofAdd P)=classZ d) :
+    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ S.card*Aset.card := by
   classical
   let D := (nsmulAddMonoidHom (α:=(C N).Point) 2).range.toSubgroup
   let A := alpha N
@@ -302,14 +303,42 @@ private theorem index_bound_dual (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
     rintro ⟨P,hP⟩
     obtain ⟨d,hd',he⟩ := (second_character N hns hS P.toAdd hP).2
     exact Finset.mem_image.mpr ⟨d,hd',he.symm⟩
-  have ha : Nat.card A.range ≤ (divisors N).card := by
-    apply (range_bound A ((divisors N).image classZ) ?_).trans Finset.card_image_le
+  have ha : Nat.card A.range ≤ Aset.card := by
+    apply (range_bound A (Aset.image classZ) ?_).trans Finset.card_image_le
     intro P
-    obtain ⟨d,hd',he⟩ := alpha_candidates P.toAdd
+    obtain ⟨d,hd',he⟩ := hA P.toAdd
     exact Finset.mem_image.mpr ⟨d,hd',he.symm⟩
   change D.index ≤ _
   rw [← Subgroup.relIndex_mul_index hd,Subgroup.relIndex,hh,Subgroup.index_ker,Subgroup.index_ker]
   exact Nat.mul_le_mul hf ha
+
+private theorem index_bound_dual (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S) :
+    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ S.card*(divisors N).card :=
+  index_bound_sets N hns hS (divisors N) alpha_candidates
+
+/-- A two-sided descent bound in which both lists of square classes can be
+restricted by local quartic obstructions. -/
+theorem rank_bound_of_classes (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S) (A : Finset ℤ) (h1 : 1∈A) (hm : -1∈A)
+    (hx : ∀ x y : ℚ, x≠0 → y^2=x^3-(N:ℚ)^2*x →
+      ∃ d ∈ A, ∃ t : ℚ, x=d*t^2) :
+    2^Module.finrank ℤ (congruentCurve N).Point*4 ≤ S.card*A.card := by
+  classical
+  have h := index_bound_sets N hns hS A (by
+    intro P
+    cases P with
+    | zero => exact ⟨1,h1,by change (alpha N) 1=classZ 1; simp [classZ,cm8Rn2_cls]⟩
+    | some x y he =>
+      by_cases hz : x=0
+      · subst x; exact ⟨-1,hm,by simpa [classZ] using alpha_some_zero he⟩
+      obtain ⟨d,hd,t,ht⟩ := hx x y hz (curve_equation he.1)
+      have hd0 : (d:ℚ)≠0 := fun e ↦ hz (by simp [ht,e])
+      refine ⟨d,hd,?_⟩
+      rw [alpha_some_nonzero he hz,classZ,dif_neg hd0,cm8Rn2_cls_eq_iff]
+      exact ⟨d*t,by rw [ht]; ring⟩)
+  have : AddGroup.FG (C N).Point := WeierstrassCurve.Affine.fg_point_of_numberField
+  rwa [AddSubgroup.index_range_nsmul_of_fg _ two_ne_zero,two_torsion_card] at h
 
 /-- A uniform numerical rank bound from the surviving dual square classes. -/
 theorem rank_bound_of_dual_classes (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
