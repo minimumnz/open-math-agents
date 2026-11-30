@@ -2,6 +2,10 @@
 
 Let a(m) be the smallest odd integer with exactly m divisors d in the interval defined by n ≤ 2d² and d² < 2n. Hoft conjectured that every fixed odd prime eventually divides every a(m). The formal results below give a witness for every positive m and bounds on the prime factors of the least witnesses. The conjecture about the identity of those primes remains open. [OEIS A354385](https://oeis.org/A354385)
 
+## Asymptotic size and number of distinct prime factors
+
+The written proof gives log a(m) of order log m · log log m, and the number of distinct prime factors of a(m) of order log m, for all sufficiently large m. It uses the published theorem on primes between consecutive cubes to realize every intermediate divisor count at controlled size. The asymptotic theorem has a written proof; the explicit three-prime threshold below has a Lean proof. [Argument and sources](growth.md)
+
 ## Every positive count occurs using only 3 and 5
 
 For every m ≥ 1, some integer 3ⁱ5ʲ has exactly m middle divisors, with both exponents at most 16m+1. Consequently a(m) exists and a(m) ≤ 15^(16m+1). The Lean theorems are `smooth_realization` and `least_spec`. [Checked source](../../reductions/oeis-a354385.R1.lean)
