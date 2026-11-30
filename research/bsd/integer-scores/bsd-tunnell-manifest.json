@@ -202,6 +202,22 @@
    "sha256": "bb69c7e0ea4ecef2fb8ae8adc7f9bfdcd23c19822328bec44d1bd5eb87805fa5"
   },
   {
+   "name": "BSDMordellDescentImage",
+   "imports": [
+    "BSDMordellCubicLift"
+   ],
+   "file": "BSDMordellDescentImage.lean",
+   "sha256": "d35764625938a7fadd69f31b0186f175d4270426f93292db82bb4000e96b8924"
+  },
+  {
+   "name": "BSDMordellDescentIndex",
+   "imports": [
+    "BSDMordellTripling"
+   ],
+   "file": "BSDMordellDescentIndex.lean",
+   "sha256": "8d1198ffece4c912ff54ae487496be141e894e6bb86daa7161207ace086e0e42"
+  },
+  {
    "name": "BSDMordellExceptionalCubes",
    "imports": [
     "BSDMordellCompanions",
@@ -245,6 +261,15 @@
    "sha256": "972723513de36746e924c78b27f247dec2b3ddca3220b3bf632b6e3061a9cd86"
   },
   {
+   "name": "BSDMordellKummer",
+   "imports": [
+    "BSDMordellDescentImage",
+    "BSDMordellDescentIndex"
+   ],
+   "file": "BSDMordellKummer.lean",
+   "sha256": "dd035c4dfa487cc25634a4031d5fb5c35fa09b2722b53e74c30195db6f6510c1"
+  },
+  {
    "name": "BSDMordellNegative37",
    "imports": [
     "BSDMordellPell111",
@@ -252,6 +277,22 @@
    ],
    "file": "BSDMordellNegative37.lean",
    "sha256": "58a6b0e6d99807d568c75d9e2a306b139cf5005b32bdf3cd3385e8eede4c777f"
+  },
+  {
+   "name": "BSDMordellOrder433",
+   "imports": [
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDMordellOrder433.lean",
+   "sha256": "18c68d214b5bd7e38924619d0a96c9ac6f7511a31a042b0621d98d5ef749eacc"
+  },
+  {
+   "name": "BSDMordellOrder877",
+   "imports": [
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDMordellOrder877.lean",
+   "sha256": "0432e4f9c6f3012c9cf1f483789280cf4637c0cd388419be5205f9ea6b54b99c"
   },
   {
    "name": "BSDMordellOrdinaryDescent",
@@ -311,6 +352,24 @@
    "sha256": "e83b6f1fff613bcd1b4015f18fc3eb0ef76a0cc9f9a8394ce78cfc2c2b8f6973"
   },
   {
+   "name": "BSDMordellRank433",
+   "imports": [
+    "BSDMordellRankWitness",
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDMordellRank433.lean",
+   "sha256": "fa5a4c071e1d4465d674f4768a41e66e394c9c704a0507a68b662839260adaf2"
+  },
+  {
+   "name": "BSDMordellRank877",
+   "imports": [
+    "BSDMordellRankWitness",
+    "BSDMordellCompanions"
+   ],
+   "file": "BSDMordellRank877.lean",
+   "sha256": "83cd56b3fd59095d0b27942fd9540995d02c446321a26485406c001b7582a80b"
+  },
+  {
    "name": "BSDMordellRankAndOrders",
    "imports": [
     "BSDMordellGoodPrimes",
@@ -318,6 +377,42 @@
    ],
    "file": "BSDMordellRankAndOrders.lean",
    "sha256": "c95afb3a8f63379be44313514c0d2837b9d1d7e79c3d92e2a215b633093335a9"
+  },
+  {
+   "name": "BSDMordellRankByCubes",
+   "imports": [
+    "BSDMordellSplitKummer",
+    "BSDMordellRankAndOrders"
+   ],
+   "file": "BSDMordellRankByCubes.lean",
+   "sha256": "fe04c7391c072db5d5885bd231002340c2fa9ca943a69d278489277c04bace08"
+  },
+  {
+   "name": "BSDMordellRankFamily",
+   "imports": [
+    "BSDMordellRankWitness"
+   ],
+   "file": "BSDMordellRankFamily.lean",
+   "sha256": "c8f15a86740cdb7d0ecff39670ba3fae6d3ed3fc79918f5d705ae15f3976e25c"
+  },
+  {
+   "name": "BSDMordellRankTwoTwists",
+   "imports": [
+    "BSDMordellRank433",
+    "BSDMordellOrder433",
+    "BSDMordellRank877",
+    "BSDMordellOrder877"
+   ],
+   "file": "BSDMordellRankTwoTwists.lean",
+   "sha256": "bb4f0b0387eb73b366475b47d32115687afa1e2441811c2c10ec7528daac9252"
+  },
+  {
+   "name": "BSDMordellRankWitness",
+   "imports": [
+    "BSDMordellKummer"
+   ],
+   "file": "BSDMordellRankWitness.lean",
+   "sha256": "6f6398339d5dd05224d9f8970ff03d5d07dd1fa357a24201805b83af05a822da"
   },
   {
    "name": "BSDMordellReal61",
@@ -354,6 +449,14 @@
    "sha256": "f797ad83e8a86c8969f6714e3b1dfc3d0a22ec89347d67f692d95f30b43854de"
   },
   {
+   "name": "BSDMordellSplitKummer",
+   "imports": [
+    "BSDMordellKummer"
+   ],
+   "file": "BSDMordellSplitKummer.lean",
+   "sha256": "d4f83da45decbfd0e6cacb83689bf27d676d83537e546c20708f83db01b2a10b"
+  },
+  {
    "name": "BSDMordellThreeChord",
    "imports": [
     "BSDMordellScaling"
@@ -375,7 +478,7 @@
     "BSDMordellCubicLift"
    ],
    "file": "BSDMordellTripling.lean",
-   "sha256": "14464a2eeaa0e13269b7b97be5a6d9e0f649ec2a00ae82fb947152a5c7303e0d"
+   "sha256": "200d2334986c977f35b7b65dc9d7eb7de24018a0ffebb08081cd651679614c7a"
   },
   {
    "name": "BSDMordellUnits61",
@@ -4537,7 +4640,43 @@
   "BSDMordellPositive61.algebraic_rank",
   "BSDMordellPositive61.ranks",
   "BSDMordellPositive61.partner_ranks",
-  "BSDMordellPositive61.prime_table"
+  "BSDMordellPositive61.prime_table",
+  "BSDMordellTripling.composite_all",
+  "BSDMordellDescentIndex.index_product",
+  "BSDMordellDescentIndex.kernel_card",
+  "BSDMordellDescentIndex.dual_kernel_card",
+  "BSDMordellDescentIndex.rank_formula",
+  "BSDMordellDescentImage.some_mem_iff",
+  "BSDMordellDescentImage.surjective_iff",
+  "BSDMordellKummer.value_one_iff",
+  "BSDMordellKummer.ordinate_add",
+  "BSDMordellKummer.class_add",
+  "BSDMordellKummer.kernel",
+  "BSDMordellKummer.rank_from_classes",
+  "BSDMordellKummer.finite_image",
+  "BSDMordellSplitKummer.value_one_iff",
+  "BSDMordellSplitKummer.kernel",
+  "BSDMordellRankByCubes.count_eq_index",
+  "BSDMordellRankByCubes.rank_formula",
+  "BSDMordellRankByCubes.rank_iff",
+  "BSDMordellRankByCubes.weakBSD_iff",
+  "BSDMordellRankByCubes.j_zero_iff",
+  "BSDMordellRankWitness.no_lift",
+  "BSDMordellRankWitness.rank_two_lower",
+  "BSDMordellRankWitness.integral_rank_two",
+  "BSDMordellRankFamily.rank_ge_two",
+  "BSDMordellRankFamily.escapes",
+  "BSDMordellRankFamily.distinct_models",
+  "BSDMordellOrder433.central_zero",
+  "BSDMordellOrder433.order_two",
+  "BSDMordellOrder877.central_zero",
+  "BSDMordellOrder877.order_two",
+  "BSDMordellRank433.rank_two",
+  "BSDMordellRank877.rank_two",
+  "BSDMordellRankTwoTwists.negative433",
+  "BSDMordellRankTwoTwists.positive877",
+  "BSDMordellRankTwoTwists.partner433",
+  "BSDMordellRankTwoTwists.partner877"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4552,6 +4691,9 @@
   "BSDMordellExceptionalCubes",
   "BSDMordellNegative37",
   "BSDMordellReal61",
-  "BSDMordellPositive61"
+  "BSDMordellPositive61",
+  "BSDMordellRankByCubes",
+  "BSDMordellRankFamily",
+  "BSDMordellRankTwoTwists"
  ]
 }

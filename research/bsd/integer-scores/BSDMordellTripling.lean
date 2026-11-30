@@ -78,39 +78,78 @@ private theorem generic {b x y : ℚ} (hb : b≠0) (p : (curve b).toAffine.Nonsi
   simp only [phi,dif_neg hx,dif_neg hX,Point.mk,Point.some.injEq]
   exact ⟨by norm_num; exact H.2.1,by norm_num; exact H.2.2⟩
 
-open Filter
+/-- A horizontal flex and the other rational flexes have order three. -/
+private theorem flex {b x y : ℚ} (p : (curve b).toAffine.Nonsingular x y)
+    (hy : y≠0) (hf : x=0 ∨ x^3+4*b=0) :
+    3 • (.some x y p : (curve b).toAffine.Point)=0 := by
+  let m := 3*x^2/(2*y)
+  have hn : y≠(curve b).toAffine.negY x y := by
+    simp [curve,Affine.negY]; intro h; exact hy (by linarith)
+  have hs : (curve b).toAffine.slope x x y y=m := by
+    rw [slope_of_Y_ne rfl hn]; dsimp [m]; simp [curve,Affine.negY]; ring
+  have hc : m^2=3*x := by
+    dsimp [m]; field_simp [hy]
+    have H := equation.mp p.1
+    rcases hf with h|h
+    · subst x; ring
+    · linear_combination -4*x*H - x*h
+  obtain ⟨q,hq⟩ := add_at p p (fun H ↦ hn H.2) hs
+  have e : (.some x y p : (curve b).toAffine.Point)+.some x y p= -(.some x y p) := by
+    rw [hq,Point.neg_some,Point.some.injEq,hc]
+    rw [show (curve b).toAffine.negY x y= -y by simp [curve,Affine.negY]]
+    constructor <;> ring
+  rw [show (3 • (.some x y p : (curve b).toAffine.Point))=.some x y p+(.some x y p+.some x y p) by abel,e,add_neg_cancel]
 
-/-- On an infinite rational point group the two cubic maps compose to tripling.
-The coordinate calculation holds off a finite set and both maps are additive. -/
+/-- The two rational three-isogenies compose to tripling, including on finite
+point groups and at every exceptional coordinate of the rational formulas. -/
+theorem composite_all {b : ℚ} (hb : b≠0) [(curve (-27*b)).IsElliptic]
+    (P : (curve b).toAffine.Point) : dualHom b hb (hom b hb P)=3 • P := by
+  let B := -27*b
+  let C := -27*B
+  have := elliptic (b:=C) (mul_ne_zero (by norm_num) (mul_ne_zero (by norm_num) hb))
+  cases P with
+  | zero => change dualHom b hb (hom b hb 0)=3 • (0:(curve b).toAffine.Point); rw [map_zero,map_zero,nsmul_zero]
+  | some x y p =>
+    have hp := equation.mp p.1
+    by_cases hx : x=0
+    · have hy : y≠0 := by rintro rfl; subst x; simp_all
+      rw [flex p hy (Or.inl hx)]
+      change dualHom b hb (phi b (.some x y p))=0
+      rw [phi,dif_pos hx,map_zero]
+    by_cases hy : y=0
+    · subst y
+      have h : x^3= -b := by linarith only [hp]
+      have hneg : -(.some x 0 p : (curve b).toAffine.Point)=.some x 0 p := by
+        rw [Point.neg_some,Point.some.injEq]; simp [curve,Affine.negY]
+      have tri : 3 • (.some x 0 p : (curve b).toAffine.Point)=.some x 0 p := by
+        calc _ = (Point.some x 0 p : (curve b).toAffine.Point)+(-(.some x 0 p)+.some x 0 p) := by rw [hneg]; abel
+             _ = _ := by simp
+      have XX : X b x= -3*x := by unfold X; field_simp [hx]; linear_combination 4*h
+      have x3 : -3*x≠0 := mul_ne_zero (by norm_num) hx
+      have XXX : X B (-3*x)=9*x := by
+        dsimp [X,B]; field_simp [x3,hx]; linear_combination -108*h
+      let e := tripleScale b hb
+      apply e.injective
+      rw [tri]
+      change e (e.symm (phi B (phi b (.some x 0 p))))=e (.some x 0 p)
+      obtain ⟨q,hq⟩ := scale_some (u:=(3:ℚ)) (b:=b) (c:=C) (by norm_num) (by dsimp [C,B]; ring) p
+      rw [e.apply_symm_apply,show e (.some x 0 p)=_ from hq]
+      simp only [phi,dif_neg hx,Point.mk,show X b x≠0 by rwa [XX],dite_false,Point.some.injEq]
+      constructor
+      · rw [XX,XXX]; ring
+      · simp [Y]
+    by_cases hX : X b x=0
+    · have hf : x^3+4*b=0 := (div_eq_zero_iff.mp hX).resolve_right (pow_ne_zero 2 hx)
+      rw [flex p hy (Or.inr hf)]
+      let e := tripleScale b hb
+      change e.symm (phi B (phi b (.some x y p)))=0
+      simp only [phi,dif_neg hx,Point.mk,dif_pos hX,map_zero]
+    · exact generic hb p hx hy hX
+
+/-- The infinite-group specialization used by the rank-zero criterion. -/
 theorem composite {b : ℚ} (hb : b≠0) [(curve (-27*b)).IsElliptic]
     [Infinite (curve b).toAffine.Point] (P : (curve b).toAffine.Point) :
-    dualHom b hb (hom b hb P)=3 • P := by
-  let E := (curve b).toAffine
-  have avoid (c : ℚ) : ∀ᶠ Q : E.Point in cofinite, Q.xRep 0≠c :=
-    (finite_preimage_xRep0 (W:=E) c).compl_mem_cofinite
-  have avoidCube (c : ℚ) : ∀ᶠ Q : E.Point in cofinite, (Q.xRep 0)^3≠c := by
-    by_cases h : ∃ t : ℚ, t^3=c
-    · obtain ⟨t,rfl⟩ := h
-      filter_upwards [avoid t] with Q hQ
-      exact fun he ↦ hQ ((Odd.strictMono_pow (by decide : Odd 3)).injective he)
-    · exact Eventually.of_forall fun Q he ↦ h ⟨_,he⟩
-  have good : ∀ᶠ Q : E.Point in cofinite, dualHom b hb (hom b hb Q)=3 • Q := by
-    filter_upwards [avoid 0,avoidCube (-b),avoidCube (-4*b)] with Q hx hy hX
-    cases Q with
-    | zero => change dualHom b hb (hom b hb 0)=3 • (0:E.Point); rw [map_zero,map_zero]; abel
-    | some x y p =>
-      change x≠0 at hx
-      change x^3≠ -b at hy
-      change x^3≠ -4*b at hX
-      have hp := equation.mp p.1
-      apply generic hb p hx
-      · rintro rfl; apply hy; linarith only [hp]
-      · exact div_ne_zero (fun h ↦ hX (by linarith only [h])) (pow_ne_zero _ hx)
-  have tr : Tendsto (fun Q : E.Point ↦ P+Q) cofinite cofinite := (Equiv.addLeft P).injective.tendsto_cofinite
-  obtain ⟨Q,hq,hpq⟩ := (good.and (tr.eventually good)).exists
-  change dualHom b hb (hom b hb (P+Q))=3 • (P+Q) at hpq
-  rw [map_add,map_add,show (3:ℕ) • (P+Q)=3 • P+3 • Q by abel,hq] at hpq
-  exact add_right_cancel hpq
+    dualHom b hb (hom b hb P)=3 • P := composite_all hb P
 
 /-- Trivial cubic descent on both sides of the rational three-isogeny forces rank zero. -/
 theorem rank_zero_of_cube_conditions {b : ℚ} (hb : b≠0)

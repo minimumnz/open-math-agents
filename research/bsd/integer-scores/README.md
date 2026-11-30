@@ -717,3 +717,48 @@ points and proves the rank statement used by the analytic result.
 [Split primes](BSDMordellPrimes183.lean) ·
 [Partner descent](BSDMordellImag183.lean) ·
 [Correction of the two ideal exponents](BSDMordellSplitDescent.lean)
+
+### Three-descent at every rational rank for j = 0
+
+For every rational $b≠0$, let $A(b)$ count the rational cube classes
+represented by points of $y^2=x^3+b$. The code constructs the homomorphism
+to cube classes and identifies its kernel with the image of the dual
+three-isogeny. In a nonsplit quadratic algebra the class is represented
+by $y+√b$. When $b=s^2$, the proof uses the rational class of $y+s$,
+with the exceptional value $(-2s)^{-1}$ at $y=-s$.
+The product $A(b)A(-27b)$ equals $3^r$ times a factor of three if
+$b$ or $-27b$ is a rational square, and times one otherwise. Here $r$
+is the rational rank. The proof includes finite point groups and the
+exceptional coordinates of both rational maps.
+[Rank and weak BSD criteria](BSDMordellRankByCubes.lean) ·
+[Quadratic cube classes](BSDMordellKummer.lean) ·
+[Split cube classes](BSDMordellSplitKummer.lean) ·
+[Index calculation](BSDMordellDescentIndex.lean)
+
+For an integral point, a lift through the dual map gives a rational
+root of the monic cubic $T^3-9xT^2-108b$. The rational root theorem
+makes a missing root modulo a single prime a certificate. For a pair
+of nonsplit curves, one such point on each side proves rational rank
+at least two. Writing $t=175k$, $D=t^2+27$ and $A=4t^2-36t-108$,
+the coefficients $B=(A^2-D^2)D^4$ give a family with both obstructions
+modulo seven. Every finite list of rational Mordell models misses a
+rational isomorphism class in this family. The theorem establishes
+the algebraic lower bound throughout the family.
+[Finite certificates](BSDMordellRankWitness.lean) ·
+[Family and distinct rational models](BSDMordellRankFamily.lean)
+
+### Weak BSD at rank two for the twists −433 and +877
+
+The curves $y^2=x^3-433^3$, $y^2=x^3+877^3$, and their partners with
+coefficients $1299^3$ and $(-2631)^3$ all have rational rank and
+central vanishing order two. The algebraic proof combines two nonliftable
+points with @rorcores’s upper bound for prime twists. PARI/GP supplied the
+candidate point coordinates. Lean verifies their equations and the finite
+obstructions. The analytic proof applies @rorcores’s exact cusp sum and
+second-derivative criterion with cutoff 2113 to each of the two signed twists.
+[Four weak BSD theorems](BSDMordellRankTwoTwists.lean) ·
+[Rank at −433](BSDMordellRank433.lean) ·
+[Central order at −433](BSDMordellOrder433.lean) ·
+[Rank at +877](BSDMordellRank877.lean) ·
+[Central order at +877](BSDMordellOrder877.lean) ·
+[Analytic criteria and rank bounds by @rorcores](https://github.com/rorcores/open-math-agents/blob/6ac2e64f507171e64b0b12fb1a7feadccc9898ae/special-cases/weakBSD_all.lean)
