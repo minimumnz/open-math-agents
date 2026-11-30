@@ -95,3 +95,10 @@ For both N = 41 and N = 65, the entire continuation of the Hasse–Weil L-functi
 
 
 The rational Mordell–Weil ranks of C₄₁ and C₆₅ are both exactly two. Each lower bound uses nine rational points with distinct pairs of square classes at the roots 0 and N. The 2-descent index is four times a power of two, so nine images force rank at least two. At 41 the elementary divisor bounds already give the matching upper bound. At 65 the signed quartics for the abscissa classes ±5 and ±13 fail modulo 16. Two further dual classes fail modulo 25. Together those bounds force the rank to be at most two. [Witness points and lower bounds](BSDRankTwoPoints.lean). [Exact ranks](BSDRankTwoDescent.lean).
+
+
+## Weak BSD for two rank-two isogeny classes
+
+For N = 41 and N = 65 the rational rank and the order at 1 of every admissible Hasse–Weil continuation are both exactly two. The kernel checks the literal models y² = x³ − 1681x and y² = x³ − 4225x. The existing two-isogeny theorem transfers weak BSD to the three marked partners at each parameter, for eight equations across two rational isogeny classes.
+
+The remaining analytic calculation after central vanishing is the second derivative of the completed L-function at 1. With κ = π/(N√8), it equals twice the real integral of θ(t) log²(t) over t > 1. This integral is positive. For the first Fourier coefficient, integration over t > 21 gives at least 9 exp(−21κ)/κ. For a negative coefficient at index m, the kernel is at most exp(−κm)/(κm)² since log²(t) ≤ t − 1. A rational computation bounds the total loss for m below 250 at N = 41 and below 210 at N = 65. A geometric majorant handles every remaining index and proves the strict inequality in both cases. [Exact weak BSD and six partner equations](BSDRankTwoModels.lean). [Mellin derivative](BSDSecondMellin.lean). [Kernel bounds](BSDSecondIntegral.lean). [Rational certificates](BSDSecondCertificate.lean).

@@ -101,7 +101,7 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
@@ -125,6 +125,7 @@ import BSDPrimeAbel
 import BSDInfinitePartners
 import BSDCentralVanishing
 import BSDRankTwoDescent
+import BSDRankTwoModels
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -249,5 +250,20 @@ import BSDRankTwoDescent
 #print axioms BSDRankTwoPoints.rank_lower_65
 #print axioms BSDRankTwoDescent.rank_41
 #print axioms BSDRankTwoDescent.rank_65
+#print axioms BSDSecondMellin.second
+#print axioms BSDSecondMellin.weakBSD_of_moment
+#print axioms BSDSecondCertificate.check41
+#print axioms BSDSecondCertificate.check65
+#print axioms BSDSecondCertificate.sum_loss_le
+#print axioms BSDSecondCertificate.negative_moment_bound
+#print axioms BSDSecondIntegral.log_sq_le
+#print axioms BSDSecondIntegral.upper
+#print axioms BSDSecondIntegral.lower
+#print axioms BSDSecondIntegral.series
+#print axioms BSDRankTwoModels.moment_positive
+#print axioms BSDRankTwoModels.weakBSD_C41
+#print axioms BSDRankTwoModels.weakBSD_C65
+#print axioms BSDRankTwoModels.rank_and_order
+#print axioms BSDRankTwoModels.partners
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

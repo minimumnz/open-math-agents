@@ -33,7 +33,7 @@ theorem gaussianCoeff_eq (n : ℕ) : gaussianCoeff n=OMACM.cmCoeff n := by
 def primeCharacter (p n : ℕ) : ℤ :=
   if n%p=0 then 0 else if n^(p/2)%p=1 then 1 else -1
 
-private theorem primeCharacter_eq {p : ℕ} (hp : p.Prime) (n : ℕ) :
+theorem primeCharacter_eq {p : ℕ} (hp : p.Prime) (n : ℕ) :
     letI : Fact p.Prime := ⟨hp⟩
     primeCharacter p n = legendreSym p n := by
   have : Fact p.Prime := ⟨hp⟩
@@ -131,14 +131,17 @@ def lowerWeight (p : ℕ) : ℚ := 1-9/(8*(p:ℚ))
 
 def upperWeight (p : ℕ) : ℚ := 10*p/(10*(p:ℚ)+11)
 
-private theorem bounds_weight {p : ℕ} (hp : p.Prime) :
+theorem scale_lower {p : ℕ} (hp : 0<p) : (11/10:ℝ)/p ≤ Real.pi/(p*Real.sqrt 8) := by
+  have hpos : (0:ℝ)<p := by exact_mod_cast hp
+  rw [div_le_div_iff₀ hpos (by positivity)]
+  have hh : (11/10:ℝ)*Real.sqrt 8 ≤ Real.pi := by linarith [OMARN.leadN_sqrt8_lt,Real.pi_gt_d2]
+  nlinarith [mul_le_mul_of_nonneg_right hh hpos.le]
+
+theorem bounds_weight {p : ℕ} (hp : 0<p) :
     (lowerWeight p:ℝ) ≤ Real.exp (-(Real.pi/(p*Real.sqrt 8))) ∧
     Real.exp (-(Real.pi/(p*Real.sqrt 8))) ≤ (upperWeight p:ℝ) ∧ (upperWeight p:ℝ)<1 := by
-  have hpos : (0:ℝ)<p := by exact_mod_cast hp.pos
-  have hl : (11/10:ℝ) / p ≤ Real.pi/(p*Real.sqrt 8) := by
-    rw [div_le_div_iff₀ hpos (by positivity)]
-    have hh : (11/10:ℝ)*Real.sqrt 8 ≤ Real.pi := by linarith [OMARN.leadN_sqrt8_lt,Real.pi_gt_d2]
-    nlinarith [mul_le_mul_of_nonneg_right hh hpos.le]
+  have hpos : (0:ℝ)<p := by exact_mod_cast hp
+  have hl := scale_lower hp
   have hu : Real.pi/(p*Real.sqrt 8) ≤ (9/8:ℝ)/p := by
     rw [div_le_div_iff₀ (by positivity) hpos]
     have hh : Real.pi ≤ (9/8:ℝ)*Real.sqrt 8 := by linarith [OMARN.leadN_sqrt8_gt,Real.pi_lt_d2]
@@ -172,7 +175,7 @@ theorem weakBSD_of_certificate {p : ℕ} (hp : p.Prime) (hr : p%8=3) (S M : ℕ)
   have hc (n : ℕ) : |twistCoeff p n| ≤ 3*n := by
     rw [twistCoeff_eq hp ho]
     exact_mod_cast OMARN.leadN_twCoeff_bound 1 (p:ℤ) hbase n
-  obtain ⟨hl,hu,h1⟩ := bounds_weight hp
+  obtain ⟨hl,hu,h1⟩ := bounds_weight hp.pos
   have H := lowerHorner_sound hc S (lowerWeight p) (upperWeight p) (x:=x)
     (Real.exp_pos _).le hl hu h1 0 M
   have hpos : 0 < ∑' j : ℕ, (twistCoeff p j:ℝ)/j*x^j := by
