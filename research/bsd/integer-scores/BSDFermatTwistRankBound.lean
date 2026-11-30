@@ -38,9 +38,8 @@ private theorem sign_unit (u : (S k)ˣ) (hu : u=1 ∨ u= -1) : unitMap k u=1 := 
   · have h := exponent (unitMap k (-1))
     rwa [←map_pow,show (-1:(S k)ˣ)^3= -1 by norm_num] at h
 
-theorem real_image (hp : 0<D k) (hb : ¬IsSquare (b k))
-    (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) :
-    Nat.card (BSDMordellKummer.hom hb).range ≤ 3 := by
+theorem real_unit_cover (hp : 0<D k) : ∃ g : BSDMordellKummer.C (b k),
+    ∀ u, unitMap k u=1 ∨ unitMap k u=g ∨ unitMap k u=g^2 := by
   classical
   have hcplx := Qsqrtd.nrComplexPlaces_eq_zero_of_pos (D k) hp
   have hreal := card_add_two_mul_card_eq_rank (K k)
@@ -50,7 +49,7 @@ theorem real_image (hp : 0<D k) (hb : ¬IsSquare (b k))
     omega
   let i : Fin (NumberField.Units.rank (K k)) := ⟨0,by omega⟩
   let g := unitMap k (NumberField.Units.fundSystem (K k) i)
-  apply le_trans (size_le k hb hc {1,g,g^2} (by simp) ?_) Finset.card_le_three
+  refine ⟨g,?_⟩
   intro u
   obtain ⟨⟨ζ,e⟩,he,_⟩ := NumberField.Units.exist_unique_eq_mul_prod (K k) u
   have hprod : (∏ j, NumberField.Units.fundSystem (K k) j ^ e j)=NumberField.Units.fundSystem (K k) i ^ e i :=
@@ -59,20 +58,28 @@ theorem real_image (hp : 0<D k) (hb : ¬IsSquare (b k))
   have hz := sign_unit k ζ.val (real_torsion (show 0<nrRealPlaces (K k) by omega) ζ)
   change u=ζ.val*∏ j, NumberField.Units.fundSystem (K k) j ^ e j at he
   rw [he,hprod,map_mul,hz,one_mul,map_zpow]
-  rcases powers g (exponent g) (e i) with h|h|h <;>
-    change g^(e i)∈_ <;> rw [h] <;> simp
+  exact powers g (exponent g) (e i)
+
+theorem real_image (hp : 0<D k) (hb : ¬IsSquare (b k))
+    (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) :
+    Nat.card (BSDMordellKummer.hom hb).range ≤ 3 := by
+  classical
+  obtain ⟨g,hg⟩ := real_unit_cover k hp
+  apply le_trans (size_le k hb hc {1,g,g^2} (by simp) ?_) Finset.card_le_three
+  intro u; rcases hg u with h|h|h <;> simp [h]
+
+theorem imaginary_units (hk : k≤ -2) (u : (S k)ˣ) : unitMap k u=1 := by
+  have h := (Units.isUnit_zOnePlusSqrtOverTwo_iff_of_le_neg_two hk _).mp (u.isUnit.map (basisEquiv k).toRingHom)
+  have h' : u=1 ∨ u= -1 := h.imp
+    (fun he ↦ Units.ext ((basisEquiv k).injective (by simpa using he)))
+    (fun he ↦ Units.ext ((basisEquiv k).injective (by simpa using he)))
+  exact sign_unit k u h'
 
 theorem imaginary_image (hk : k≤ -2) (hb : ¬IsSquare (b k))
     (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) :
     Nat.card (BSDMordellKummer.hom hb).range ≤ 1 := by
   classical
-  apply le_trans (size_le k hb hc {1} (by simp) ?_) (by simp)
-  intro u
-  have h := (Units.isUnit_zOnePlusSqrtOverTwo_iff_of_le_neg_two hk _).mp (u.isUnit.map (basisEquiv k).toRingHom)
-  have h' : u=1 ∨ u= -1 := h.imp
-    (fun he ↦ Units.ext ((basisEquiv k).injective (by simpa using he)))
-    (fun he ↦ Units.ext ((basisEquiv k).injective (by simpa using he)))
-  simp [sign_unit k u h']
+  exact le_trans (size_le k hb hc {1} (by simp) (by simp [imaginary_units k hk])) (by simp)
 
 def partner (k : ℤ) := -3*k-1
 

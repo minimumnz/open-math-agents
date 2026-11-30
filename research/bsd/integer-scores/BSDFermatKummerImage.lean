@@ -8,7 +8,7 @@ noncomputable section
 
 def b (k : ℤ) : ℚ := 16*(D k:ℚ)^3
 
-private def transport (k : ℤ) [Fact (Squarefree (D k))] [Fact (D k≠1)] :
+def transport (k : ℤ) [Fact (Squarefree (D k))] [Fact (D k≠1)] :
     BSDMordellHalfOrder.K k →+* BSDMordellKummer.K (b k) where
   toFun z := ⟨z.re,z.im/(4*(D k:ℚ))⟩
   map_zero' := by ext <;> simp

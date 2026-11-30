@@ -4635,7 +4635,7 @@
    "imports": [
     "BSDMordellHalfOrder"
    ],
-   "sha256": "1a910d16f71b6c128e87ae8fb4fbc2b142ebd3cf1ba5f5dd2c816ad078b241bd"
+   "sha256": "7414d7aca393c37aedff725af8c1ad0fe65669623f249d7ffe57221e1751f787"
   },
   {
    "name": "BSDFermatKummerImage",
@@ -4644,7 +4644,7 @@
     "BSDFermatIntegralDescent",
     "BSDMordellRankWitness"
    ],
-   "sha256": "b6726433d76ed6ac8f3763e474b8c1e0ecb6f712bdf071726f66974a4e61db56"
+   "sha256": "79b674013f537548fd6f62ba5bbb2cda7987287ca5a557eb2e36951fdf2aeb00"
   },
   {
    "name": "BSDFermatTwistRankBound",
@@ -4652,7 +4652,7 @@
    "imports": [
     "BSDFermatKummerImage"
    ],
-   "sha256": "78257b115a4e2a87fd4d5169289f103b97c6d29a46b46457315e057699696d47"
+   "sha256": "906bb95193a5116696f4335c22f97fd3ffef48ddb84eee5a153f7524cda6086b"
   },
   {
    "name": "BSDFermatTwistCriterion",
@@ -4681,6 +4681,93 @@
     "BSDMordellCompanions"
    ],
    "sha256": "f4fb9f8756e65888a6cca5aca34baf7a517d468c7da6bd8486fa0a6eed9d414f"
+  },
+  {
+   "name": "BSDCubicIdealClasses",
+   "file": "BSDCubicIdealClasses.lean",
+   "imports": [
+    "BSDMordellCubicIdeals"
+   ],
+   "sha256": "9e3a737059e28f8c31d1bdd0be0ebc9f483230d1c2ab11019a89c3051da8d435"
+  },
+  {
+   "name": "BSDFermatClassMap",
+   "file": "BSDFermatClassMap.lean",
+   "imports": [
+    "BSDCubicIdealClasses",
+    "BSDFermatKummerImage"
+   ],
+   "sha256": "81c90bf546dccc37236435f200628b163c0eb6f12df91e1403375ac71b24dcf8"
+  },
+  {
+   "name": "BSDFermatVirtualUnits",
+   "file": "BSDFermatVirtualUnits.lean",
+   "imports": [
+    "BSDFermatClassMap",
+    "BSDFermatTwistRankBound"
+   ],
+   "sha256": "e6e05e09cadc69340386aa86e97132b8735667f6db9832483957e101268c2fa6"
+  },
+  {
+   "name": "BSDFermatClassRank",
+   "file": "BSDFermatClassRank.lean",
+   "imports": [
+    "BSDFermatVirtualUnits"
+   ],
+   "sha256": "6eab690e3d48c3a8f5ab987445c173c2ab869a48d6af85eba84e748aed07d7a3"
+  },
+  {
+   "name": "BSDFermatClassMinus31",
+   "file": "BSDFermatClassMinus31.lean",
+   "imports": [
+    "BSDFermatClassRank",
+    "BSDMordellDescentClasses"
+   ],
+   "sha256": "2f90770015e5274a1c6096f29942aa774772c6356c9cf8c734ccdfd387dcecf5"
+  },
+  {
+   "name": "BSDFermatMinus31Symbols",
+   "file": "BSDFermatMinus31Symbols.lean",
+   "imports": [],
+   "sha256": "58acd3d7ab087cfba1f03e7b898e76f2e8abf2bf29ec7a41f2485d29cb0bb498"
+  },
+  {
+   "name": "BSDFermatMinus31Moment",
+   "file": "BSDFermatMinus31Moment.lean",
+   "imports": [
+    "BSDFermatTwistParity",
+    "BSDWeightedMellinBounds"
+   ],
+   "sha256": "3c6557377a2d3ecf91c3475dcb6997c5f77d3a2490aea81ca17462ec95ca5867"
+  },
+  {
+   "name": "BSDFermatMinus31Order",
+   "file": "BSDFermatMinus31Order.lean",
+   "imports": [
+    "BSDFermatClassMinus31",
+    "BSDFermatMinus31Moment",
+    "BSDFermatMinus31Symbols",
+    "BSDFirstMellinMoment"
+   ],
+   "sha256": "1f011f9ce7a9db5f90448ee94c0b1a65e44be6b6326cb5de6bad593eddb892ba"
+  },
+  {
+   "name": "BSDFermatThirdPeriods",
+   "file": "BSDFermatThirdPeriods.lean",
+   "imports": [
+    "BSDFermatTwistTheta",
+    "BSDFermatCubicCentral"
+   ],
+   "sha256": "17ad62af7ec962443b737040e05232418f885267d2ec33e397be0b3ff36634b2"
+  },
+  {
+   "name": "BSDFermatMinus31BSD",
+   "file": "BSDFermatMinus31BSD.lean",
+   "imports": [
+    "BSDFermatThirdPeriods",
+    "BSDFermatMinus31Order"
+   ],
+   "sha256": "5def0257bc54d131f86691c74bb731ace7f914e7bc104022fb3fe9a26aa20ef1"
   }
  ],
  "audit": [
@@ -5029,7 +5116,57 @@
   "BSDFermatTwistRanks.imaginary_class_number",
   "BSDFermatTwistRanks.rank_one",
   "BSDFermatTwistBSD.twist_five",
-  "BSDFermatTwistBSD.partner"
+  "BSDFermatTwistBSD.partner",
+  "BSDCubicIdealClasses.Representative.ne_zero",
+  "BSDCubicIdealClasses.surjective",
+  "BSDCubicIdealClasses.class_rep",
+  "BSDCubicIdealClasses.same_class",
+  "BSDCubicIdealClasses.class_identity",
+  "BSDCubicIdealClasses.class_product",
+  "BSDCubicIdealClasses.class_iff",
+  "BSDFermatClassMap.quotient_relation",
+  "BSDFermatClassMap.reduced_eq_iff",
+  "BSDFermatClassMap.raw_one",
+  "BSDFermatClassMap.raw_mul",
+  "BSDFermatClassMap.injective",
+  "BSDFermatClassMap.factor_point",
+  "BSDFermatVirtualUnits.raw_mem",
+  "BSDFermatVirtualUnits.units_le",
+  "BSDFermatVirtualUnits.class_eq",
+  "BSDFermatVirtualUnits.raw_class",
+  "BSDFermatVirtualUnits.onto",
+  "BSDFermatVirtualUnits.kernel",
+  "BSDFermatVirtualUnits.cardinality",
+  "BSDFermatVirtualUnits.points_le",
+  "BSDFermatVirtualUnits.point_count_dvd",
+  "BSDFermatVirtualUnits.real_unit_dvd",
+  "BSDFermatVirtualUnits.imaginary_unit_count",
+  "BSDFermatClassRank.rank_dvd",
+  "BSDFermatClassRank.rank_dvd_class_numbers",
+  "BSDFermatClassRank.rank_bound",
+  "BSDFermatClassRank.class_number_bound",
+  "BSDFermatClassMinus31.real_class_number",
+  "BSDFermatClassMinus31.imaginary_class_number",
+  "BSDFermatClassMinus31.rank_two",
+  "BSDFermatClassMinus31.partner_rank_two",
+  "BSDFermatMinus31Symbols.twisted_cusp_sum",
+  "BSDFermatMinus31Moment.positive",
+  "BSDFermatMinus31Order.signed_model",
+  "BSDFermatMinus31Order.order_zero_or_two",
+  "BSDFermatMinus31Order.weakBSD_iff_central_zero",
+  "BSDFermatMinus31Order.weakBSD_of_period_formula",
+  "BSDFermatThirdPeriods.bound",
+  "BSDFermatThirdPeriods.scale_eq",
+  "BSDFermatThirdPeriods.inversion",
+  "BSDFermatThirdPeriods.cube",
+  "BSDFermatThirdPeriods.run_good",
+  "BSDFermatMinus31BSD.period_sum",
+  "BSDFermatMinus31BSD.omega_zero",
+  "BSDFermatMinus31BSD.twist",
+  "BSDFermatMinus31BSD.partner",
+  "BSDFermatIntegralDescent.ideal_representative",
+  "BSDFermatTwistRankBound.real_unit_cover",
+  "BSDFermatTwistRankBound.imaginary_units"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -5051,6 +5188,7 @@
   "BSDFermatCubicBSD",
   "BSDMordellFiniteMoments",
   "BSDEisensteinValueCertificate",
-  "BSDFermatTwistBSD"
+  "BSDFermatTwistBSD",
+  "BSDFermatMinus31BSD"
  ]
 }

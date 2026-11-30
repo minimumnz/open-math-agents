@@ -846,3 +846,37 @@ noncube descent class together with one successful finite first-derivative
 test. [Integral three-descent](BSDFermatIntegralDescent.lean) ·
 [Class-number bound](BSDFermatTwistRankBound.lean) ·
 [One-sided inequality and equality criterion](BSDFermatTwistCriterion.lean)
+
+### The Fermat twist by −31 has rational and analytic rank two
+
+For $y^2=x^3-476656$ and its rational three-isogenous partner
+$y^2=x^3+12869712$, the rational rank and the central order of the
+Hasse–Weil L-function both equal two. The proof of the upper bound applies to
+all squarefree $D\ne1$ congruent to 1 modulo 4 and prime to 6, including
+negative $D$. If $r$ is the rational rank of $y^2=x^3+16D^3$, then
+$3^r$ divides $3\,|\mathrm{Cl}(\mathbb Q(\sqrt D))[3]|\,|\mathrm{Cl}(\mathbb Q(\sqrt{-3D}))[3]|$.
+The proof sends each three-descent class to an ideal class killed by three.
+On the group of virtual units this map is surjective, and its kernel is the
+image of the integral units. The two class numbers at $D=-31$ are 3 and 1.
+The point $(80,188)$ on the first curve and $(-212,1828)$ on the partner
+survive descent modulo 7 and 5, respectively. Together these certificates give the matching lower bound.
+[Exact rank](BSDFermatClassMinus31.lean) · [Family bound](BSDFermatClassRank.lean) ·
+[Unit and ideal-class sequence](BSDFermatVirtualUnits.lean) ·
+[Ideal representatives](BSDCubicIdealClasses.lean)
+
+On the analytic side, translation by $1/3$ multiplies the base Fourier primitive
+by a cube root of unity, and Fricke inversion sends a normalized cusp value
+$z$ to $1-z$. Explicit words in these transformations reach all $a/31$.
+The character-weighted sums of the three integer coordinates vanish exactly.
+Birch's finite character identity then gives central vanishing for the actual
+Hasse–Weil coefficients. The functional equation has sign $+1$. An exact bound
+on the first 128 Fourier terms, with an explicit geometric tail, proves
+positivity of the second logarithmic moment and gives the upper bound of two
+on the central order. A separate level-27 modular-symbol certificate proves
+cancellation for any invariant cusp primitive. The analytic inputs build on
+@rorcores's Eisenstein theta and cusp-limit theorems and the shared Mellin
+estimates. The descent uses the quadratic-field and binary-quadratic-form
+libraries in the manifest.
+[Weak BSD for both curves](BSDFermatMinus31BSD.lean) ·
+[Cusp transformations](BSDFermatThirdPeriods.lean) · [Positive second moment](BSDFermatMinus31Moment.lean) ·
+[Central order](BSDFermatMinus31Order.lean) · [Modular-symbol certificate](BSDFermatMinus31Symbols.lean)

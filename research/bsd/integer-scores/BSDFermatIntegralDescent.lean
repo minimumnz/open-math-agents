@@ -75,11 +75,11 @@ private theorem mapped (n t : ℤ) :
   ext <;> simp [QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,pow_succ] <;>
     first | linear_combination ((D k:ℚ)*(t:ℚ)^3/2)*er | linear_combination ((D k:ℚ)*(t:ℚ)^3/2)*ei
 
-/-- Every Kummer class on y² = x³ + 16D³ comes from an integral unit when the
-class number of Q(√D) is prime to three, for squarefree D ≡ 1 modulo four. -/
-theorem unit_class (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) {x y : ℚ}
-    (pt : y^2=x^3+16*(D k:ℚ)^3) :
-    ∃ (u : (S k)ˣ) (v : K k), (⟨y,4*(D k:ℚ)⟩ : K k) = ((u:S k):K k)*v^3 := by
+/-- After multiplication by a field cube the Kummer element is integral and
+generates an ideal whose prime exponents are all multiples of three. -/
+theorem ideal_representative {x y : ℚ} (pt : y^2=x^3+16*(D k:ℚ)^3) :
+    ∃ (z : S k) (I : Ideal (S k)) (r : K k), z≠0 ∧ I^3=Ideal.span {z} ∧
+      (⟨y,4*(D k:ℚ)⟩ : K k)=(z:K k)*r^3 := by
   let X := x/4
   let Y := (y-4*(D k:ℚ))/8
   have hd : (D k:ℚ)=1+4*(k:ℚ) := by simp [D]
@@ -115,17 +115,26 @@ theorem unit_class (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) {x y : �
   have hcop : IsCoprime Y.num (t:ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr cop
   obtain ⟨J,hJ⟩ := BSDMordellConjugateFactors.span_cube_of_fixed (conj k) nz hn
     (fun _ p a b ↦ stable_at_rad k (common k hcop p a b))
-  obtain ⟨u,v,he⟩ := unit_times_cube hc hJ
   let r : K k := ⟨2/(t:ℚ),0⟩
-  refine ⟨u,r*(v:K k),?_⟩
+  refine ⟨z,J,r,nz,hJ,?_⟩
   have m := mapped k Y.num t
   change (z:K k)=_ at m
-  rw [he] at m
-  change ((u:S k):K k)*(v:K k)^3=_ at m
-  rw [mul_pow,mul_left_comm (a:=((u:S k):K k)),m]
+  rw [m,mul_comm _ (r^3)]
   ext <;> simp [r,QuadraticAlgebra.re_mul,QuadraticAlgebra.im_mul,pow_succ] <;>
     change (y-4*(D k:ℚ))/8*(t:ℚ)^3=(Y.num:ℚ) at ey <;>
     push_cast <;> field_simp at ey ⊢ <;> linarith
+
+/-- Every Kummer class on y² = x³ + 16D³ comes from an integral unit when the
+class number of Q(√D) is prime to three, for squarefree D ≡ 1 modulo four. -/
+theorem unit_class (hc : Nat.Coprime 3 (NumberField.classNumber (K k))) {x y : ℚ}
+    (pt : y^2=x^3+16*(D k:ℚ)^3) :
+    ∃ (u : (S k)ˣ) (v : K k), (⟨y,4*(D k:ℚ)⟩ : K k) = ((u:S k):K k)*v^3 := by
+  obtain ⟨z,I,r,_,hI,he⟩ := ideal_representative k pt
+  obtain ⟨u,v,hv⟩ := unit_times_cube hc hI
+  refine ⟨u,(v:K k)*r,?_⟩
+  rw [he,hv]
+  push_cast
+  ring
 
 end
 end BSDFermatIntegralDescent
