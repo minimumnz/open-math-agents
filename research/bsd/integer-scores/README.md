@@ -928,3 +928,19 @@ For each equation $y^2=x^3+b$ in the table, Lean proves rational rank one, exist
 | $17$ | $78{,}608$ | $(17,289)$ | 11 | $-2{,}122{,}416$ |
 
 In both cases a check modulo seven rules out rational two-torsion. The displayed points give the lower rank bounds. Quadratic class-number calculations in three-isogeny descent give the matching upper bounds. On the analytic side the functional equation gives the central zero. A lower bound for the first logarithmic moment proves that the derivative is nonzero. The two certificates use cutoffs 96 and 128 respectively, with explicit bounds on the infinite tails. [Rank proofs](BSDFermatOddRanks.lean) · [First moment bound](BSDFermatFirstMomentBound.lean) · [Analytic certificates](BSDFermatOddMoments.lean)
+
+### A local rank bound for every odd squarefree Fermat twist
+
+Let $D$ be any odd squarefree integer and let $E_D$ be $y^2=x^3+16D^3$. If $r$ is its rational rank and $c_p$ is the number of cube roots of $2$ modulo $p$, then
+$$2^r \;\le\; \prod_{p\mid |D|}(1+c_p).$$
+Each factor is computed by finite enumeration. The same upper bound holds for the rational three-isogenous partner. Taking $D=-35$ gives two choices at 5 and one at 7, hence $r\le1$. Taking $D=253$ gives two choices at 11 and two at 23, hence $r\le2$. [Local rank bound](BSDFermatLocalRankBound.lean) · [Three-isogeny rank equality](BSDMordellThreeIsogeny.lean)
+
+For a rational point with $x=m/n^2$, write $g=\gcd(m,D)$ and remove the factor $g$ from $m+2Dn^2\sqrt[3]2$. The resulting linear element is primitive at every odd prime. Its norm determines which prime ideals have odd valuation. At each prime dividing $g$ the residue of $\sqrt[3]2$ specifies one cube root of two. Two points with identical labels differ by twice a rational point. This comparison uses the cubic group law, class number one and the unit congruence modulo four. [Ideal valuations](BSDPureCubicIdealParity.lean) · [Local labels](BSDFermatDescentLabels.lean) · [Comparison modulo doubles](BSDFermatIdealKummer.lean)
+
+The local bound also gives exact rank tests. If the product is less than $2^{r+1}$, rank $r$ is equivalent to the existence of $2^r$ pairwise distinct classes modulo doubling. For normalized odd-sign twists prime to 6 with product at most two, weak BSD is equivalent to a rational point that fails the halving test together with a finite quadrature certificate for the first derivative. For even sign with product below eight and vanishing central symbol, four separated classes and a finite second-derivative certificate characterize weak BSD. [Odd-sign criterion](BSDFermatLocalRankOne.lean) · [All-rank arithmetic and rank-two analytic criteria](BSDFermatLocalRankCertificates.lean)
+
+### Nine more rank-one pairs
+
+For $D=-23,29,-35,41,-47,53,65,77,-95$, both $E_D$ and $y^2=x^3-432D^3$ satisfy weak BSD at rank one. The finite certificates verify the rational point, separation modulo doubling, local upper rank bound and strict positivity of the first logarithmic moment. The point for $D=-95$ lies on the three-isogenous partner. The table in the Lean file gives each point, its two modular tests and both analytic cutoffs. [Eighteen models and certificate data](BSDFermatLocalExamples.lean) · [Certificate soundness](BSDFermatRankOneCertificate.lean)
+
+For $t\ge1$ the bound $\log t\le49/40+(t-1)/8$ follows from the tangent at eight. Integrating the tangent bounds the losses from negative Fourier terms. Positive terms use the dyadic lower bound on the logarithm. The nine proofs use Fourier cutoffs from 64 to 336 and a geometric majorant beyond each cutoff. [First-derivative estimate](BSDFermatLogTangent.lean)

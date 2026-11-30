@@ -9,7 +9,7 @@ noncomputable section
 
 def residue (p : ℕ) (m s : ℤ) : ZMod p := if p=2 then 0 else -(m:ZMod p)*(s:ZMod p)⁻¹
 
-private theorem classify {p : ℕ} (hp : p.Prime) {m s : ℤ} {P : Ideal R}
+theorem classify {p : ℕ} (hp : p.Prime) {m s : ℤ} {P : Ideal R}
     (hP : P.IsMaximal) (hchar : (p:R)∈P) (hz : element m s 0∈P)
     (primitive : p≠2 → (m:ZMod p)≠0 ∨ (s:ZMod p)≠0) :
     P.absNorm=p ∧ ∀ a b c : ℤ, element a b c∈P ↔
@@ -52,24 +52,26 @@ private theorem classify {p : ℕ} (hp : p.Prime) {m s : ℤ} {P : Ideal R}
   · intro a b c
     rw [←Ideal.Quotient.eq_zero_iff_mem,eval,map_eq_zero]
 
+theorem describe {m s : ℤ} (primitive : ∀ p : ℕ, p.Prime → p≠2 →
+    (m:ZMod p)≠0 ∨ (s:ZMod p)≠0) {P : Ideal R}
+    (h : Prime P) (hd : P∣Ideal.span {element m s 0}) :
+    P.absNorm.Prime ∧ ∀ a b c : ℤ, element a b c∈P ↔
+      (a:ZMod P.absNorm)+b*residue P.absNorm m s+c*(residue P.absNorm m s)^2=0 := by
+  have hm := (Ideal.isPrime_of_prime h).isMaximal h.ne_zero
+  obtain ⟨p,e,_,hc,hp,_⟩ := Ideal.exists_prime_and_absNorm_eq_pow P
+  obtain ⟨he,H⟩ := classify hp hm hc ((Ideal.span_singleton_le_iff_mem _).mp (Ideal.dvd_iff_le.mp hd)) (primitive p hp)
+  rw [he]; exact ⟨hp,H⟩
+
 theorem ideal_square {m s : ℤ} {n : ℕ} (hn : (Ideal.span {element m s 0}).absNorm=n^2)
     (hz : element m s 0≠0)
     (primitive : ∀ p : ℕ, p.Prime → p≠2 → (m:ZMod p)≠0 ∨ (s:ZMod p)≠0) :
     ∃ J : Ideal R, J^2=Ideal.span {element m s 0} := by
-  let I := Ideal.span {element m s 0}
-  have desc {P : Ideal R} (h : Prime P) (hd : P∣I) :
-      P.absNorm.Prime ∧ ∀ a b c : ℤ, element a b c∈P ↔
-        (a:ZMod P.absNorm)+b*residue P.absNorm m s+c*(residue P.absNorm m s)^2=0 := by
-    have hm := (Ideal.isPrime_of_prime h).isMaximal h.ne_zero
-    obtain ⟨p,e,_,hc,hp,_⟩ := Ideal.exists_prime_and_absNorm_eq_pow P
-    obtain ⟨he,H⟩ := classify hp hm hc ((Ideal.span_singleton_le_iff_mem _).mp (Ideal.dvd_iff_le.mp hd)) (primitive p hp)
-    rw [he]; exact ⟨hp,H⟩
   apply BSDPureCubicIdealSquare.square (by intro hh; apply hz; have h := Ideal.subset_span (show element m s 0∈({element m s 0}:Set R) from Set.mem_singleton _); rw [hh] at h; exact h) hn
-  · exact fun P h hd ↦ (desc h hd).1
+  · exact fun P h hd ↦ (describe primitive h hd).1
   · intro P Q h hd h' hd' eqn
     ext z
     obtain ⟨a,b,c,rfl⟩ := coordinates z
-    rw [(desc h hd).2,(desc h' hd').2,eqn]
+    rw [(describe primitive h hd).2,(describe primitive h' hd').2,eqn]
 
 end
 end BSDPureCubicResidues

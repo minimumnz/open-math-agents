@@ -6,7 +6,7 @@ open BSDWeightedMellinBounds BSDSecondCertificate BSDFermatTwistTheta BSDFermatT
 open MeasureTheory Set
 noncomputable section
 
-private def W : Weight where
+def W : Weight where
   val := fun t ↦ max 0 (Real.log t)
   measurable := by fun_prop
   nonneg := fun _ ↦ le_max_left _ _
@@ -14,7 +14,7 @@ private def W : Weight where
 
 def dyadic {S : Type*} [Field S] (q : S) := (2/3:S)*(q^2+q^4+q^8+q^16)
 
-private theorem low {k : ℝ} (hk : 0<k) : dyadic (Real.exp (-k))/k≤J W k := by
+theorem low {k : ℝ} (hk : 0<k) : dyadic (Real.exp (-k))/k≤J W k := by
   let s : Finset (ℕ × ℝ) := {(2,2/3),(4,2/3),(8,2/3),(16,2/3)}
   have h := steps W hk s (by simp [s]) (by
     intro t ht
@@ -30,7 +30,7 @@ private theorem low {k : ℝ} (hk : 0<k) : dyadic (Real.exp (-k))/k≤J W k := b
     split_ifs <;> try norm_num <;> first | linarith [h4 (by linarith)] | linarith [h3 (by linarith)] | linarith [h2 (by linarith)] | linarith [h1 (by linarith)])
   simpa [s,dyadic,Finset.sum_insert,mul_add,add_assoc] using h
 
-private theorem J_eq (k : ℝ) : J W k=BSDMordellPrior.OMARN.leadN_I k := by
+theorem J_eq (k : ℝ) : J W k=BSDMordellPrior.OMARN.leadN_I k := by
   apply setIntegral_congr_fun measurableSet_Ioi
   intro t ht
   change _*max 0 (Real.log t)=_*Real.log t

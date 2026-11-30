@@ -10,7 +10,7 @@ private def box := (Finset.Icc (-24:ℤ) 24) ×ˢ (Finset.Icc (-24:ℤ) 24)
 def fast (d n : ℕ) : ℤ := jacobiSym n d * ∑ w ∈ box.filter (fun z ↦ z.1%3=1 ∧ z.2%3=0),
   if w.1^2-w.1*w.2+w.2^2=(n:ℤ) then w.1 else 0
 
-private theorem small_coeff (d : ℕ) {n : ℕ} (hn : n<384) : c d n=fast d n := by
+theorem small_coeff (d : ℕ) {n : ℕ} (hn : n<384) : c d n=fast d n := by
   have hs : ∀ a b : ℤ, a^2-a*b+b^2=n → -24≤a ∧ a≤24 := by
     intro a b hab
     have hh : (n:ℤ)<384 := by exact_mod_cast hn
