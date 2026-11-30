@@ -72,9 +72,12 @@ theorem certified_central_optimum {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     central_second_derivative (by norm_num) hv (edge _ half) (curve _ half) ne⟩
   rwa [show (0.51:ℝ)=1-0.49 by norm_num]
 
-theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
+def outerTest (l u v w : ℝ) : Prop :=
+  2*log 2+2*binEntropy u+tangentBound gammaLo u l v+tangentBound gammaLo (1-l) (1-u) w < cutoff
+
+theorem variational_conclusion_of_mesh {mesh : Mesh}
+    (fullChecks : mesh.All outerTest 0.001 0.49) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     ∃ v, VariationalConclusion γ v := by
-  obtain ⟨p,_,fullChecks⟩ := h.partitions
   have floor := (firstScore_le_peak gammaHi (-0.4451833)).trans (firstPeak_strictAnti.antitone mem.2)
   have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
   obtain ⟨v,hv,central,hessian⟩ := certified_central_optimum mem
@@ -84,7 +87,7 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
   have first (w : ℝ) : firstScore γ w=firstPeak γ ↔ w=v :=
     ⟨unique.2 w,fun e => e ▸ hv⟩
   have outer (b : ℝ) (hb : b∈Icc 0.001 0.49) (x y : ℝ) : score γ b x y < cutoff := by
-    obtain ⟨l,u,s,r,hl,lb,bu,hu,box⟩ := p.full.cover fullChecks hb
+    obtain ⟨l,u,s,r,hl,lb,bu,hu,box⟩ := mesh.cover fullChecks hb
     exact (certified_box_bound (lt_of_lt_of_le (by norm_num) hl) lb bu (hu.trans (by norm_num)) mem.1 s r x y).trans_lt box
   have middle (b : ℝ) (hb : b∈Icc 0.001 0.999) (x y : ℝ) :
       score γ b x y ≤ 4*firstPeak γ ∧
@@ -102,6 +105,11 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
     rw [center_score,hv]; ring
   · rintro _ ⟨b,hb,x,y,rfl⟩; exact (middle b hb x y).1
   · exact hessian
+
+theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
+    ∃ v, VariationalConclusion γ v := by
+  obtain ⟨p,_,fullChecks⟩ := h.partitions
+  exact variational_conclusion_of_mesh (mesh := p.full) fullChecks mem
 
 theorem VariationalConclusion.suprema {γ v : ℝ} (h : VariationalConclusion γ v) :
     sSup (scoreValues γ 0 0.001)=2*firstPeak γ ∧

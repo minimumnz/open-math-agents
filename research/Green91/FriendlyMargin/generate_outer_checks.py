@@ -45,6 +45,35 @@ def declaration(i, row):
             f"#print axioms leaf_{i:03d}\n")
 
 
+def assembly(tree, group_count):
+    lines = [*(f"import OuterGroup{i:03d}" for i in range(group_count)),
+             "import MeshAssembly", "namespace FriendlyGaussian", "open Real Set"]
+    indices = iter(range(440))
+
+    def visit(node, lower, upper, number):
+        name = f"range_{number}"
+        if "box" in node:
+            i = next(indices)
+            a, b = (node["box"][k] for k in ("a", "b"))
+            proof = (f"checkedBoxAt {a} {b} (by decide +kernel) "
+                     f"(by decide +kernel) Box.leaf_{i:03d}")
+        else:
+            mid = (lower + upper) / 2
+            left = visit(node["split"]["left"], lower, mid, 2*number)
+            right = visit(node["split"]["right"], mid, upper, 2*number+1)
+            proof = f"checkedSplit (m := {frac(mid)}) (by decide +kernel) {left} {right}"
+        lines.append(f"private theorem {name} : CheckedRange {frac(lower)} {frac(upper)} :=\n  {proof}")
+        return name
+
+    root = visit(tree, Fraction(1, 1000), Fraction(49, 100), 1)
+    lines += ["theorem checked_assumption_1_5 :",
+              "    ∃ c, firstPeak c=0 ∧ (∀ η, firstPeak η=0 → η=c) ∧",
+              "      ∀ γ∈Icc (c-10^(-25:ℤ)) (c+10^(-25:ℤ)), ∃ v, VariationalConclusion γ v :=",
+              f"  conclusion_of_checked_range {root}",
+              "#print axioms checked_assumption_1_5", "end FriendlyGaussian"]
+    (DEST / "CheckedAssumption.lean").write_text("\n\n".join(lines) + "\n")
+
+
 def generate():
     tree = json.loads((ROOT / "partitions.json").read_text())["full"]
     rows = list(leaves(tree, Fraction(1, 1000), Fraction(49, 100)))
@@ -55,8 +84,11 @@ def generate():
         body = "\n".join(declaration(i, rows[i])
                          for i in range(start, min(start + GROUP_SIZE, len(rows))))
         (DEST / f"OuterGroup{start // GROUP_SIZE:03d}.lean").write_text(
-            "import ReplayLeaf\nnamespace FriendlyGaussian.Box\n\n" + body +
+            "import ReplayLeaf\nset_option maxHeartbeats 8000000\nnamespace FriendlyGaussian.Box\n\n" + body +
             "\nend FriendlyGaussian.Box\n")
+
+
+    assembly(tree, (len(rows) + GROUP_SIZE - 1) // GROUP_SIZE)
 
 
 if __name__ == "__main__":
