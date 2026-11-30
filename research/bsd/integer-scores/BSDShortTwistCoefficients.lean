@@ -34,7 +34,7 @@ private theorem twist_sum (p : ℕ) [Fact p.Prime] (a b d : ZMod p) (hd : d≠0)
   change χ ((d*i)^3+d^2*a*(d*i)+d^3*b)=χ d*χ (i^3+a*i+b)
   rw [show (d*i)^3+d^2*a*(d*i)+d^3*b=d^2*d*(i^3+a*i+b) by ring,map_mul,map_mul,quadraticChar_sq_one' hd,one_mul]
 
-private theorem prime_data (A B : ℤ) [(short A B).IsElliptic] (p : ℕ) [Fact p.Prime]
+theorem prime_data (A B : ℤ) [(short A B).IsElliptic] (p : ℕ) [Fact p.Prime]
     (hp : p≠2) (good : (delta A B:ZMod p)≠0) :
     (short A B).LFunction p= -(∑ x : ZMod p, quadraticChar (ZMod p) (x^3+A*x+B)) ∧
     ∀ k, (short A B).LFunction (p^(k+2))=(short A B).LFunction p*(short A B).LFunction (p^(k+1))-p*(short A B).LFunction (p^k) := by

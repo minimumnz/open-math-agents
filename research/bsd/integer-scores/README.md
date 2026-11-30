@@ -978,3 +978,17 @@ For each row, the two curves $y^2=x^3+Ax\pm B$ have the indicated rational ranks
 For a general quadratic twist $E_d:y^2=x^3+d^2Ax+d^3B$, put $M=|2d(-4A^3-27B^2)|$, with $d\ne0$. At every index coprime to $M$, the Hasse–Weil coefficient of $E_d$ equals the Jacobi symbol $(d/n)$ times the coefficient $a_n(E)$. The incomplete series $\sum_{(n,M)=1}(d/n)a_n(E)n^{-s}$ agrees with the L-series of $E_d$ times an explicit finite Euler product on $\Re s>3/2$. The multiplier has no zeros on $\Re s>1/2$. A meromorphic continuation of either series gives one of the other with the same order throughout that half-plane. [Coefficient comparison](BSDShortTwistCoefficients.lean) · [Deleted Euler factors](BSDDeletedEuler.lean) · [Continuation and orders](BSDIncompleteTwist.lean)
 
 For each of the three pairs, use the coefficients of the positive-constant model. Retain indices coprime to 46, 62 and 46 respectively. Let $U$ and $V$ continue the partial series at indices congruent to 1 and 3 modulo 4. Lean proves that weak BSD for both curves is equivalent to the existence of meromorphic $U,V$, analytic at 1, satisfying $U(1)+V(1)=0$, $U(1)\ne0$ and $U'(1)+V'(1)\ne0$. The analytic evaluations in this criterion remain open in this development. [Residue-class series](BSDTwistResidueSeries.lean) · [Three joint weak BSD criteria](BSDOppositeTwistCriterion.lean)
+
+### Six positive half-Mellin sums for the opposite twists
+
+For the three pairs above, Lean now proves strict positivity of the logarithmic half-Mellin sum for the positive-constant equation and of the ordinary half-Mellin sum for the negative-constant equation. The respective frequencies are $2\pi/\sqrt{N}$ at the levels in the table. Each proof uses the actual Hasse–Weil coefficients through index eight and bounds the entire infinite tail. [Six unconditional positivity theorems](BSDShortHalfMoments.lean) · [Finite certificate](BSDHalfMomentCertificate.lean) · [Frequency enclosures](BSDHalfMomentFrequency.lean)
+
+| $A$ | $B$ | Level for $+B$ | Level for $-B$ |
+|---:|---:|---:|---:|
+| −1 | 1 | 92 | 368 |
+| −17 | 27 | 496 | 124 |
+| −55 | 157 | 368 | 184 |
+
+For any rational elliptic curve, $|a_n|\le d(n)\sqrt n\le2n$, where $d(n)$ counts the positive divisors. This uses the team's local Hasse estimate, multiplicativity and the pairing of a divisor with its complementary divisor. For an integral short equation with odd cubic discriminant the even coefficients vanish. Finite point counts at 3, 5 and 7 give the remaining entries. The first logarithmic integral has the lower bound $e^{-x}/(x(x+1))$ for $x>0$, obtained from $1-e^{1-t}\le\log t$ for $t\ge1$. [Coefficient bound](BSDHasseCoefficients.lean) · [Even coefficients and traces](BSDShortFourierCoefficients.lean) · [Integral bound](BSDLogKernelLower.lean)
+
+Combining those calculations with the known rational ranks and the team's Mellin continuation theorem leaves one analytic hypothesis for each equation. Its Fourier series must satisfy the signed Fricke transformation at the indicated level, with negative sign for $+B$ and positive sign for $-B$. The resulting theorems prove weak BSD conditional on those identities. [Fricke implications](BSDShortFrickeCriterion.lean)

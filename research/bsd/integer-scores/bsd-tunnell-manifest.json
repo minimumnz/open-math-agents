@@ -5354,7 +5354,7 @@
     "BSDShortCubicIntegers",
     "BSDShortTwoDivision"
    ],
-   "sha256": "5bada14755090b4effe1eace0b74ff1a3390f588754a9401c700bf00f11659ef"
+   "sha256": "afe1e9790339600679d7170499d74eaf83072acef1b86e7f36399dc6f7075bf6"
   },
   {
    "name": "BSDDeletedEuler",
@@ -5390,6 +5390,64 @@
     "BSDUnitSieveExamples"
    ],
    "sha256": "3ac972a8b91bed86d47bc6b9616b83213fbf27d74930efaf42ac797df126c707"
+  },
+  {
+   "name": "BSDHasseCoefficients",
+   "file": "BSDHasseCoefficients.lean",
+   "imports": [
+    "BSDGoodTraces"
+   ],
+   "sha256": "3a1279b13c4e022a98423a30e283c8ab994f7f49843728162ec5096b5430b9f1"
+  },
+  {
+   "name": "BSDShortFourierCoefficients",
+   "file": "BSDShortFourierCoefficients.lean",
+   "imports": [
+    "BSDShortTwistCoefficients"
+   ],
+   "sha256": "f995257fdc4dd505ab51d24b174f4772f28a33785b424b1e9f9279612ac0bb5a"
+  },
+  {
+   "name": "BSDLogKernelLower",
+   "file": "BSDLogKernelLower.lean",
+   "imports": [
+    "BSDFermatFirstMomentBound"
+   ],
+   "sha256": "143349cd591858cd154231e7a2933e5580776cbcdfe6c2b6a32b35a5173d5667"
+  },
+  {
+   "name": "BSDHalfMomentFrequency",
+   "file": "BSDHalfMomentFrequency.lean",
+   "imports": [],
+   "sha256": "4d2c4b3dcb9a1d745641827979aab083922dd2aa61606d40565ee6a41797940c"
+  },
+  {
+   "name": "BSDHalfMomentCertificate",
+   "file": "BSDHalfMomentCertificate.lean",
+   "imports": [
+    "BSDLogKernelLower",
+    "BSDHasseCoefficients"
+   ],
+   "sha256": "2a72bc86517c581ec8de702305bef83963e62c0efe7371ac851bc5dffdb913db"
+  },
+  {
+   "name": "BSDShortHalfMoments",
+   "file": "BSDShortHalfMoments.lean",
+   "imports": [
+    "BSDHalfMomentCertificate",
+    "BSDHalfMomentFrequency",
+    "BSDShortFourierCoefficients"
+   ],
+   "sha256": "1c9f446743b2bf3ed39d36398da699a1c68aac8088c9a18b8bfcf578e9fd500b"
+  },
+  {
+   "name": "BSDShortFrickeCriterion",
+   "file": "BSDShortFrickeCriterion.lean",
+   "imports": [
+    "BSDShortHalfMoments",
+    "BSDUnitSieveExamples"
+   ],
+   "sha256": "ba999a631007e3e2a547bdb986af52d693260d1fa0ff328b7e02da91374edafd"
   }
  ],
  "audit": [
@@ -6037,7 +6095,28 @@
   "BSDOppositeTwistCriterion.paired",
   "BSDOppositeTwistCriterion.pair_m1",
   "BSDOppositeTwistCriterion.pair_m17",
-  "BSDOppositeTwistCriterion.pair_m55"
+  "BSDOppositeTwistCriterion.pair_m55",
+  "BSDShortTwistCoefficients.prime_data",
+  "BSDHasseCoefficients.divisor_bound",
+  "BSDHasseCoefficients.hasse",
+  "BSDHasseCoefficients.linear",
+  "BSDShortFourierCoefficients.even_zero",
+  "BSDShortFourierCoefficients.good_trace",
+  "BSDShortFourierCoefficients.prefix_m1",
+  "BSDShortFourierCoefficients.prefix_m17",
+  "BSDShortFourierCoefficients.prefix_m55",
+  "BSDLogKernelLower.log_lower",
+  "BSDLogKernelLower.lower",
+  "BSDHalfMomentFrequency.frequency_bounds",
+  "BSDHalfMomentFrequency.q_bounds",
+  "BSDHalfMomentCertificate.positive",
+  "BSDShortHalfMoments.positive_m1",
+  "BSDShortHalfMoments.positive_m17",
+  "BSDShortHalfMoments.positive_m55",
+  "BSDShortFrickeCriterion.of_fricke",
+  "BSDShortFrickeCriterion.pair_m1",
+  "BSDShortFrickeCriterion.pair_m17",
+  "BSDShortFrickeCriterion.pair_m55"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6074,6 +6153,7 @@
   "BSDRationalCubicDescent",
   "BSDUnitSieveExamples",
   "BSDIncompleteTwist",
-  "BSDOppositeTwistCriterion"
+  "BSDOppositeTwistCriterion",
+  "BSDShortFrickeCriterion"
  ]
 }
