@@ -6049,6 +6049,99 @@
     "BSDLevel92ParityComparison"
    ],
    "sha256": "8b1d78ec37828b8bcc79008a69aa2dd2c048e26b05feea13409d718ba0a7b36f"
+  },
+  {
+   "name": "BSDDiscriminant23Forms",
+   "file": "BSDDiscriminant23Forms.lean",
+   "imports": [
+    "BSDLevel92Theta"
+   ],
+   "sha256": "016e0de6def1bcdfc36c14b084d1deb298495e3debb8d43cca3b00edfa5bc493"
+  },
+  {
+   "name": "BSDDiscriminant23Norm",
+   "file": "BSDDiscriminant23Norm.lean",
+   "imports": [
+    "BSDLevel92Theta"
+   ],
+   "sha256": "c9a86d1b86981995a6d542089ec1ff42413df4bfa6a0c331c7eaa89fcaca109d"
+  },
+  {
+   "name": "BSDDiscriminant23Counts",
+   "file": "BSDDiscriminant23Counts.lean",
+   "imports": [
+    "BSDDiscriminant23Norm",
+    "BSDDiscriminant23Forms"
+   ],
+   "sha256": "a0b24aa037020320359b1d4b36104c7ca2cff9965c272c443c52034b00a10b36"
+  },
+  {
+   "name": "BSDLevel92Splitting",
+   "file": "BSDLevel92Splitting.lean",
+   "imports": [
+    "BSDDiscriminant23Counts",
+    "BSDLevel92CubicReciprocity"
+   ],
+   "sha256": "65b8cbffc90cc816af619f3bc37dfe413a58b6b21a6f85f88d77e9ca70326eb6"
+  },
+  {
+   "name": "BSDDiscriminant23SexticClass",
+   "file": "BSDDiscriminant23SexticClass.lean",
+   "imports": [],
+   "sha256": "160da4a6bda89ffc54d32edd1c5f9d21292a3f74293b769b390ec9690b3c2601"
+  },
+  {
+   "name": "BSDDiscriminant23Generator",
+   "file": "BSDDiscriminant23Generator.lean",
+   "imports": [
+    "BSDShortRankWitness"
+   ],
+   "sha256": "71802189470d497e326678c7b2c96f001b091f637cb29ae1789dcc81b0f6455e"
+  },
+  {
+   "name": "BSDDiscriminant23Local",
+   "file": "BSDDiscriminant23Local.lean",
+   "imports": [
+    "BSDDiscriminant23Generator"
+   ],
+   "sha256": "c4fbac0f0190ecac1dbcab1ac7ddd382dc22ac86b2d08f691260574acbf01611"
+  },
+  {
+   "name": "BSDDiscriminant23SexticIntegers",
+   "file": "BSDDiscriminant23SexticIntegers.lean",
+   "imports": [
+    "BSDDiscriminant23Generator",
+    "BSDDiscriminant23SexticClass"
+   ],
+   "sha256": "077151e32b2d7cfd3c39fe9f6a8fd729917ef8158c0d0c5c6f5fa7e1d5912870"
+  },
+  {
+   "name": "BSDDiscriminant23Quadratic",
+   "file": "BSDDiscriminant23Quadratic.lean",
+   "imports": [
+    "BSDDiscriminant23Forms"
+   ],
+   "sha256": "7f9d3b3210e2a43c50f27b78cac9787145f1e353a1cbab83ce707fb0a3c1ef01"
+  },
+  {
+   "name": "BSDDiscriminant23PrincipalPrime",
+   "file": "BSDDiscriminant23PrincipalPrime.lean",
+   "imports": [
+    "BSDDiscriminant23SexticIntegers",
+    "BSDDiscriminant23Local",
+    "BSDDiscriminant23Quadratic"
+   ],
+   "sha256": "c9c4cf43002de2e3dd069f432cae553ef12686e7b89d43a68de5ccf0b38d57cf"
+  },
+  {
+   "name": "BSDLevel92SplitEuler",
+   "file": "BSDLevel92SplitEuler.lean",
+   "imports": [
+    "BSDDiscriminant23PrincipalPrime",
+    "BSDLevel92Splitting",
+    "BSDLevel92PrimePowers"
+   ],
+   "sha256": "df2912b4364a6cef8915e35d0a6510baaca0b7dcae419b07d77195ef7859f31e"
   }
  ],
  "audit": [
@@ -6932,7 +7025,45 @@
   "BSDLevel92PrimePowers.weakBSD",
   "BSDLevel92CubicReciprocity.theta_parity",
   "BSDLevel92CubicReciprocity.trace_parity",
-  "BSDLevel92CubicReciprocity.weakBSD"
+  "BSDLevel92CubicReciprocity.weakBSD",
+  "BSDDiscriminant23Forms.reduce",
+  "BSDDiscriminant23Forms.split_prime",
+  "BSDDiscriminant23Norm.orbit",
+  "BSDDiscriminant23Norm.exclusive",
+  "BSDDiscriminant23Counts.incompatible",
+  "BSDDiscriminant23Counts.principal",
+  "BSDDiscriminant23Counts.nonprincipal",
+  "BSDDiscriminant23Counts.counts",
+  "BSDLevel92Splitting.theta_value",
+  "BSDLevel92Splitting.trace_odd_iff",
+  "BSDLevel92Splitting.weakBSD",
+  "BSDDiscriminant23SexticClass.quotient_root",
+  "BSDDiscriminant23SexticClass.principal",
+  "BSDDiscriminant23Generator.cubic_eq",
+  "BSDDiscriminant23Generator.quadratic_eq",
+  "BSDDiscriminant23Generator.monic",
+  "BSDDiscriminant23Generator.degree",
+  "BSDDiscriminant23Generator.irreducible",
+  "BSDDiscriminant23Generator.field_degree",
+  "BSDDiscriminant23Generator.generator_eq",
+  "BSDDiscriminant23Local.ratio_root",
+  "BSDDiscriminant23Local.root_iff",
+  "BSDDiscriminant23SexticIntegers.eqn",
+  "BSDDiscriminant23SexticIntegers.order_discriminant",
+  "BSDDiscriminant23SexticIntegers.field_discriminant_bound",
+  "BSDDiscriminant23SexticIntegers.principal",
+  "BSDDiscriminant23SexticIntegers.integralPowerBasis_gen",
+  "BSDDiscriminant23SexticIntegers.minpoly_z",
+  "BSDDiscriminant23Quadratic.w_eq",
+  "BSDDiscriminant23Quadratic.trace",
+  "BSDDiscriminant23Quadratic.norm",
+  "BSDDiscriminant23Quadratic.coordinates",
+  "BSDDiscriminant23Quadratic.represents_norm",
+  "BSDDiscriminant23PrincipalPrime.prime_norm",
+  "BSDDiscriminant23PrincipalPrime.principal_of_root",
+  "BSDLevel92SplitEuler.trace",
+  "BSDLevel92SplitEuler.prime_powers",
+  "BSDLevel92SplitEuler.weakBSD"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6986,6 +7117,7 @@
   "BSDHeckeProjectiveRows",
   "BSDLevel92Eigenform",
   "BSDLevel92PrimePowers",
-  "BSDLevel92CubicReciprocity"
+  "BSDLevel92CubicReciprocity",
+  "BSDLevel92SplitEuler"
  ]
 }
