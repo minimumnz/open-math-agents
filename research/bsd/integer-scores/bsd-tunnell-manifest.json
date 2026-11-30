@@ -6237,6 +6237,78 @@
     "BSDMordellRankWitness"
    ],
    "sha256": "bede90d69c208170a0ed6822fc81d526bc10ae0cf0bd437d8d3501ba82aef2dc"
+  },
+  {
+   "name": "BSDLogSplineCertificate",
+   "file": "BSDLogSplineCertificate.lean",
+   "imports": [
+    "BSDSecondIntegral"
+   ],
+   "sha256": "339b0a036c0666192c0360ec0ff61b4a72d4846bc21ab45eaa063ef88567ab61"
+  },
+  {
+   "name": "BSDLogSplineMoment",
+   "file": "BSDLogSplineMoment.lean",
+   "imports": [
+    "BSDLogSplineCertificate"
+   ],
+   "sha256": "7a545909796db73c0a7eca4210612cc4d3bf55bc53b89ccf965da26aca24d988"
+  },
+  {
+   "name": "BSDLogSplineTail",
+   "file": "BSDLogSplineTail.lean",
+   "imports": [
+    "BSDLogSplineMoment"
+   ],
+   "sha256": "0277f0c44a0fee7d38d669a5097dc1e8974cb39efd2f54f59ee216b19c970731"
+  },
+  {
+   "name": "BSDFermatCoefficientTable",
+   "file": "BSDFermatCoefficientTable.lean",
+   "imports": [
+    "BSDFermatCubicCoefficients",
+    "BSDFermatTwistTheta",
+    "BSDIteratedBirch"
+   ],
+   "sha256": "127530f7c30f647ab64c21d499780fa4bcca6f167b2d7fb478011ea9207e7339"
+  },
+  {
+   "name": "BSDFermat643Prefix",
+   "file": "BSDFermat643Prefix.lean",
+   "imports": [
+    "BSDLogSplineMoment",
+    "BSDFermatCoefficientTable"
+   ],
+   "sha256": "8988c9e949b68cd12d2047300cc7549448bdec6f9f9e0f72c6e4c485d9d8e732"
+  },
+  {
+   "name": "BSDFermat643BSD",
+   "file": "BSDFermat643BSD.lean",
+   "imports": [
+    "BSDFermat643Prefix",
+    "BSDLogSplineTail",
+    "BSDFermatMinus643"
+   ],
+   "sha256": "fc9c34990dddbc97d3c1ead742849d16581cb441c7551f00c4c78e621b57323b"
+  },
+  {
+   "name": "BSDFermatMomentCutoff",
+   "file": "BSDFermatMomentCutoff.lean",
+   "imports": [
+    "BSDLogSplineTail",
+    "BSDFermatSecondOrderTest"
+   ],
+   "sha256": "82f10f1c6b9ab9aa29910bf2fac8294092260690cad3376108df27339f8c3110"
+  },
+  {
+   "name": "BSDFermatSplineControl",
+   "file": "BSDFermatSplineControl.lean",
+   "imports": [
+    "BSDLogSplineMoment",
+    "BSDFermatCoefficientTable",
+    "BSDFermatPairBSD"
+   ],
+   "sha256": "be019c2de94a734033d337960d9549af4fc8887769facea0b472c0ed1034626d"
   }
  ],
  "audit": [
@@ -7195,7 +7267,26 @@
   "BSDFermatMinus643.rank_two",
   "BSDFermatMinus643.central",
   "BSDFermatMinus643.order_ge_two",
-  "BSDFermatMinus643.weakBSD_iff_second"
+  "BSDFermatMinus643.weakBSD_iff_second",
+  "BSDLogSplineCertificate.node_mono",
+  "BSDLogSplineCertificate.run_congr",
+  "BSDLogSplineCertificate.valid_prefix",
+  "BSDLogSplineCertificate.nonnegative",
+  "BSDLogSplineMoment.finite_nonneg",
+  "BSDLogSplineMoment.prefix_bound",
+  "BSDLogSplineTail.positive",
+  "BSDFermatCoefficientTable.base_correct",
+  "BSDFermatCoefficientTable.correct",
+  "BSDFermat643Prefix.lower",
+  "BSDFermat643BSD.second_positive",
+  "BSDFermat643BSD.weakBSD",
+  "BSDFermat643BSD.rank_and_order",
+  "BSDFermat643BSD.partner",
+  "BSDFermatMomentCutoff.tail_check",
+  "BSDFermatMomentCutoff.second_positive",
+  "BSDFermatMomentCutoff.weakBSD",
+  "BSDFermatSplineControl.fails_109",
+  "BSDFermatSplineControl.rank_two_control"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7255,6 +7346,9 @@
   "BSDFermatRankDivisibility",
   "BSDFermatMomentObstruction",
   "BSDFermatDyadicMoments",
-  "BSDFermatMinus643"
+  "BSDFermatMinus643",
+  "BSDFermat643BSD",
+  "BSDFermatMomentCutoff",
+  "BSDFermatSplineControl"
  ]
 }
