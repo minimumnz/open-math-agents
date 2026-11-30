@@ -70,6 +70,8 @@ for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDCondu
 done
 
 compile "$here" BSDGoodTraces
+compile "$here" BSDTwoIsogenyMap
+compile "$here" BSDMarkedPartners
 
 cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
@@ -82,8 +84,9 @@ import BSDCentralCertificate
 import BSDTunnellParity
 import BSDPrimitiveModels
 import BSDGoodTraces
+import BSDMarkedPartners
 
-/-! Audit of the integer criterion and the two curves of conductor 32. -/
+/-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
 #print axioms BSDRankSampling.weakBSD_iff_integer_scores
 #print axioms BSDRankSampling.weakBSD_iff_descent_scores
@@ -137,5 +140,14 @@ import BSDGoodTraces
 #print axioms BSDGoodTraces.localPoly_eq_of_good_counts
 #print axioms BSDGoodTraces.two_isogeny_cofinite
 #print axioms BSDGoodTraces.weakBSD_two_isogeny_rank_zero
+#print axioms BSDTwoIsogenyMap.phi_add
+#print axioms BSDTwoIsogenyMap.rank_eq
+#print axioms BSDTwoIsogenyMap.weakBSD_two_isogeny
+#print axioms BSDMarkedPartners.dual_elliptic
+#print axioms BSDMarkedPartners.marked_of_point
+#print axioms BSDMarkedPartners.weakBSD_at_point
+#print axioms BSDMarkedPartners.weakBSD_at_two_torsion
+#print axioms BSDMarkedPartners.congruent_partners
+#print axioms BSDMarkedPartners.thirty_partners
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
