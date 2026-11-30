@@ -992,3 +992,16 @@ For the three pairs above, Lean now proves strict positivity of the logarithmic 
 For any rational elliptic curve, $|a_n|\le d(n)\sqrt n\le2n$, where $d(n)$ counts the positive divisors. This uses the team's local Hasse estimate, multiplicativity and the pairing of a divisor with its complementary divisor. For an integral short equation with odd cubic discriminant the even coefficients vanish. Finite point counts at 3, 5 and 7 give the remaining entries. The first logarithmic integral has the lower bound $e^{-x}/(x(x+1))$ for $x>0$, obtained from $1-e^{1-t}\le\log t$ for $t\ge1$. [Coefficient bound](BSDHasseCoefficients.lean) · [Even coefficients and traces](BSDShortFourierCoefficients.lean) · [Integral bound](BSDLogKernelLower.lean)
 
 Combining those calculations with the known rational ranks and the team's Mellin continuation theorem leaves one analytic hypothesis for each equation. Its Fourier series must satisfy the signed Fricke transformation at the indicated level, with negative sign for $+B$ and positive sign for $-B$. The resulting theorems prove weak BSD conditional on those identities. [Fricke implications](BSDShortFrickeCriterion.lean)
+
+### An explicit level-92 theta formula for the curve of rank one
+
+For $y^2=x^3-x+1$, let $U_j$ and $V_j$ be the binary theta series of $2x^2+xy+3y^2$ and $x^2+xy+6y^2$ evaluated at $jt$, with frequency $2\pi/\sqrt{92}$. Our candidate is
+
+$$
+F(t)=\frac{U_1-U_2-V_2+U_4}{2}(2U_2-3V_4)
++\frac{V_1-2U_2+V_4}{2}(-U_2-V_2+3U_4).
+$$
+
+Lean proves convergence of its Fourier expansion and $F(1/t)=-t^2F(t)$ for every real $t>0$. The two half-differences count representations of odd integers in pairs. Bijections between parity classes of lattice vectors prove the even-index cancellations. The resulting integer coefficients match the curve at every even index and through index eight. Agreement at the remaining odd indices implies weak BSD for this curve. [Fricke law and implication](BSDOddThetaFricke.lean) · [Integral coefficients and parity](BSDOddThetaCoefficients.lean) · [Lattice bijections](BSDBinaryDissection.lean)
+
+There is also a four-term construction by projecting products of binary theta series to the negative Fricke sign. For each candidate a separate PARI/FLINT computation matches the curve at every index from zero through one million. The all-odd coefficient identity remains open. For any integral short elliptic equation and good prime $p>16$, a checked theorem recovers the exact elliptic coefficient as the centered lift of the coefficient of $X^{p-1}$ in $(X^3+AX+B)^{(p-1)/2}$ modulo $p$. [First candidate](BSDLevel92Theta.lean) · [Integrality](BSDLevel92Integral.lean) · [Reproduce the finite comparison](check-level92-theta.py) · [Good-prime trace](BSDHasseInvariant.lean)

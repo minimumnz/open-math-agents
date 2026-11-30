@@ -5448,6 +5448,104 @@
     "BSDUnitSieveExamples"
    ],
    "sha256": "ba999a631007e3e2a547bdb986af52d693260d1fa0ff328b7e02da91374edafd"
+  },
+  {
+   "name": "BSDBinaryGaussian",
+   "file": "BSDBinaryGaussian.lean",
+   "imports": [],
+   "sha256": "b01069f3107ffb2ff7687d17d9d6ba530f675149853d1099844c8e2653ff7af4"
+  },
+  {
+   "name": "BSDBinaryTheta",
+   "file": "BSDBinaryTheta.lean",
+   "imports": [
+    "BSDBinaryGaussian",
+    "BSDHalfMomentFrequency"
+   ],
+   "sha256": "937a78517bffb0e469e9a4fa8d3f76e3ef4f2747208c014ab9b89c2ad21d1677"
+  },
+  {
+   "name": "BSDBinaryRepresentations",
+   "file": "BSDBinaryRepresentations.lean",
+   "imports": [
+    "BSDBinaryTheta"
+   ],
+   "sha256": "8786039e259fe99c9f1970be9b9b14e1527fa6cb9d0eca5a702b07d95e1b97e5"
+  },
+  {
+   "name": "BSDThetaProducts",
+   "file": "BSDThetaProducts.lean",
+   "imports": [
+    "BSDBinaryRepresentations"
+   ],
+   "sha256": "a43be831fd6f0574ece3719da17dd86016fbdf134d24412a5e900bb73f9a73e9"
+  },
+  {
+   "name": "BSDLevel92Theta",
+   "file": "BSDLevel92Theta.lean",
+   "imports": [
+    "BSDThetaProducts",
+    "BSDShortFrickeCriterion"
+   ],
+   "sha256": "9cd2e49d0ca7d84f184d5f3cb38a67380897d20437b3aba873dac7dfccc82651"
+  },
+  {
+   "name": "BSDBinaryRepParity",
+   "file": "BSDBinaryRepParity.lean",
+   "imports": [
+    "BSDLevel92Theta"
+   ],
+   "sha256": "f0dbbec1e012eda73f42f8772aff8ecce88823b3cf54041f8a07617d3d9cb534"
+  },
+  {
+   "name": "BSDLevel92Integral",
+   "file": "BSDLevel92Integral.lean",
+   "imports": [
+    "BSDBinaryRepParity"
+   ],
+   "sha256": "455b564e320f4d84ee726e3bb259c678082444f3b70f0787115c8853362c9499"
+  },
+  {
+   "name": "BSDLevel92Prefix",
+   "file": "BSDLevel92Prefix.lean",
+   "imports": [
+    "BSDLevel92Integral",
+    "BSDShortFourierCoefficients"
+   ],
+   "sha256": "62b3914d58dd54a44b4c92e082b5ae7bb692ba24da6ed6923f53a414dc316ccf"
+  },
+  {
+   "name": "BSDHasseInvariant",
+   "file": "BSDHasseInvariant.lean",
+   "imports": [
+    "BSDHasseCoefficients",
+    "BSDShortTwistCoefficients"
+   ],
+   "sha256": "5617e8541dc724023a7d553dc3eeb6af8047a073709f93c3cf464c0f3b3052cc"
+  },
+  {
+   "name": "BSDBinaryDissection",
+   "file": "BSDBinaryDissection.lean",
+   "imports": [
+    "BSDBinaryRepParity"
+   ],
+   "sha256": "e979a2bf6204d00453fa19c4546870865b78cd42933765bc43e9a535a8e04181"
+  },
+  {
+   "name": "BSDOddThetaCoefficients",
+   "file": "BSDOddThetaCoefficients.lean",
+   "imports": [
+    "BSDBinaryDissection"
+   ],
+   "sha256": "3c1ec0583c9811b9e6d480881e9783d3f5d9b419f42c3e38873d325cf65cdaf2"
+  },
+  {
+   "name": "BSDOddThetaFricke",
+   "file": "BSDOddThetaFricke.lean",
+   "imports": [
+    "BSDOddThetaCoefficients"
+   ],
+   "sha256": "b273a89bfe2ef35807fc14bd581e88c891e2b1878dbbd15013bb451aec398027"
   }
  ],
  "audit": [
@@ -6116,7 +6214,42 @@
   "BSDShortFrickeCriterion.of_fricke",
   "BSDShortFrickeCriterion.pair_m1",
   "BSDShortFrickeCriterion.pair_m17",
-  "BSDShortFrickeCriterion.pair_m55"
+  "BSDShortFrickeCriterion.pair_m55",
+  "BSDBinaryGaussian.summable_gauss",
+  "BSDBinaryGaussian.inversion",
+  "BSDBinaryTheta.transform",
+  "BSDBinaryTheta.coercive",
+  "BSDBinaryRepresentations.mem_shell",
+  "BSDBinaryRepresentations.expansion",
+  "BSDThetaProducts.reduced_dilate",
+  "BSDThetaProducts.series_dilate",
+  "BSDThetaProducts.product_expansion",
+  "BSDThetaProducts.block_expansion",
+  "BSDThetaProducts.block_transform",
+  "BSDLevel92Theta.transform",
+  "BSDLevel92Theta.expansion",
+  "BSDLevel92Theta.weakBSD_of_counts",
+  "BSDBinaryRepParity.rep_zero",
+  "BSDBinaryRepParity.rep_even",
+  "BSDBinaryRepParity.principal_congruence",
+  "BSDLevel92Integral.divisible",
+  "BSDLevel92Integral.normalized",
+  "BSDLevel92Prefix.agrees",
+  "BSDHasseInvariant.sum_eval",
+  "BSDHasseInvariant.trace_mod",
+  "BSDHasseInvariant.recover",
+  "BSDBinaryDissection.even_U",
+  "BSDBinaryDissection.even_V",
+  "BSDOddThetaCoefficients.odd_data",
+  "BSDOddThetaCoefficients.dissection",
+  "BSDOddThetaCoefficients.even_zero",
+  "BSDOddThetaCoefficients.elliptic_even",
+  "BSDOddThetaCoefficients.prefix_agrees",
+  "BSDOddThetaCoefficients.residue",
+  "BSDOddThetaFricke.expansion",
+  "BSDOddThetaFricke.inversion",
+  "BSDOddThetaFricke.weakBSD_of_odd",
+  "BSDOddThetaFricke.weakBSD_of_remaining"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6154,6 +6287,9 @@
   "BSDUnitSieveExamples",
   "BSDIncompleteTwist",
   "BSDOppositeTwistCriterion",
-  "BSDShortFrickeCriterion"
+  "BSDShortFrickeCriterion",
+  "BSDLevel92Prefix",
+  "BSDHasseInvariant",
+  "BSDOddThetaFricke"
  ]
 }
