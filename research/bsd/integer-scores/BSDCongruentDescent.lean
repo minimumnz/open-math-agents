@@ -215,18 +215,22 @@ private theorem cls_bridge {a : ℚ} (ha : IsUnit a) :
     cm8Rn8_cls a ha = cm8Rn2_cls a ha.ne_zero :=
   congrArg QuotientGroup.mk (Units.ext ha.unit_spec)
 
-private def extra (N : ℕ) : ℤ := if N=5 then 5 else 2
+/-- A list containing the identity class and a representative for every
+nonzero abscissa on the two-isogenous curve. -/
+def CoversDual (N : ℕ) (S : Finset ℕ) : Prop :=
+  1 ∈ S ∧ ∀ x y : ℚ, x ≠ 0 → y^2=x^3+((2*N:ℕ):ℚ)^2*x →
+    ∃ d ∈ S, ∃ t : ℚ, x=d*t^2
 
-private theorem extra_nontrivial (N : ℕ) : classZ (extra N) ≠ 1 := by
-  unfold extra
-  split <;> simp [classZ,cm8Rn2_cls_eq_one_iff] <;> norm_num
-
-private theorem second_character (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7)
+private theorem second_character (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S)
     (P : (C N).Point) (hp : alpha N (Multiplicative.ofAdd P)=1) :
-    (beta N (Multiplicative.ofAdd P)=1 ∧ ∃ Q : (C N).Point, P=2 • Q) ∨
-      beta N (Multiplicative.ofAdd P)=classZ (extra N) := by
+    (beta N (Multiplicative.ofAdd P)=1 → ∃ Q : (C N).Point, P=2 • Q) ∧
+      ∃ d ∈ S, beta N (Multiplicative.ofAdd P)=classZ d := by
   cases P with
-  | zero => exact Or.inl ⟨(beta N).map_one,0,(nsmul_zero 2).symm⟩
+  | zero =>
+    refine ⟨fun _ ↦ ⟨0,(nsmul_zero 2).symm⟩,1,hS.1,?_⟩
+    change (beta N) 1=classZ 1
+    simp [classZ,cm8Rn2_cls]
   | some x y h =>
     by_cases hx : x=0
     · subst x
@@ -237,7 +241,6 @@ private theorem second_character (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7)
     have hu' : x=u^2 := by simpa [pow_two] using hu
     have hun : u ≠ 0 := by rintro rfl; simp_all
     have hN : (N:ℚ) ≠ 0 := by exact_mod_cast NeZero.ne N
-    have hns : ¬IsSquare (N:ℚ) := by rcases hn with rfl|rfl <;> norm_num
     have hxn : x ≠ (N:ℚ) := fun he ↦ hns ⟨u,he ▸ hu⟩
     have hplus : x+(N:ℚ) ≠ 0 := by
       have := Nat.cast_pos (α:=ℚ).mpr (Nat.pos_of_ne_zero (NeZero.ne N))
@@ -252,16 +255,16 @@ private theorem second_character (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7)
       apply (cm8Rn8_pi1_some (positive_root N) h hf rfl hunit).trans
       rw [cls_bridge,cm8Rn2_cls_eq_iff]
       exact ⟨t-N,by rw [hu']; linear_combination ht⟩
-    have hn' : N=3 ∨ N=5 ∨ N=6 ∨ N=7 := by omega
-    obtain ⟨v,_,hv⟩ := BSDQuarticDescent.small_dual_x_classes N hn' (y:=4*t*u) hX hdual
-    rcases hv with hv|⟨h5,hv⟩|⟨h7,hv⟩
-    · left
-      refine ⟨hbeta.trans ((cm8Rn2_cls_eq_one_iff hX).mpr ⟨v,by simpa [pow_two] using hv⟩),?_⟩
-      exact half_with_parameter h hu' htn ht hv
-    · right; subst N; rw [hbeta]; simp [extra,classZ,cm8Rn2_cls_eq_iff]
-      exact ⟨5*v,by linear_combination 5*hv⟩
-    · right; subst N; rw [hbeta]; simp [extra,classZ,cm8Rn2_cls_eq_iff]
-      exact ⟨2*v,by linear_combination 2*hv⟩
+    constructor
+    · intro htrivial
+      rw [hbeta,cm8Rn2_cls_eq_one_iff] at htrivial
+      obtain ⟨v,hv⟩ := htrivial
+      exact half_with_parameter h hu' htn ht (by simpa [pow_two] using hv)
+    · obtain ⟨d,hd,v,hv⟩ := hS.2 _ _ hX hdual
+      have hd0 : (d:ℚ) ≠ 0 := fun hz ↦ hX (by simp [hv,hz])
+      refine ⟨d,hd,?_⟩
+      rw [hbeta,classZ,dif_neg (by exact_mod_cast hd0),cm8Rn2_cls_eq_iff]
+      exact ⟨(d:ℚ)*v,by rw [hv]; push_cast; ring⟩
 
 private theorem range_bound {G H : Type*} [Group G] [Group H] (f : G →* H) (S : Finset H)
     (h : ∀ g, f g ∈ S) : Nat.card f.range ≤ S.card := by
@@ -270,8 +273,9 @@ private theorem range_bound {G H : Type*} [Group G] [Group H] (f : G →* H) (S 
   apply Set.ncard_le_ncard _ S.finite_toSet
   rintro _ ⟨x,rfl⟩; exact h x
 
-private theorem index_bound_second (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) :
-    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ 2*(divisors N).card := by
+private theorem index_bound_dual (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S) :
+    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ S.card*(divisors N).card := by
   classical
   let D := (nsmulAddMonoidHom (α:=(C N).Point) 2).range.toSubgroup
   let A := alpha N
@@ -290,16 +294,14 @@ private theorem index_bound_second (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) :
     constructor
     · intro h; exact (images P h).2
     · intro h
-      rcases second_character N hn P.toAdd hP with ⟨_,Q,hQ⟩|hu
-      · simp only [D,Multiplicative.mem_toSubgroup,AddMonoidHom.mem_range,nsmulAddMonoidHom_apply]
-        exact ⟨Q,hQ.symm⟩
-      · exact (extra_nontrivial N (hu.symm.trans h)).elim
-  have hf : Nat.card f.range ≤ 2 := by
-    let S : Finset (Units.modPow ℚ 2) := {1,classZ (extra N)}
-    have hh' := range_bound f S (by
-      rintro ⟨P,hP⟩; rcases second_character N hn P.toAdd hP with ⟨hu,_⟩|hu
-      all_goals change B P ∈ S; simp [S,show B P = _ from hu])
-    exact hh'.trans (Finset.card_insert_le _ _ |>.trans (by simp))
+      obtain ⟨Q,hQ⟩ := (second_character N hns hS P.toAdd hP).1 h
+      simp only [D,Multiplicative.mem_toSubgroup,AddMonoidHom.mem_range,nsmulAddMonoidHom_apply]
+      exact ⟨Q,hQ.symm⟩
+  have hf : Nat.card f.range ≤ S.card := by
+    apply (range_bound f (S.image (fun d : ℕ ↦ classZ (d:ℤ))) ?_).trans Finset.card_image_le
+    rintro ⟨P,hP⟩
+    obtain ⟨d,hd',he⟩ := (second_character N hns hS P.toAdd hP).2
+    exact Finset.mem_image.mpr ⟨d,hd',he.symm⟩
   have ha : Nat.card A.range ≤ (divisors N).card := by
     apply (range_bound A ((divisors N).image classZ) ?_).trans Finset.card_image_le
     intro P
@@ -308,6 +310,48 @@ private theorem index_bound_second (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) :
   change D.index ≤ _
   rw [← Subgroup.relIndex_mul_index hd,Subgroup.relIndex,hh,Subgroup.index_ker,Subgroup.index_ker]
   exact Nat.mul_le_mul hf ha
+
+/-- A uniform numerical rank bound from the surviving dual square classes. -/
+theorem rank_bound_of_dual_classes (N : ℕ) [NeZero N] (hns : ¬IsSquare (N:ℚ))
+    {S : Finset ℕ} (hS : CoversDual N S) :
+    2^Module.finrank ℤ (congruentCurve N).Point * 4 ≤ S.card * (2*N.divisors.card) := by
+  classical
+  have : AddGroup.FG (C N).Point := WeierstrassCurve.Affine.fg_point_of_numberField
+  have h := index_bound_dual N hns hS
+  rw [AddSubgroup.index_range_nsmul_of_fg _ two_ne_zero,two_torsion_card] at h
+  apply h.trans (Nat.mul_le_mul_left _ ?_)
+  let pos := N.divisors.image (fun d : ℕ ↦ (d:ℤ))
+  let neg := N.divisors.image (fun d : ℕ ↦ -(d:ℤ))
+  have hsub : divisors N ⊆ pos ∪ neg := by
+    intro d hd
+    have hdN := (Finset.mem_filter.mp hd).2
+    have hm : d.natAbs ∈ N.divisors :=
+      Nat.mem_divisors.mpr ⟨by simpa using Int.natAbs_dvd_natAbs.mpr hdN,NeZero.ne N⟩
+    rcases le_or_gt 0 d with hh|hh
+    · exact Finset.mem_union_left _ (Finset.mem_image.mpr
+        ⟨d.natAbs,hm,by simp [abs_of_nonneg hh]⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨d.natAbs,hm,by simp [abs_of_neg hh]⟩)
+  calc
+    _ ≤ (pos ∪ neg).card := Finset.card_le_card hsub
+    _ ≤ pos.card + neg.card := Finset.card_union_le _ _
+    _ ≤ N.divisors.card + N.divisors.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
+    _ = _ := by omega
+
+private theorem index_bound_second (N : ℕ) [NeZero N] (hn : N=5 ∨ N=7) :
+    (nsmulAddMonoidHom (α:=(C N).Point) 2).range.index ≤ 2*(divisors N).card := by
+  let d : ℕ := if N=5 then 5 else 2
+  have hns : ¬IsSquare (N:ℚ) := by rcases hn with rfl|rfl <;> norm_num
+  have hS : CoversDual N {1,d} := by
+    refine ⟨by simp,?_⟩
+    intro x y hx he
+    obtain ⟨t,_,ht⟩ := BSDQuarticDescent.small_dual_x_classes N (by omega) hx he
+    rcases ht with ht|⟨rfl,ht⟩|⟨rfl,ht⟩
+    · exact ⟨1,by simp,t,by simpa using ht⟩
+    · exact ⟨5,by simp [d],t,by simpa using ht⟩
+    · exact ⟨2,by simp [d],t,by simpa using ht⟩
+  have hcard : ({1,d}:Finset ℕ).card=2 := by rcases hn with rfl|rfl <;> decide
+  simpa [hcard] using index_bound_dual N hns hS
 
 /-- The arithmetic ranks of the congruent-number curves of 5 and 7. -/
 theorem ranks_C5_C7 : Module.finrank ℤ (C 5).Point=1 ∧ Module.finrank ℤ (C 7).Point=1 := by

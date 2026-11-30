@@ -22,6 +22,12 @@ BSDTwoIsogenyDescent.lean also proves rank zero is equivalent for every nonsingu
 
 [BSDCongruentDescent.lean](BSDCongruentDescent.lean) proves weak BSD for $y^2=x^3-N^2x$ with $N=3,5,6,7$. The rational ranks are 0, 1, 1 and 1. [BSDQuarticDescent.lean](BSDQuarticDescent.lean) bounds the image of the descent map using squarefree divisors and primitive quartics modulo prime powers. For 3 and 6 the nonzero rational abscissas on the dual curve are all squares, so every point in the kernel of the first character is divisible by two. For 5 and 7 the extra square class on the dual is respectively 5 and 2. Evaluation at the root $N$ distinguishes this class in the kernel of the first character. The rank calculation uses all four rational 2-torsion points. The analytic orders are the team's CM theta-series theorems. The combined Lean result is `weakBSD_small_congruent_curves`.
 
+## Prime congruent-number curves
+
+For every prime p congruent to 3 modulo 8, the rational rank of Cₚ is zero. For every prime congruent to 5 or 7 modulo 8 it is at most one. The proof applies a two-isogeny descent to the full rational-point group. [Uniform prime descent](BSDPrimeDescent.lean).
+
+A rigorous lower bound for the exponentially convergent CM series at the central point supplies the analytic order zero whenever the bound is positive. The certificate uses rational interval arithmetic and includes the entire tail. Lean checks weak BSD for every prime p ≤ 100 congruent to 3 modulo 8, namely 3, 11, 19, 43, 59, 67 and 83. The terminal coefficient indices included are respectively 10, 50, 95, 170, 375, 440 and 565. This gives six additional classical cases in the formalization. The analytic certificate is available for other primes in this class. [Central-value certificate](BSDCentralCertificate.lean).
+
 ## Twists with matching Euler data
 
 For any prescribed finite cutoff, a positive-density set of prime twists of 234446.a1 shares that Euler prefix and the entire 2-Selmer subspace while its rational rank is zero. A separate kernel-checked theorem constructs positive-rank congruent-number curves that exactly copy any finite Euler prefix of a rank-zero curve. The same pair has respectively zero and nonzero central L-values. [Proof, density and numerical controls](BSDLocalPrefixes.md).
@@ -32,7 +38,7 @@ In a full checkout of the Left to Solve repository with its pinned formal-conjec
 
     bash check-bsd-sampling.sh /path/to/open-math-agents
 
-The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the general rank-zero transfer, the two additional weak BSD theorems and the complete four-model list. It also audits the finite-prefix and pairing theorems. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
+The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the general rank-zero transfer, the two additional weak BSD theorems and the complete four-model list. It also audits the finite-prefix, pairing, prime descent and central-value certificate theorems. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
 
 The exact scores and the independent interval experiment for curve 234446.a1 and its twists by 41 and 201 can be reproduced with these commands. The first needs PARI/GP. The second also needs python-flint.
 

@@ -57,6 +57,8 @@ compile "$here" BSDLocalPrefixes
 compile "$here" BSDPairingCounts
 compile "$here" BSDQuarticDescent
 compile "$here" BSDCongruentDescent
+compile "$here" BSDPrimeDescent
+compile "$here" BSDCentralCertificate
 for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDConductor32; do
   compile "$here" "$module"
 done
@@ -68,6 +70,7 @@ import BSDTwoIsogenyDescent
 import BSDLocalPrefixes
 import BSDPairingCounts
 import BSDCongruentDescent
+import BSDCentralCertificate
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -99,5 +102,11 @@ import BSDCongruentDescent
 #print axioms BSDCongruentDescent.ranks_C5_C7
 #print axioms BSDCongruentDescent.weakBSD_C5_C7
 #print axioms BSDCongruentDescent.weakBSD_small_congruent_curves
+#print axioms BSDCongruentDescent.rank_bound_of_dual_classes
+#print axioms BSDPrimeDescent.rank_zero_prime_three
+#print axioms BSDPrimeDescent.rank_le_one_prime_five_seven
+#print axioms BSDCentralCertificate.lowerHorner_sound
+#print axioms BSDCentralCertificate.weakBSD_of_certificate
+#print axioms BSDCentralCertificate.weakBSD_prime_three_le_100
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
