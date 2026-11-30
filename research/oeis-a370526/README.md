@@ -8,6 +8,8 @@ for some $j\le 2+2\lfloor(\log_3 X)/8\rfloor$. The constants are absolute. In pa
 
 There is also a one-dimensional version. Fix either initial coordinate to any positive integer prime to 3. Among values of the other coordinate up to $X$ prime to 3, only $O(X^{1-1/400})$ fail the same descent bound. This estimate is uniform in the fixed coordinate. The assertion concerns a descent from the initial height. Eventual periodicity would require control after that descent as well.
 
+For pairs of integer polynomials with nonconstant ratio, the same height saving holds for almost every parameter, including almost every prime parameter. [Descent along polynomial families and its proof](polynomial-families.md)
+
 ## Counting the division patterns
 
 Write the current pair as a column $(x,y)$. When both coordinates are units modulo 3, a division occurs either immediately or after a single ordinary addition. A block ends at that division. With exponent $k\ge1$, the two block matrices are
