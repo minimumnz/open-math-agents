@@ -20,6 +20,8 @@ On the interval from 1 to 2S+1, the function is constant between successive endp
 
 Let K be the largest value on these open intervals. One of them realizes every integer between 0 and K, inclusive. Indeed the last interval has value zero. One can walk from an interval realizing K to the last interval, with jumps of size at most one. Each endpoint value agrees with a one-sided value because a single divisor enters or leaves there. In particular K ≥ c(S).
 
+The Lean lemmas `window_intermediate`, `rational_window`, and `odd_integer_window` check the discrete intermediate-value step and its correspondence with rational and odd integer shifts. They use the integer cells obtained by scaling the endpoints by 2S. [Discrete window proofs](PrimeWindows.lean)
+
 ## 2. Realizing each such value with polynomially bounded prime factors
 
 For all sufficiently large odd squares S and every k between 0 and K, there is an odd integer with exactly 2k middle divisors and an odd square with exactly c(S)+2k middle divisors. Both witnesses are at most S⁵².
