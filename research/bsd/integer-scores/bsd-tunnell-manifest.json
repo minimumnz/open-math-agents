@@ -6175,6 +6175,68 @@
     "BSDDiscriminant23PrimeIdeal"
    ],
    "sha256": "34d2e29923b76049cc8a6ce83bcccb48cb7c7df1ba16d12f5a476c979c70a8d0"
+  },
+  {
+   "name": "BSDFermatCentralCoordinate",
+   "file": "BSDFermatCentralCoordinate.lean",
+   "imports": [
+    "BSDFermatSymbolDivisibility"
+   ],
+   "sha256": "322af89d34cdd72264bc655b45ed3935fd71ec3b182c5d929354f1040b7a638d"
+  },
+  {
+   "name": "BSDFermatHeckeDistribution",
+   "file": "BSDFermatHeckeDistribution.lean",
+   "imports": [
+    "BSDFermatCuspHecke"
+   ],
+   "sha256": "7a4e36ca1856e8e3a009c05d3c07c1539ef4229a5c2918b9c5087831e04fc7ee"
+  },
+  {
+   "name": "BSDFermatTwistPowers",
+   "file": "BSDFermatTwistPowers.lean",
+   "imports": [
+    "BSDFermatHeckeDistribution",
+    "BSDFermatNoncubePrimes",
+    "BSDCertificateDivisibility"
+   ],
+   "sha256": "669e2877cf71e644c95266c5c0a77452b592b01a5715f5975c42535408713076"
+  },
+  {
+   "name": "BSDFermatRankDivisibility",
+   "file": "BSDFermatRankDivisibility.lean",
+   "imports": [
+    "BSDFermatTwistPowers",
+    "BSDFermatCentralCoordinate",
+    "BSDFermatLocalRankBound"
+   ],
+   "sha256": "09ff4994b9d599c7309145d7d08a2bc6c759de1e7fee69d06727f2c94cf373e8"
+  },
+  {
+   "name": "BSDFermatMomentObstruction",
+   "file": "BSDFermatMomentObstruction.lean",
+   "imports": [
+    "BSDFermatTwoMoments"
+   ],
+   "sha256": "ba90822279ecc3210451a2bec8dcd6c3144cc376557ab0294579d9e5bb422879"
+  },
+  {
+   "name": "BSDFermatDyadicMoments",
+   "file": "BSDFermatDyadicMoments.lean",
+   "imports": [
+    "BSDFermatMomentObstruction"
+   ],
+   "sha256": "3a6fa84ca9f354501c1df1718b4e6c3858e06968d7d48e94278fc15fc46d6110"
+  },
+  {
+   "name": "BSDFermatMinus643",
+   "file": "BSDFermatMinus643.lean",
+   "imports": [
+    "BSDFermatRankDivisibility",
+    "BSDFermatSecondOrderTest",
+    "BSDMordellRankWitness"
+   ],
+   "sha256": "bede90d69c208170a0ed6822fc81d526bc10ae0cf0bd437d8d3501ba82aef2dc"
   }
  ],
  "audit": [
@@ -7108,7 +7170,32 @@
   "BSDDiscriminant23PrimeIdeal.represented_prime",
   "BSDDiscriminant23PrimeIdeal.root_of_degree_one",
   "BSDLevel92PrincipalDegree.principal_splits",
-  "BSDLevel92PrincipalDegree.weakBSD_of_principal_degree"
+  "BSDLevel92PrincipalDegree.weakBSD_of_principal_degree",
+  "BSDFermatCentralCoordinate.reflection",
+  "BSDFermatCentralCoordinate.real_line",
+  "BSDFermatCentralCoordinate.imaginary_line",
+  "BSDFermatCentralCoordinate.score_square",
+  "BSDFermatHeckeDistribution.period",
+  "BSDFermatHeckeDistribution.distribution",
+  "BSDFermatTwistPowers.coordinate_dvd",
+  "BSDFermatRankDivisibility.rank_bound",
+  "BSDFermatRankDivisibility.score_factor",
+  "BSDFermatRankDivisibility.rank_dvd_score",
+  "BSDFermatRankDivisibility.rank_gap",
+  "BSDFermatRankDivisibility.split_prime_controls",
+  "BSDFermatMomentObstruction.fourth",
+  "BSDFermatMomentObstruction.fails_from_512",
+  "BSDFermatMomentObstruction.kernel_dilation",
+  "BSDFermatMomentObstruction.first_fourth",
+  "BSDFermatDyadicMoments.coefficient_four",
+  "BSDFermatDyadicMoments.coefficient_tower",
+  "BSDFermatDyadicMoments.tower_bounds",
+  "BSDFermatDyadicMoments.contribution",
+  "BSDFermatDyadicMoments.contribution_pos_iff",
+  "BSDFermatMinus643.rank_two",
+  "BSDFermatMinus643.central",
+  "BSDFermatMinus643.order_ge_two",
+  "BSDFermatMinus643.weakBSD_iff_second"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7164,6 +7251,10 @@
   "BSDLevel92PrimePowers",
   "BSDLevel92CubicReciprocity",
   "BSDLevel92SplitEuler",
-  "BSDLevel92PrincipalDegree"
+  "BSDLevel92PrincipalDegree",
+  "BSDFermatRankDivisibility",
+  "BSDFermatMomentObstruction",
+  "BSDFermatDyadicMoments",
+  "BSDFermatMinus643"
  ]
 }
