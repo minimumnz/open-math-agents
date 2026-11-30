@@ -316,3 +316,25 @@ the analytic Tate–Shafarevich number. Their Theorem 1.1 gives an integer
 square root and its parity in the positive-sign cases. The scale proved
 here uses the base central value ω₀.
 [Genus Periods, Genus Points, and Congruent Number Problem](https://web.math.princeton.edu/~shouwu/publications/cn.pdf).
+
+## Coates–Wiles Euler factors and the odd period ratio
+
+For each squarefree positive integer n, the Hasse–Weil L-series of
+y² = x³ − n²x is the product used in the even Coates–Wiles reduction at
+every real s > 2. At a good prime p its trace is p minus the number of
+affine solutions modulo p. Each prime dividing 2n contributes a factor of
+one. The proof uses the prime-power recurrence and absolute convergence.
+The theorem `BSDTunnellEuler.even_triangle_of_coates` applies the exact
+upstream Coates–Wiles hypothesis to the arithmetic certificate for all
+even congruent numbers. Its Coates–Wiles argument is explicit.
+
+The theorem `BSDTunnellPeriods.odd_central_rational` proves that for each
+squarefree n congruent to 1 or 3 modulo 8, the central value of the
+canonical continuation is a rational multiple of the curve's real
+elliptic period. The even twist 114 has integer certificate 16. Its
+existing period-rationality proof calibrates the fixed base period,
+and the absolute-value formula transfers that calibration to the odd twists.
+The rebuild uses the immutable upstream proof blob and audits both theorems.
+
+The upstream even Coates–Wiles reduction and its constituent proofs retain
+their original authorship. [Upstream reduction](https://github.com/lefttosolve2/open-math-agents/pull/1578)

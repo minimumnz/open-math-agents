@@ -154,6 +154,27 @@ compile "$here" BSDCertificateDivisibility
 compile "$here" BSDImaginaryDivisibility
 compile "$here" BSDNormalizedTwists
 compile "$here" BSDCentralMagnitude
+# Compile the two published reductions and the even period proof as isolated
+# Lean modules. Mark the two integer interval constructions noncomputable
+# because Mathlib's imported order instance has no generated code at this pin.
+compile_tunnell_reduction() {
+  local name=$1 blob=$2
+  git -C "$repo" cat-file blob "$blob" |
+    awk 'BEGIN {print "module"} /^import / {print "public " $0; next} !started {print "@[expose] public section"; started=1} {print}' > "$build/$name.lean"
+  compile "$build" "$name"
+}
+compile_tunnell_reduction OMAReductions/R_CongruentNumber_Tunnell_even_R1 79638a1ba056eddc686b50350a94523e07c8a408
+compile_tunnell_reduction OMAReductions/R_CongruentNumber_Tunnell_even_R1_H2_R1 eec4e6d2b295d74d27fa5d4286f594ac66e25007
+period_module=CW_T_R1_H2_R1_H1
+{
+  git -C "$repo" cat-file blob 74b8e6debf57f1b92f5189debe9c6b25a4be87f7 |
+    awk 'BEGIN {print "module"} /^import / {print "public " $0; next} /^def (indices|quatShell) \(/ {print "noncomputable " $0; next} {print}'
+  echo
+  echo 'public theorem VerifiedCW.CW_T_R1_H2_R1_H1 : OMA.R_CongruentNumber_Tunnell_even_R1_H2_R1.H1 := OMA.solution'
+} > "$build/$period_module.lean"
+compile "$build" "$period_module"
+compile "$here" BSDTunnellEuler
+compile "$here" BSDTunnellPeriods
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -195,6 +216,7 @@ import BSDMixedPairFamily
 import BSDOddPairFamily
 import BSDNormalizedTwists
 import BSDCentralMagnitude
+import BSDTunnellPeriods
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -489,5 +511,9 @@ import BSDCentralMagnitude
 #print axioms BSDCentralMagnitude.even_gap
 #print axioms BSDCentralMagnitude.withinGap_iff
 #print axioms BSDCentralMagnitude.arithmetic_iff_gap
+#print axioms BSDTunnellEuler.hasProd
+#print axioms BSDTunnellEuler.even_triangle_of_coates
+#print axioms BSDTunnellPeriods.base_rational
+#print axioms BSDTunnellPeriods.odd_central_rational
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
