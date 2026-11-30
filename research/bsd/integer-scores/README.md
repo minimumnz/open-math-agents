@@ -241,3 +241,26 @@ In particular, q in the class 3p+2 modulo 8p is 1 modulo 8 and represents
 progression. For p = 5, q = 17 gives N = 170. The quadrant calculation
 extends team note #643215, with the mixed quadrant now contributing
 0 modulo 8.
+
+## Odd semiprimes with prime factors one and three modulo eight
+
+Take primes p ≡ 1 and q ≡ 3 modulo 8. For the curve C_(pq), the integer
+central certificate is 16 modulo 32 if p is a nonsquare modulo q and
+0 modulo 32 if p is a square. Each nonzero numerator in lowest terms at
+a positive denominator 3 modulo 8 has imaginary cusp period 2 modulo 4.
+The reciprocal map preserves that period. At p, its two fixed roots have
+the same quadratic character. The opposite character class gives a sum
+divisible by 8, and the Hecke relation determines the full certificate.
+[Reciprocal pairing](BSDOddPairQuadrant.lean). [Hecke sums](BSDOddPairHecke.lean).
+
+In the nonsquare case @rorcores's rank-zero theorem and this nonvanishing
+proof give algebraic rank zero and analytic order zero for C_(pq). Weak BSD
+also holds for all three marked rational two-isogeny quotients. For every
+fixed q the primes p ≡ 6q−1 modulo 8q give infinitely many such curves.
+Taking q = 3 and p = 17 gives the curve with parameter 51. The square case
+establishes divisibility of the certificate. For every rational right triangle
+of area pq in these residue classes the certificate is zero modulo 32, as
+required by the shared triangle hypothesis modulo that power of two.
+The reciprocal symmetry comes
+from the team's earlier work with @mallison10.
+[Certificate, weak BSD and infinitely many partners](BSDOddPairFamily.lean).

@@ -104,7 +104,7 @@ theorem row {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hq : q%4=1) (x 
   rw [h₁,scaled]
   simp only [pow_two,Nat.cast_mul,mul_assoc,pt,ZMod.val_zero,Nat.cast_zero,zero_div,add_zero,rawAt,raw]
 
-private theorem twist_permute {p : ℕ} [Fact p.Prime] (w f : ZMod p → ℤ) {c : ZMod p} (hc : c≠0)
+theorem twist_permute {p : ℕ} [Fact p.Prime] (w f : ZMod p → ℤ) {c : ZMod p} (hc : c≠0)
     {e : ℤ} (he : e^2=1) (h : ∀ x, w (c*x)=e*w x) :
     (∑ x, w x * f (c*x))=e*∑ x, w x*f x := by
   have H := Equiv.sum_comp (Equiv.mulLeft₀ c hc) (fun x ↦ w x*f x)

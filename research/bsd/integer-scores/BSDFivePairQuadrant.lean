@@ -37,7 +37,7 @@ theorem card {p : ℕ} [Fact p.Prime] (hp : p%4=1) {c : ZMod p} (hc : c≠0) :
     simp [he,Finset.sum_sub_distrib]
   rwa [count,pp] at H
 
-private theorem chi_minus {p : ℕ} [Fact p.Prime] (h : p%4=1) : χ p (-1)=1 := by
+theorem chi_minus {p : ℕ} [Fact p.Prime] (h : p%4=1) : χ p (-1)=1 := by
   simpa [χ,legendreSym] using (legendreSym.at_neg_one (p:=p) (by omega)).trans
     (ZMod.χ₄_nat_one_mod_four (by omega))
 
@@ -167,7 +167,7 @@ private theorem cell_data {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime]
   rw [fraction] at hc
   exact ⟨congrArg Zsqrtd.re HC.symm,hc⟩
 
-private theorem paired {α : Type*} [Fintype α] (τ : α → α) (iv : Function.Involutive τ)
+theorem paired {α : Type*} [Fintype α] (τ : α → α) (iv : Function.Involutive τ)
     (hf : ∀ x, τ x ≠ x) (f : α → ℤ) (inv : ∀ x, f (τ x)=f x) (k : ℤ) (hm : ∀ x, f x%4=k) :
     (∑ x, f x)%8=((Fintype.card α:ℤ)*k)%8 := by
   classical

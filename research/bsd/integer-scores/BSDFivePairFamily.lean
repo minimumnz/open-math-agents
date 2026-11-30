@@ -47,11 +47,11 @@ theorem signed_pair {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p
     (trace_mod ip.out hp) (trace_mod iq.out hq) hx hy (quadrant hne hp hq) he ?_ hV hW H
   rw [hU]; ring
 
-private theorem fin_sum {n : ℕ} [NeZero n] (f : ZMod n → ℤ) :
+theorem fin_sum {n : ℕ} [NeZero n] (f : ZMod n → ℤ) :
     (∑ x : Fin n, f (x.val:ZMod n))=∑ x, f x :=
   (Fin.sum_univ_eq_sum_range (fun i : ℕ ↦ f (i:ZMod n)) n).trans (OMABL.leadB_sum_range_zmod n f)
 
-private theorem character {p : ℕ} [Fact p.Prime] (x : ℕ) : jacobiSym x p=χ p (x:ZMod p) := by
+theorem character {p : ℕ} [Fact p.Prime] (x : ℕ) : jacobiSym x p=χ p (x:ZMod p) := by
   rw [← jacobiSym.legendreSym.to_jacobiSym]; simp [legendreSym,χ]
 
 theorem certificate_eq {p q : ℕ} [ip : Fact p.Prime] [iq : Fact q.Prime] (hne : p≠q)
