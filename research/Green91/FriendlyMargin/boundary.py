@@ -26,6 +26,7 @@ def boundary():
     qmin=arb('1.25').erfc()/2
     c=(-arb('1.25')**2/(1-delta)).exp()/pi
     # H(b)<=b*(1-log b); sqrt(b)*(1-log b-log qmin) is increasing here.
+    assert qmin > 0 and delta.log()+qmin.log() <= -1
     assert delta.sqrt()*(1-delta.log()-qmin.log()) < (1-delta)*c
     # Outside that alpha range the quadratic penalty dominates.
     assert 2*arb(2).log()+2*H(delta)-2 < 2*f1low

@@ -47,7 +47,7 @@ Integrating \(f_b\) over \([1-b,1]\) gives \(Q(z)-f(1-b,z)\ge c\sqrt b\), since 
 \[
  F_2-2F_1(y)\le 2b(1-\log b-\log q_0)-2(1-b)c\sqrt b<0 .
 \]
-For the last inequality, \(\sqrt b(1-\log b-\log q_0)\) is increasing for \(0<b\le\delta\) by differentiation. The verifier checks the strict inequality at \(\delta\). At \(b=0\) the zero-weight class is omitted and \(F_2=-2x^2+2F_1(y)\). Taking \(x=0\) and maximizing in \(y\) attains the required endpoint value.
+For the last inequality, \(\sqrt b(1-\log b-\log q_0)\) is increasing for \(0<b\le\delta\) by differentiation. The verifier checks the strict inequality at \(\delta\). [Boundary.lean](Boundary.lean) proves the loss bound by differentiating in \(u=\sqrt b\), and proves the full strict score comparison from the scalar tests at \(\delta\) and the threshold bound. The theorem applies at every positive overlap up to that endpoint. At \(b=0\) the zero-weight class is omitted and \(F_2=-2x^2+2F_1(y)\). Taking \(x=0\) and maximizing in \(y\) attains the required endpoint value.
 
 ## Central interval and Hessian
 
