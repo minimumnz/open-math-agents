@@ -5767,6 +5767,124 @@
     "BSDWeilTheta"
    ],
    "sha256": "baa1852f26a99c63601aad39cf6dfe1c75a8859165576f5fc897946bef60adaa"
+  },
+  {
+   "name": "BSDUnaryResidues",
+   "file": "BSDUnaryResidues.lean",
+   "imports": [
+    "BSDUnaryThetaFourier"
+   ],
+   "sha256": "a83c83b44d5809827c726cd2f3b2c28202d4fa3ef0966af973989c1eed36424d"
+  },
+  {
+   "name": "BSDTheta23Gluing",
+   "file": "BSDTheta23Gluing.lean",
+   "imports": [
+    "BSDUnaryThetaFourier"
+   ],
+   "sha256": "41b6dd67413ace353108fafe4a9247120f4572c83a9daada39971d3cf0796791"
+  },
+  {
+   "name": "BSDTheta23Inversion",
+   "file": "BSDTheta23Inversion.lean",
+   "imports": [
+    "BSDTheta23Gluing",
+    "BSDUnaryResidues"
+   ],
+   "sha256": "3159c539a41d07a0171dec7c2cc2a79366f492fd685d050748be66b38460ed96"
+  },
+  {
+   "name": "BSDTheta23Translation",
+   "file": "BSDTheta23Translation.lean",
+   "imports": [
+    "BSDTheta23Gluing",
+    "BSDUnaryResidues"
+   ],
+   "sha256": "a6c949b1c3cc08eb61723f10d5af790b4a0c29b3f530427a437cbea2a3b7ba29"
+  },
+  {
+   "name": "BSDTheta23Vacuum",
+   "file": "BSDTheta23Vacuum.lean",
+   "imports": [
+    "BSDTheta23Gluing",
+    "BSDBinaryHolomorphic",
+    "BSDLevel92Theta"
+   ],
+   "sha256": "a2006fb6bce9764072c0e89619b64f4f906a6a8f2ed657a3dccd7c8204aaed12"
+  },
+  {
+   "name": "BSDTheta23Rows",
+   "file": "BSDTheta23Rows.lean",
+   "imports": [
+    "BSDTheta23Inversion",
+    "BSDTheta23Translation",
+    "BSDTheta23Vacuum",
+    "BSDTheta23Scalar"
+   ],
+   "sha256": "388d4c5fcc57ca9c5e0f215e832fc1a7d72770af6586ec155c7844d886c54355"
+  },
+  {
+   "name": "BSDTheta23Character",
+   "file": "BSDTheta23Character.lean",
+   "imports": [
+    "BSDTheta23Rows"
+   ],
+   "sha256": "7fa6e6102eea5458cfaaf28ab262380a034c47c29938929470852ceb1d097d4e"
+  },
+  {
+   "name": "BSDTheta23Cusps",
+   "file": "BSDTheta23Cusps.lean",
+   "imports": [
+    "BSDTheta23Character"
+   ],
+   "sha256": "1b3e7ba6986f3e3b6634f4a9e8d75bc969faf0b365d299156a29993dca31506e"
+  },
+  {
+   "name": "BSDLevel92Scaling",
+   "file": "BSDLevel92Scaling.lean",
+   "imports": [
+    "BSDTheta23Character",
+    "BSDGamma92Index"
+   ],
+   "sha256": "e2566d91f30f13815ae6441d3a4d9e28c6a2f6777ab13e1f0b7c38be451d149a"
+  },
+  {
+   "name": "BSDBinaryThetaDilation",
+   "file": "BSDBinaryThetaDilation.lean",
+   "imports": [
+    "BSDBinaryHolomorphic",
+    "BSDThetaProducts"
+   ],
+   "sha256": "82009feb0fc1eda90dec6e03f3fda7e8c1549a772840d9b4e8db63270cab2db7"
+  },
+  {
+   "name": "BSDLevel92PairForms",
+   "file": "BSDLevel92PairForms.lean",
+   "imports": [
+    "BSDTheta23Cusps",
+    "BSDLevel92Scaling",
+    "BSDBinaryThetaDilation"
+   ],
+   "sha256": "79a3584361bd608e1bea46bda2f2a7d906371492c6bb8c32e10445adc6329e28"
+  },
+  {
+   "name": "BSDLevel92ThetaPolynomials",
+   "file": "BSDLevel92ThetaPolynomials.lean",
+   "imports": [
+    "BSDLevel92Inputs",
+    "BSDTheta23Vacuum"
+   ],
+   "sha256": "8180a7a3032d187d353cf0ea453576cec52ae8f15bde0575af4fea1990da29da"
+  },
+  {
+   "name": "BSDLevel92DifferentialIdentity",
+   "file": "BSDLevel92DifferentialIdentity.lean",
+   "imports": [
+    "BSDLevel92PairForms",
+    "BSDLevel92ThetaPolynomials",
+    "BSDLevel92ThetaForms"
+   ],
+   "sha256": "a34f5337b12212742590665890b02ff9b7dc856b8950c8daccf7ce6abf15c4ca"
   }
  ],
  "audit": [
@@ -6550,7 +6668,53 @@
   "BSDTheta23Scalar.transform_S",
   "BSDTheta23Scalar.transform_T",
   "BSDUnaryThetaFourier.decomposition",
-  "BSDUnaryThetaFourier.inversion"
+  "BSDUnaryThetaFourier.inversion",
+  "BSDUnaryResidues.index_add",
+  "BSDUnaryResidues.index_mod",
+  "BSDUnaryResidues.index_neg",
+  "BSDUnaryResidues.translate",
+  "BSDUnaryResidues.phase_cast",
+  "BSDUnaryResidues.orthogonal",
+  "BSDTheta23Gluing.residue",
+  "BSDTheta23Gluing.label_index",
+  "BSDTheta23Gluing.index_label",
+  "BSDTheta23Gluing.phase_index",
+  "BSDTheta23Gluing.sum_fiber",
+  "BSDTheta23Inversion.contraction",
+  "BSDTheta23Inversion.inversion",
+  "BSDTheta23Translation.translation",
+  "BSDTheta23Vacuum.vacuum",
+  "BSDTheta23Rows.nontrivial",
+  "BSDTheta23Rows.row_T",
+  "BSDTheta23Rows.row_S_factor",
+  "BSDTheta23Rows.vacuum_row",
+  "BSDTheta23Rows.factor_one",
+  "BSDTheta23Rows.row_S",
+  "BSDTheta23Character.covariance",
+  "BSDTheta23Character.nonzero_gauss",
+  "BSDTheta23Character.at_column_zero",
+  "BSDTheta23Character.transform",
+  "BSDTheta23Cusps.unary_bounded",
+  "BSDTheta23Cusps.component_bounded",
+  "BSDTheta23Cusps.row_bounded",
+  "BSDTheta23Cusps.all_slashes",
+  "BSDLevel92Scaling.matrix",
+  "BSDLevel92Scaling.det_pos",
+  "BSDLevel92Scaling.action",
+  "BSDLevel92Scaling.old_value",
+  "BSDLevel92Scaling.slash",
+  "BSDBinaryThetaDilation.at_multiple",
+  "BSDBinaryThetaDilation.off_multiple",
+  "BSDBinaryThetaDilation.theta_scaled",
+  "BSDLevel92PairForms.old_expansion",
+  "BSDLevel92PairForms.pair_expansion",
+  "BSDLevel92ThetaPolynomials.numerator_eq",
+  "BSDLevel92ThetaPolynomials.denominator_eq",
+  "BSDLevel92ThetaPolynomials.twice_differential",
+  "BSDLevel92DifferentialIdentity.weight_two",
+  "BSDLevel92DifferentialIdentity.identity",
+  "BSDLevel92DifferentialIdentity.trace_mod",
+  "BSDLevel92DifferentialIdentity.weakBSD"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6598,6 +6762,7 @@
   "BSDLevel92ThetaForms",
   "BSDBinaryUnipotents",
   "BSDTheta23Scalar",
-  "BSDUnaryThetaFourier"
+  "BSDUnaryThetaFourier",
+  "BSDLevel92DifferentialIdentity"
  ]
 }
