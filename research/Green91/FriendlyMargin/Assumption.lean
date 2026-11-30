@@ -1,5 +1,7 @@
 import Central
 import Mesh
+import EndpointNumbers
+import CriticalNumbers
 
 /-! The numerical interface and the variational conclusion of MSS Assumption 1.5. -/
 namespace FriendlyGaussian
@@ -13,13 +15,6 @@ abbrev cutoff : ℝ := -0.0000003
 /-- Each interval comparison uses a pair of test thresholds, or one test
 threshold when the first nonpositive summand has been discarded. -/
 structure NumericalBounds : Prop where
-  criticalLo : 0 < firstScore 0.24841951 (-0.445183267)
-  criticalHi : firstScore 0.24841959 (-0.44518333) + (firstSlope 0.24841959 (-0.44518333))^2/4 < 0
-  peakLower : cutoff < 4*firstScore gammaHi (-0.4451833)
-  endpointLog : log delta + log (Q 1.25) ≤ -1
-  endpointLoss : √delta*(1-log delta-log (Q 1.25)) <
-    (1-delta)*(exp (-(1.25^2)/(1-delta))/π)
-  largeThreshold : 2*log 2+2*binEntropy delta-2 < 2*firstScore gammaHi (-0.4451833)
   partitions : ∃ p, readPartitions = .ok p ∧
     p.reduced.All (fun l u _ w => 2*log 2+2*binEntropy u+tangentBound gammaLo (1-l) (1-u) w
       < cutoff) delta 0.001 ∧
@@ -54,11 +49,21 @@ structure VariationalConclusion (γ v : ℝ) : Prop where
   curvature : ∀ db dx dy : ℝ, dx≠0 ∨ dy≠0 ∨ db≠0 →
     deriv^[2] (fun t => score γ (1/2+t*db) (v+t*dx) (v+t*dy)) 0 < 0
 
+theorem certified_near_zero {γ b : ℝ} (mem : γ∈Icc gammaLo gammaHi) (hb : 0<b) (hu : b≤delta)
+    (x y : ℝ) : score γ b x y < 2*firstPeak γ := by
+  have hr : |γ|+1≤1.25 := by
+    rw [abs_of_nonneg ((by norm_num [gammaLo] : 0≤gammaLo).trans mem.1)]
+    exact (add_le_add_left mem.2 1).trans (by norm_num [gammaHi])
+  apply near_endpoint_strict hb hu (by norm_num) hr (Q_pos _) endpoint_log_numeric endpoint_loss_numeric _ x y
+  have floor := (firstScore_le_peak gammaHi (-0.4451833)).trans (firstPeak_strictAnti.antitone mem.2)
+  have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
+  exact endpoint_far_numeric.trans (by dsimp [cutoff] at low₄; linarith)
+
 theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     ∃ v, VariationalConclusion γ v := by
   obtain ⟨p,_,smallChecks,fullChecks⟩ := h.partitions
   have floor := (firstScore_le_peak gammaHi (-0.4451833)).trans (firstPeak_strictAnti.antitone mem.2)
-  have low₄ : cutoff<4*firstPeak γ := h.peakLower.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
+  have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
   have low₂ : cutoff<2*firstPeak γ := by dsimp [cutoff] at low₄ ⊢; linarith
   have faces (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) := (overlap_cell hs).choose_spec
   have edge (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) :=
@@ -93,11 +98,7 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
     rcases eq_or_lt_of_le hb.1 with eq|pos
     · subst b; rw [endpoint_score]; nlinarith [sq_nonneg x,firstScore_le_peak γ y]
     by_cases small : b≤delta
-    · have hr : |γ|+1≤1.25 := by
-        rw [abs_of_nonneg ((by norm_num [gammaLo] : 0≤gammaLo).trans mem.1)]
-        exact (add_le_add_left mem.2 1).trans (by norm_num [gammaHi])
-      exact (near_endpoint_strict pos small (by norm_num) hr (Q_pos _) h.endpointLog h.endpointLoss
-        (h.largeThreshold.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))) x y).le
+    · exact (certified_near_zero mem pos small x y).le
     obtain ⟨l,u,_,w,hl,lb,bu,hu,box⟩ := p.reduced.cover smallChecks ⟨le_of_not_ge small,hb.2⟩
     exact ((reduced_box_bound (lt_of_lt_of_le (by norm_num [delta]) hl) lb bu (hu.trans (by norm_num)) mem.1 w x y).trans_lt box).le.trans low₂.le
   · refine ⟨1/2,by constructor <;> norm_num,v,v,?_⟩
@@ -111,11 +112,17 @@ theorem VariationalConclusion.suprema {γ v : ℝ} (h : VariationalConclusion γ
     sSup (scoreValues γ 0 0.001)=2*firstPeak γ ∧
       sSup (scoreValues γ 0.001 0.999)=4*firstPeak γ := ⟨h.endpoint.csSup_eq,h.interior.csSup_eq⟩
 
+/-- The calibrated critical parameter exists and is unique with no interval-oracle hypothesis. -/
+theorem certified_critical_parameter :
+    ∃ c∈Ioo (0.24841951:ℝ) 0.24841959, firstPeak c=0 ∧ ∀ η, firstPeak η=0 → η=c :=
+  critical_bracket (by norm_num) critical_low_numeric critical_high_numeric
+
 theorem assumption_1_5 (h : NumericalBounds) :
     ∃ c, firstPeak c=0 ∧ (∀ η, firstPeak η=0 → η=c) ∧
       ∀ γ∈Icc (c-10^(-25:ℤ)) (c+10^(-25:ℤ)), ∃ v, VariationalConclusion γ v := by
-  obtain ⟨c,hc,unique,win⟩ := critical_window h.criticalLo h.criticalHi
+  obtain ⟨c,hc,unique,win⟩ := critical_window critical_low_numeric critical_high_numeric
   exact ⟨c,hc,unique,fun _ hm => variational_conclusion h (win hm)⟩
 
+#print axioms certified_critical_parameter
 #print axioms assumption_1_5
 end FriendlyGaussian
