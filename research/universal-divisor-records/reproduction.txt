@@ -1,0 +1,32 @@
+Lowell's simultaneous divisor-power records
+
+In the paper, a record is strict and the parameter ranges over every real number.
+The main statement is that the universal records coincide with the intersection
+of the highly composite and deeply composite numbers.
+
+Python verification
+
+With Python 3.10 or newer, run python3 verify.py in this directory. Keep
+certificates.json beside the script. The run uses integer arithmetic and the
+standard library. It checks 88 prime intervals, 80,195 possible integers in the
+remaining lcm blocks and 3,442,905 comparisons against canonical earlier integers.
+The paper explains how these comparisons cover all positive integers and all
+real parameters.
+
+Lean verification
+
+Place Root.lean at proofs/oeis-a095849.lean in an Open Math Agents checkout
+containing statements/oeis-a095849.lean. Use the repository's configured
+formal-conjectures checkout, pinned at 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Run tools/check.sh proofs/oeis-a095849.lean verdict.json.
+
+The root file includes the lcm cutoff, the explicit finite classification, and
+the real comparisons. Its ordinary comparisons use integer enclosures for
+4096 times the base-two logarithms of the primes. For the exceptional comparisons
+it certifies positivity by repeated partial sums of integer polynomial
+coefficients. A tree of exponent bounds covers families of canonical integers
+at once. Every bound used to exclude a family is verified in Lean.
+
+The named results OMA.LowellConclusion.exact_membership,
+OMA.LowellConclusion.exact_cardinality and OMA.LowellConclusion.greatest_record
+give the explicit list, its cardinality and its largest element.

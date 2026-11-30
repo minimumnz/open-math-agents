@@ -1,0 +1,3 @@
+'OMA.LowellConclusion.exact_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LowellConclusion.exact_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LowellConclusion.greatest_record' depends on axioms: [propext, Classical.choice, Quot.sound]
