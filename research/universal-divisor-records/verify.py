@@ -5,7 +5,6 @@ Only the standard library is used. All comparisons are exact.
 """
 import json
 from bisect import bisect_left
-from fractions import Fraction
 from functools import lru_cache
 from math import isqrt, prod
 from pathlib import Path
@@ -134,24 +133,19 @@ def canonical_below(bound):
     yield from visit(1, 0, bound.bit_length(), [])
 
 
-def log_interval(x):
-    t = (x-1)/(x+1)
-    assert 0 <= t <= Fraction(1, 3)
-    a = 2*sum(t**(2*j+1)/(2*j+1) for j in range(40))
-    return a, a + 2*t**81/(81*(1-t*t))
-
-
-LOG2 = log_interval(Fraction(2))
+@lru_cache(None)
+def log_bounds(p):
+    # Bounds for 4096 * log_2(p) from integer binary lengths.
+    power = p**4096
+    return power.bit_length()-1, (power-1).bit_length()
 
 
 @lru_cache(None)
 def term(i, exponent):
     p = PRIMES[i]
-    k = p.bit_length()-1
-    a, b = log_interval(Fraction(p, 1 << k))
-    l, u = (1 << 80)*(a+k*LOG2[0]), (1 << 80)*(b+k*LOG2[1])
+    lower, upper = log_bounds(p)
     e = exponent+1
-    return (p**e, e*l.__floor__(), e*u.__ceil__(), 1 << i, e)
+    return p**e, e*lower, e*upper, 1 << i, e
 
 
 def threshold_lists(a, b):
