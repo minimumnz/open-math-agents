@@ -3,3 +3,4 @@
 # R2.H1.R2 stays open).
 154179  # proof of mo-368608, whose statement is vacuous (#154637); held until the statement fix is decided
 90504  # loops in review (orderunknown; statement of mse-4507749, pre-filed proof #91276 rejected), redo #152117; investigate
+159899  # refutation of oeis-a281900, whose statement is mis-stated (flagged 1e62c22e04, #159954); held until the statement fix is decided

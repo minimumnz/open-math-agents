@@ -197,8 +197,18 @@ sys.exit(0 if d.get("verdict") in ("rejected", "fault") and (r.startswith("does 
 # minutes), one the freshest group among heads older than the census (those check-proof never answered), the third
 # the group with the oldest pull request (the backlog drains in filing order).
 
+# All 64 shards: until 30 Nov shards 32-63 still fetched every open pull request's merge ref by name (about 35,000,
+# 100 per fetch) before their first pick. That took 66-85 minutes of their 90 (shard 35 at 12:22: 79 minutes, one PR
+# checked) and from 16:10 more than 90, so half the fleet timed out with no verdict at all. Their own routes are in
+# their artifacts like everyone else's (batch_routes.py publish runs on every shard).
 uses_pinned_refs() {
-  (( (SHARDS >= 8 && SHARD < 8) || (SHARDS == 64 && SHARD < 32) ))
+  (( (SHARDS >= 8 && SHARD < 8) || SHARDS == 64 ))
+}
+
+# No new fetch after the worker's deadline (or a stop): describe() could otherwise keep a shard fetching refs past its
+# job's limit, so it published nothing and its Stop step could not finish either. What was fetched is still described.
+past_deadline() {
+  (( ${BATCH_DEADLINE:-0} > 0 && $(date -u +%s) >= BATCH_DEADLINE )) || [[ -e "$BC/stop" ]]
 }
 
 # The workflow may already have loaded these routes. Read the same trusted
@@ -220,6 +230,7 @@ fetch_batch_refs() {
     print "+" $3 ":refs/oma/m/" $1
   }' "$BC/missing.txt")
   for (( offset=0; offset<${#refs[@]}; offset+=400 )); do
+    if past_deadline; then log "batch: deadline reached, $(( ${#refs[@]} - offset )) merge refs left unfetched"; return 0; fi
     chunk=("${refs[@]:offset:400}")
     if git -C "$WS" fetch -q --no-tags --depth 2 origin "${chunk[@]}" 2>/dev/null; then continue; fi
     named=()
@@ -275,8 +286,13 @@ describe() {
   if uses_pinned_refs; then
     fetch_batch_refs
   else
-    awk '{print "+refs/pull/" $1 "/merge:refs/oma/m/" $1}' "$BC/missing.txt" \
-      | xargs -r -n 100 git -C "$WS" fetch -q --no-tags --depth 2 origin 2>/dev/null || true
+    local -a named=()
+    mapfile -t named < <(awk '{print "+refs/pull/" $1 "/merge:refs/oma/m/" $1}' "$BC/missing.txt")
+    local offset
+    for (( offset=0; offset<${#named[@]}; offset+=100 )); do
+      if past_deadline; then log "batch: deadline reached, $(( ${#named[@]} - offset )) merge refs left unfetched"; break; fi
+      git -C "$WS" fetch -q --no-tags --depth 2 origin "${named[@]:offset:100}" 2>/dev/null || true
+    done
   fi
   git -C "$WS" for-each-ref --format='%(refname:lstrip=3) %(objectname)' refs/oma/m/ > "$BC/fetched.txt"
   awk 'FILENAME == ARGV[1] {f[$1] = $2; next} f[$1] == $3 {print $3}' "$BC/fetched.txt" "$BC/new.txt" > "$BC/new_m.txt"

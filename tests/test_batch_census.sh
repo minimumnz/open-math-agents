@@ -33,6 +33,11 @@ case $url in
   *check-proof.yml/runs\?status=*)
     # FAIL_FIRST: the first attempt of every slice of that status fails; FAIL_ALWAYS: every attempt does
     if [[ -n ${FAIL_ALWAYS:-} && $url == *status=$FAIL_ALWAYS* ]]; then exit 1; fi
+    if [[ -n ${FAIL_ALL:-} ]]; then exit 1; fi
+    # FAIL_OVER: a window of rejections longer than that many seconds always fails (GitHub's 502 on busy hours)
+    if [[ -n ${FAIL_OVER:-} && $url == *status=failure* ]]; then
+      r=${url#*created=}; (( $(date -u -d "${r#*..}" +%s) - $(date -u -d "${r%..*}" +%s) > FAIL_OVER )) && exit 1
+    fi
     if [[ -n ${FAIL_FIRST:-} && $url == *status=$FAIL_FIRST* ]] && ! grep -qxF "$url" "$FAKE/failed" 2>/dev/null; then
       echo "$url" >> "$FAKE/failed"; exit 1
     fi
@@ -68,5 +73,25 @@ run() { rm -rf "$T/out"; : > "$T/calls"; rm -f "$T/failed"; PATH="$T/bin:$PATH" 
 run env FAIL_FIRST=failure; grep -q "^11	$H1	" "$T/out/rej.tsv" && grep -q "^12	$H2	" "$T/out/rej.tsv"
 run env FAIL_ALWAYS=success; grep -q "^11	$H1	" "$T/out/rej.tsv" && ! grep -q "^12	" "$T/out/rej.tsv"
 grep -q "accepted runs from .* unreadable, skipped" "$T/log"
-! run env FAIL_ALWAYS=failure; grep -q "cannot list check-proof runs" "$T/log"
-echo "batch census: 15-minute slices, green heads skipped, first census unchanged, slice retries passed."
+# a window of rejections that keeps failing is read in 5-minute parts: nothing is lost
+run env FAIL_OVER=300 || { cat "$T/log"; exit 1; }
+grep -q "^11	$H1	" "$T/out/rej.tsv" && grep -q "^12	$H2	" "$T/out/rej.tsv"
+grep -q "read in 300-second parts" "$T/log"
+grep 'status=failure' "$T/calls" | grep -q "created=$(iso $((cursor - 21600)))..$(iso $((cursor - 21600 + 300)))"
+! grep -q "unreadable, skipped" "$T/log"
+# ... and in 1-minute parts when 5 minutes still fail
+run env FAIL_OVER=60 || { cat "$T/log"; exit 1; }
+grep -q "^11	$H1	" "$T/out/rej.tsv" && grep -q "read in 60-second parts" "$T/log"
+# rejections that stay unreadable are skipped with a warning: the census still succeeds and its cursor still advances
+# to the newest run it did read (the skipped windows are asked for again by the next census, inside its look-back)
+run env FAIL_ALWAYS=failure || { cat "$T/log"; exit 1; }
+grep -q "warning: rejected runs from .* unreadable, skipped" "$T/log"
+! grep -q "^11	" "$T/out/rej.tsv" && grep -q "^12	$H2	" "$T/out/rej.tsv"
+[[ $(cat "$T/out/cursor") == "$(iso $((cursor + 600)))" ]]
+# nothing readable at all: the cursor stays where the previous census left it (never moves backwards or empties)
+run env FAIL_ALWAYS=failure FAIL_ALL=1 || { cat "$T/log"; exit 1; }
+[[ $(cat "$T/out/cursor") == "$(iso "$cursor")" ]]
+# the split stops after its time budget: later failing windows are skipped whole, not split
+run env FAIL_OVER=300 CENSUS_SPLIT_BUDGET=-1 || { cat "$T/log"; exit 1; }
+! grep -q "second parts" "$T/log" && grep -q "warning: rejected runs" "$T/log"
+echo "batch census: 15-minute slices, green heads skipped, first census unchanged, slice retries, window splits and skips passed."

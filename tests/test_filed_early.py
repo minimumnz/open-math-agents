@@ -56,7 +56,7 @@ class FiledEarlyTest(unittest.TestCase):
         self.git("commit", "-qm", "prerequisite")
 
     def run_verdict(self, pid, verdict, reason, created="2026-11-30T07:00:00Z", added="2026-11-30T07:30:00Z", labels=(),
-                    merged_at=None):
+                    merged_at=None, title=None):
         main = self.git("rev-parse", "main")
         self.git("checkout", "-q", "-b", f"pr-{pid}")
         (self.source / "proofs").mkdir(exist_ok=True)
@@ -76,6 +76,8 @@ class FiledEarlyTest(unittest.TestCase):
         (self.slot / "artifact/verdict.json").write_text(json.dumps({"verdict": verdict, "reason": reason}))
         pr = {"number": 7, "state": "open", "base": {"ref": "main"}, "head": {"sha": head}, "changed_files": 1,
               "created_at": created, "draft": False, "labels": [{"name": n} for n in labels]}
+        if title is not None:
+            pr["title"] = title
         (self.root / "pr.json").write_text(json.dumps(pr))
         # the commits API answer for the prerequisite, as verdict_one.sh's --jq prints it: "<count> <oldest date>"
         prereq = (f"reductions/{pid.rsplit('.', 1)[0]}.lean" if ".R" in pid and pid.rsplit(".", 1)[1].startswith("H")
@@ -193,6 +195,31 @@ class FiledEarlyTest(unittest.TestCase):
         out, calls, reason = self.run_verdict("mo-5", "accepted", "kernel accepted", labels=("filed-early",))
         self.assert_closed(out, calls, reason, "statements/mo-5.lean")
         self.assertNotIn("/merge", calls)
+
+    def assert_untouched(self, out, calls, reason):
+        # an infrastructure proposal: no verdict of any kind reaches the pull request
+        self.assertIn("skip: infrastructure proposal", out)
+        for call in ("/merge", "/comments", "/labels", "state=closed", "commits?"):
+            self.assertNotIn(call, calls)
+        self.assertEqual(reason, "")
+        self.assertFalse((self.slot / "decision.txt").exists())
+
+    def test_infra_proposal_accepted_is_never_merged(self):
+        self.assert_untouched(*self.run_verdict("Erdos2.erdos_2", "accepted", "kernel accepted",
+                                                title="[infra] faster merger"))
+
+    def test_infra_proposal_any_case_and_rejection(self):
+        self.assert_untouched(*self.run_verdict("mo-11", "rejected", MISSING_STATEMENT.format(id="mo-11"),
+                                                title="  [INFRA]: batch census cache"))
+
+    def test_infra_proposal_not_closed_for_good(self):
+        self.assert_untouched(*self.run_verdict("mo-12", "accepted", "kernel accepted", labels=("filed-early",),
+                                                title="[Infra] lint speed-up"))
+
+    def test_infra_only_as_prefix(self):
+        out, calls, reason = self.run_verdict("Erdos3.erdos_3", "accepted", "kernel accepted",
+                                              title="Erdos3.erdos_3 [infra]")
+        self.assertIn("api -X PUT repos/example/test/pulls/7/merge", calls)
 
 
 if __name__ == "__main__":

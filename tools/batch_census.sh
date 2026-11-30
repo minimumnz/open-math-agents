@@ -57,24 +57,44 @@ done
 FROM=$(( $(date -u -d "${CURSOR:-2026-11-25T00:00:00Z}" +%s) - 21600 )); NOW=$(date -u +%s)
 SLICE=900; [ -n "$CURSOR" ] || SLICE=21600
 # Each slice is retried (a 502 on one of ~30 slices failed the whole census at 09:27 on 30 Nov, and with it the run).
-# A rejection list that still cannot be read stops the census, as before; a missing slice of accepted heads only
-# means those heads may be checked again, so the census goes on.
-list_check_runs() {  # $1 conclusion, $2 from (unix time): runs created since, as title, head, creation time
-  local A B TRY OK
-  for (( A = $2; A < NOW; A += SLICE )); do
-    B=$(( A + SLICE )); OK=0
-    for TRY in 1 2 3 4; do
-      if gh api --paginate "repos/$REPO/actions/workflows/check-proof.yml/runs?status=$1&per_page=100&created=$(date -u -d "@$A" +%FT%TZ)..$(date -u -d "@$B" +%FT%TZ)" \
-          --jq '.workflow_runs[] | [.display_title, .head_sha, .created_at] | @tsv' > "$T/slice.tsv"; then OK=1; break; fi
-      (( TRY < 4 )) && sleep $(( ${CENSUS_RETRY_PAUSE:-10} * TRY ))
-    done
-    if (( ! OK )); then
-      [[ $1 == success ]] && { echo "census: accepted runs from $(date -u -d "@$A" +%FT%TZ) unreadable, skipped" >&2; continue; }
-      echo "cannot list check-proof runs" >&2; exit 1
+# A slice that still fails is split (15 minutes, then 5, then 1) and its parts are read one by one: under load GitHub
+# answers a 15-minute window of the busy hours with a 502 or a cut-off body after ~10 s every time, while a 5-minute
+# window of the same hour comes back in 2 s (30 Nov, 15:29-18:00: every census failed on one such window, uploaded no
+# cursor, and so asked for the same windows again on every run). A part that cannot be read even then is skipped with
+# a warning: a missing rejection only means that head may be checked again, while a failed census stops every shard.
+# The cursor is the newest run actually read, so a skipped window stays inside the next census's 6-hour look-back and
+# is asked for again there; once the cursor is 6 hours past it, it is dropped for good (the census never stalls on it).
+# Splitting stops after CENSUS_SPLIT_BUDGET seconds of listing (the census job has 20 minutes): later failures skip.
+LIST_T0=$(date -u +%s)
+read_slice() {  # $1 conclusion, $2 from, $3 to (unix times): appends the runs to runs.tsv; fails when unreadable
+  local TRY
+  for TRY in 1 2 3; do
+    if gh api --paginate "repos/$REPO/actions/workflows/check-proof.yml/runs?status=$1&per_page=100&created=$(date -u -d "@$2" +%FT%TZ)..$(date -u -d "@$3" +%FT%TZ)" \
+        --jq '.workflow_runs[] | [.display_title, .head_sha, .created_at] | @tsv' > "$T/slice.tsv"; then
+      cat "$T/slice.tsv" >> "$T/runs.tsv"; return 0
     fi
-    cat "$T/slice.tsv" >> "$T/runs.tsv"
+    (( TRY < 3 )) && sleep $(( ${CENSUS_RETRY_PAUSE:-10} * TRY ))
   done
+  return 1
 }
+read_range() {  # $1 conclusion, $2 from, $3 to: read_slice, splitting a window that fails into smaller ones
+  local A SIZE=$(( $3 - $2 )) PART
+  read_slice "$1" "$2" "$3" && return 0
+  if (( SIZE > 900 )); then PART=900; elif (( SIZE > 300 )); then PART=300; elif (( SIZE > 60 )); then PART=60; else PART=0; fi
+  if (( PART == 0 || $(date -u +%s) - LIST_T0 > ${CENSUS_SPLIT_BUDGET:-600} )); then
+    SKIPPED=$(( SKIPPED + 1 ))
+    if [[ $1 == success ]]; then echo "census: accepted runs from $(date -u -d "@$2" +%FT%TZ) unreadable, skipped" >&2
+    else echo "census: warning: rejected runs from $(date -u -d "@$2" +%FT%TZ) to $(date -u -d "@$3" +%FT%TZ) unreadable, skipped (asked for again by the next census)" >&2; fi
+    return 0
+  fi
+  echo "census: runs ($1) from $(date -u -d "@$2" +%FT%TZ) failed, read in ${PART}-second parts" >&2
+  for (( A = $2; A < $3; A += PART )); do read_range "$1" "$A" $(( A + PART < $3 ? A + PART : $3 )); done
+}
+list_check_runs() {  # $1 conclusion, $2 from (unix time): runs created since, as title, head, creation time
+  local A
+  for (( A = $2; A < NOW; A += SLICE )); do read_range "$1" "$A" $(( A + SLICE )); done
+}
+SKIPPED=0
 list_check_runs failure "$FROM"
 # Heads check-proof accepted are not checked again either: their green run goes to the merger like any other
 # (tools/verdict_one.sh), and the shards' capacity goes to heads with no verdict at all (a run that never started,

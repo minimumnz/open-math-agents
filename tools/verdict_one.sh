@@ -55,6 +55,15 @@ if [[ $current_head != "$HEAD_SHA" ]]; then
   echo "skip: stale (head moved)"
   exit 0
 fi
+# An infrastructure proposal (title "[infra] ...", any case) is never a submission, whatever files it touches: no
+# verdict, comment, label, close or merge from here, ever. Maintainers review and merge those by hand.
+if jq -e '(.title // "") | test("^\\s*\\[infra\\]"; "i")' pr.json >/dev/null; then
+  if [[ -n ${OMA_ORDER_TICKET:-} ]]; then
+    { printf 'none\n' > "$OMA_ORDER_TICKET.path.tmp" && mv -- "$OMA_ORDER_TICKET.path.tmp" "$OMA_ORDER_TICKET.path"; } || true
+  fi
+  echo "skip: infrastructure proposal, left for a maintainer"
+  exit 0
+fi
 # The changed files and the checked file come from git (GitHub's merge ref of the pull request), which does not use
 # the API budget; the API is the fallback when the merge ref is missing or not at the checked commit.
 GITREF=0

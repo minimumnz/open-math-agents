@@ -41,6 +41,8 @@ lane() {  # $1 = lane number; works in lane_$1/ with its own base/ copy and prs.
   [ "$(jq -r .state pr.json)" = open ] || continue
   [ "$(jq -r .base.ref pr.json)" = main ] || continue   # only pull requests into main are merged
   jq -e '.labels | map(.name) | index("needs-human-review")' pr.json >/dev/null || continue
+  # an infrastructure proposal ("[infra] ..." title) is never merged automatically, whatever it touches
+  jq -e '(.title // "") | test("^\\s*\\[infra\\]"; "i") | not' pr.json >/dev/null || { echo "#$PR: infrastructure proposal, left for a person"; continue; }
   SHA=$(jq -r .head.sha pr.json)
   gh api "repos/$REPO/pulls/$PR/files" > files.json || continue
   if [ "$(jq 'length' files.json)" != 1 ] || [ "$(jq -r '.[0].status' files.json)" != added ]; then echo "#$PR: not a single new file, left for a person"; continue; fi
