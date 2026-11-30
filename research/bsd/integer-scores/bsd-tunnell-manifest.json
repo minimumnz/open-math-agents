@@ -142,6 +142,15 @@
    "file": "BSDMomentBlocks.lean"
   },
   {
+   "name": "BSDMordellClass61",
+   "imports": [
+    "BSDMordellHalfOrder",
+    "BSDMordellUnits61"
+   ],
+   "file": "BSDMordellClass61.lean",
+   "sha256": "c99ce1e64c0c8f56f0a83427280f7ae11ce6a15db5b112d90605b3282b6ffc40"
+  },
+  {
    "name": "BSDMordellCompanions",
    "imports": [
     "BSDMordellRankAndOrders",
@@ -210,6 +219,23 @@
    "sha256": "e49c988b657454d2bc9c5444a035b2163c6b18e17e3bbcbc6c90ac62e5cdeabd"
   },
   {
+   "name": "BSDMordellHalfCube",
+   "imports": [
+    "BSDMordellHalfOrder"
+   ],
+   "file": "BSDMordellHalfCube.lean",
+   "sha256": "484c254813513d1b96bf986d03aa65864e45a279e1f5e3b2a7d23633c9a6bbdd"
+  },
+  {
+   "name": "BSDMordellHalfOrder",
+   "imports": [
+    "BSDMordellOrdinaryDescent",
+    "QuadraticNumberFields.ClassGroup.Minkowski"
+   ],
+   "file": "BSDMordellHalfOrder.lean",
+   "sha256": "8070f0788ece3957147e6317b6b8284200f5b98a62ac1a3ef96569d57fe6e31e"
+  },
+  {
    "name": "BSDMordellNegative37",
    "imports": [
     "BSDMordellPell111",
@@ -266,6 +292,15 @@
    "sha256": "c95afb3a8f63379be44313514c0d2837b9d1d7e79c3d92e2a215b633093335a9"
   },
   {
+   "name": "BSDMordellReal61",
+   "imports": [
+    "BSDMordellClass61",
+    "BSDMordellHalfCube"
+   ],
+   "file": "BSDMordellReal61.lean",
+   "sha256": "5a2a97a56e0b9b1951fbeb35be3d782379dd9806a0fc2b77e65754a2edde6f90"
+  },
+  {
    "name": "BSDMordellRealClass",
    "imports": [
     "BSDMordellOrdinaryDescent",
@@ -305,6 +340,14 @@
    ],
    "file": "BSDMordellTripling.lean",
    "sha256": "14464a2eeaa0e13269b7b97be5a6d9e0f649ec2a00ae82fb947152a5c7303e0d"
+  },
+  {
+   "name": "BSDMordellUnits61",
+   "imports": [
+    "BSDMordellDescentClasses"
+   ],
+   "file": "BSDMordellUnits61.lean",
+   "sha256": "4f3b82b70d0179598b77a6f3b179d8f65acd5be6e02337589d3ec9d75dc1fb66"
   },
   {
    "name": "BSDOddCharacter",
@@ -4431,7 +4474,20 @@
   "BSDMordellNegative37.algebraic_rank",
   "BSDMordellNegative37.ranks",
   "BSDMordellNegative37.partner_ranks",
-  "BSDMordellNegative37.prime_table"
+  "BSDMordellNegative37.prime_table",
+  "BSDMordellHalfOrder.w_sq",
+  "BSDMordellHalfOrder.rad_sq",
+  "BSDMordellHalfOrder.data_of_point",
+  "BSDMordellHalfOrder.common",
+  "BSDMordellHalfOrder.stable_at_rad",
+  "BSDMordellUnits61.product",
+  "BSDMordellUnits61.of_unit",
+  "BSDMordellUnits61.unit_product",
+  "BSDMordellClass61.classNumber",
+  "BSDMordellClass61.real_classes",
+  "BSDMordellHalfCube.of_cube",
+  "BSDMordellHalfCube.of_multiple",
+  "BSDMordellReal61.cube"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -4444,6 +4500,7 @@
   "BSDRankFourPartners",
   "BSDMordellCompanions",
   "BSDMordellExceptionalCubes",
-  "BSDMordellNegative37"
+  "BSDMordellNegative37",
+  "BSDMordellReal61"
  ]
 }

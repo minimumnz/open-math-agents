@@ -683,3 +683,16 @@ compatibility edits and checksums for the imported modules.
 [Pell and local argument](BSDMordellPell111.lean) ·
 [Finite obstruction proofs](BSDMordellCubicObstructions.lean) ·
 [Frankie Wang’s quadratic field library](https://github.com/WangFrankie/QuadraticNumberFields)
+
+### The real descent for the positive twist at 61
+
+For every rational point on $y^2=x^3+61^3$, its descent class in the
+real quadratic field is a cube.
+The proof uses the half-integral basis, a Minkowski bound below four,
+and descent on the second integral coordinate to classify units modulo
+cubes. Each nontrivial unit class leads to an obstruction modulo 16.
+The rank argument for this curve also requires the partner descent in
+\(\mathbb Q(\sqrt{-183})\).
+[Real descent theorem](BSDMordellReal61.lean) ·
+[Ideal class computation](BSDMordellClass61.lean) ·
+[Unit descent](BSDMordellUnits61.lean)
