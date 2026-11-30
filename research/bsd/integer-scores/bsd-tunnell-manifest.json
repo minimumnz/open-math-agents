@@ -5546,6 +5546,23 @@
     "BSDOddThetaCoefficients"
    ],
    "sha256": "b273a89bfe2ef35807fc14bd581e88c891e2b1878dbbd15013bb451aec398027"
+  },
+  {
+   "name": "BSDInertCubic",
+   "file": "BSDInertCubic.lean",
+   "imports": [
+    "BSDHasseInvariant"
+   ],
+   "sha256": "cce3a0515b11486b80d99b6f1f15ce5d3643970e0e9d43824379c91e453f448c"
+  },
+  {
+   "name": "BSDLevel92PrimeParity",
+   "file": "BSDLevel92PrimeParity.lean",
+   "imports": [
+    "BSDInertCubic",
+    "BSDOddThetaCoefficients"
+   ],
+   "sha256": "aae958a2770839d0383b053956c9555c2456ada495856be6876a9a54a4bd5fec"
   }
  ],
  "audit": [
@@ -6249,7 +6266,11 @@
   "BSDOddThetaFricke.expansion",
   "BSDOddThetaFricke.inversion",
   "BSDOddThetaFricke.weakBSD_of_odd",
-  "BSDOddThetaFricke.weakBSD_of_remaining"
+  "BSDOddThetaFricke.weakBSD_of_remaining",
+  "BSDInertCubic.square_discriminant",
+  "BSDInertCubic.root_of_nonsquare",
+  "BSDLevel92PrimeParity.elliptic_trace_odd",
+  "BSDLevel92PrimeParity.inert"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6290,6 +6311,7 @@
   "BSDShortFrickeCriterion",
   "BSDLevel92Prefix",
   "BSDHasseInvariant",
-  "BSDOddThetaFricke"
+  "BSDOddThetaFricke",
+  "BSDLevel92PrimeParity"
  ]
 }
