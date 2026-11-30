@@ -78,3 +78,5 @@ uv run --with python-flint==0.9.0 python crosscheck.py
 ```
 
 The accompanying [Profile.lean](Profile.lean) checks the quadratic upper tangent, the Hessian Schur-complement implication, and the entropy curvature comparison with the Lean kernel. The Gaussian enclosures and the remaining analytic arguments use the derivations above and Arb. Both precision runs passed with FLINT 3.6.0. Only outward-rounded inequalities decide acceptance. The separate cross-check compared the probability evaluator with an angular integral at 40 points. It supplements the interval proof.
+
+[Gaussian.lean](Gaussian.lean) identifies the scalar tail with Gaussian measure, proves the angular and threshold integrals agree, and computes both partial derivatives of the overlap evaluator. [Envelope.lean](Envelope.lean) derives the profile curvature along a differentiable stationary branch and proves uniqueness of the center under symmetry and strict concavity. Each file can be checked independently with `lake env lean` in the formal-conjectures environment. The identification of the evaluator with the original two-variable Gaussian event still uses the mathematical derivation.
