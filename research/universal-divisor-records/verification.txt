@@ -1,0 +1,4 @@
+88 prime intervals verified
+80195 candidates in lcm blocks, 1914 deep records, 74 survivors
+3442905 earlier canonical comparisons, including 114 polynomial certificates
+Largest universal record: 35468006523084668025340848000
