@@ -573,11 +573,169 @@ theorem prime_power_nonintegral {p : ℕ} (hp : p.Prime) (e : ℕ) :
     · exact exclude5 _ hi
     · exact exclude7 _ hi
 
+/-- Digit lengths used after removing the full power of five from the reference scale. -/
+private abbrev digitsLen (n : ℕ) := (Nat.digits 10 n).length
+
+private lemma reflected_width {x B a H : ℕ} (hx : 0<x) (hB : 0<B)
+    (bound : 10^H*x ≤ 2^a*B) : digitsLen (x*5^a)+H ≤ digitsLen B+a := by
+  have hs : 10^H*(x*5^a) ≤ 10^a*B := by
+    calc 10^H*(x*5^a) = (10^H*x)*5^a := by ring
+         _ ≤ (2^a*B)*5^a := Nat.mul_le_mul_right _ bound
+         _ = 10^a*B := by rw [show (10:ℕ)=2*5 by decide,mul_pow]; ring
+  have h := digit_gap (Nat.mul_pos hx (by positivity)) hs
+  simpa [Nat.digits_base_pow_mul (by decide : 1<10) hB, digitsLen, Nat.add_comm] using h
+
+private lemma reflected_total {B e : ℕ} (hB : 1<B) (hq : 100≤B.minFac)
+    (hi : ∃ z : ℤ, S (B*5^e) = z) :
+    25 ∣ ∑ j ∈ Finset.range (e+1),
+       2^(e-j)*10^(digitsLen B+j-digitsLen (B*5^j)) := by
+  let n := B*5^e
+  let L := digitsLen n
+  let b := digitsLen B
+  let M := 5^(L-b+2)
+  let w := fun d : ℕ => d*10^(L-digitsLen d)
+  have hB0 : 0<B := by omega
+  have hBn : B≤n := Nat.le_mul_of_pos_right _ (by positivity : 0<5^e)
+  have hbL : b≤L := width_mono hBn
+  have h100 : 100≤B := hq.trans (Nat.minFac_le (by omega))
+  have hb2 : 2≤b := (Nat.lt_digits_length_iff (by decide : 1<10) B).mpr (by omega : 10^1≤B)
+  have main : M ∣ ∑ d ∈ n.divisors, w d :=
+    (pow_dvd_pow 5 (by omega : L-b+2≤L)).trans
+      ((pow_dvd_pow_of_dvd (by decide : 5∣10) L).trans ((integral_iff n).mp hi))
+  have rest : M ∣ ∑ d ∈ n.divisors with ¬ B ∣ d, w d := by
+    apply Finset.dvd_sum
+    intro d hd
+    obtain ⟨hd,missing⟩ := Finset.mem_filter.mp hd
+    obtain ⟨x,y,hx,hy,rfl⟩ := exists_dvd_and_dvd_of_dvd_mul (Nat.dvd_of_mem_divisors hd : d ∣ B*5^e)
+    obtain ⟨a,ha,rfl⟩ := (Nat.dvd_prime_pow (by decide : Nat.Prime 5)).mp hy
+    have hx0 := Nat.pos_of_dvd_of_pos hx hB0
+    have hnot : ¬ B ∣ x := fun h => missing (h.trans (dvd_mul_right x _))
+    have short := short_complement (dvd_refl B) hx hB0 hnot
+    have hsmall := (Nat.le_div_iff_mul_le (Nat.minFac_pos B)).mp short
+    have bound : 100*x≤2^a*B := by
+      calc 100*x ≤ B.minFac*x := Nat.mul_le_mul_right _ hq
+           _ = x*B.minFac := Nat.mul_comm _ _
+           _ ≤ B := hsmall
+           _ ≤ 2^a*B := Nat.le_mul_of_pos_left _ (by positivity)
+    have wd := reflected_width (a:=a) (H:=2) hx0 hB0 bound
+    have le : digitsLen (x*5^a) ≤ L := width_mono (Nat.le_of_dvd (Nat.mul_pos hB0 (pow_pos (by decide) e)) (Nat.dvd_of_mem_divisors hd))
+    have hm : M ∣ 5^(a+(L-digitsLen (x*5^a))) := pow_dvd_pow 5 (by change digitsLen (x*5^a)+2≤b+a at wd; omega)
+    rw [pow_add] at hm
+    exact hm.trans (Nat.mul_dvd_mul (dvd_mul_left _ x) (pow_dvd_pow_of_dvd (by decide : 5∣10) _))
+  have top : M ∣ ∑ d ∈ (B*5^e).divisors with B ∣ d, w d := by
+    change M ∣ ∑ d ∈ n.divisors with B ∣ d, w d
+    apply (Nat.dvd_add_iff_left rest).mpr
+    simpa only [Finset.sum_filter_add_sum_filter_not] using main
+  rw [multiple_divisors _ _ hB0, Finset.sum_image (by intro x hx y hy eq; exact Nat.eq_of_mul_eq_mul_left hB0 eq),
+      Nat.sum_divisors_prime_pow (by decide : Nat.Prime 5)] at top
+  have scaled := Nat.mul_dvd_mul_left (2^e) top
+  have top' : M ∣ (10^(L-b)*B)*(∑ j ∈ Finset.range (e+1),
+      2^(e-j)*10^(b+j-digitsLen (B*5^j))) := by
+    apply (dvd_mul_left M (2^e)).trans
+    rw [show (10^(L-b)*B)*(∑ j ∈ Finset.range (e+1), 2^(e-j)*10^(b+j-digitsLen (B*5^j))) = 2^e*(∑ j ∈ Finset.range (e+1), w (B*5^j)) from ?_]
+    · exact scaled
+    rw [Finset.mul_sum,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hj' : j≤e := by simpa using Finset.mem_range.mp hj
+    have wj := reflected_width (a:=j) (H:=0) hB0 hB0 (by simpa using (Nat.le_mul_of_pos_left B (by positivity : 0<2^j)))
+    have wL : digitsLen (B*5^j)≤L := width_mono (Nat.mul_le_mul_left B (Nat.pow_le_pow_right (by decide : 0<5) hj'))
+    change digitsLen (B*5^j)+0≤b+j at wj
+    change _ = 2^e*(B*5^j * 10^(L-digitsLen (B*5^j)))
+    calc
+      _ = B*2^(e-j)*(10^(L-b)*10^(b+j-digitsLen (B*5^j))) := by ring
+      _ = B*2^(e-j)*(10^j*10^(L-digitsLen (B*5^j))) := by
+          rw [←pow_add,←pow_add]; congr 2; omega
+      _ = _ := by
+          rw [show (10:ℕ)^j = 2^j*5^j by rw [←mul_pow]; norm_num,
+            show (2:ℕ)^e = 2^(e-j)*2^j by rw [←pow_add,Nat.sub_add_cancel hj']]
+          ring
+  have hb5 : (5:ℕ).Coprime B := (Nat.Prime.coprime_iff_not_dvd (by decide)).mpr (by
+    intro h; have := Nat.minFac_le_of_dvd (by decide : 2≤5) h; omega)
+  change 5^(L-b+2) ∣ _ at top'
+  rw [pow_add,show (10:ℕ)^(L-b) = 5^(L-b)*2^(L-b) by rw [←mul_pow]; norm_num,
+    Nat.mul_assoc,Nat.mul_assoc] at top'
+  have t := Nat.dvd_of_mul_dvd_mul_left (pow_pos (by decide : 0<5) (L-b)) top'
+  exact (((show (5:ℕ).Coprime 2 by decide).pow_right _).pow_left 2).dvd_of_dvd_mul_left t
+    |> ((hb5.pow_left 2).dvd_of_dvd_mul_left)
+
+private lemma reflected_finite (E : ℕ) (hE : E≤6) (B b : ℕ)
+    (lo : 10^b≤B) (up : B<10^b*10) :
+    ¬ 25 ∣ ∑ j ∈ Finset.range (E+1), 2^(E-j)*10^(b+1+j-digitsLen (B*5^j)) := by
+  intro bad
+  have c0 : 10^(b+1-digitsLen (B*1)) =
+      (if B*1<10^b*10 then 1 else 1 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c1 : 10^(b+2-digitsLen (B*5)) =
+      (if B*5<10^b*10 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c2 : 10^(b+3-digitsLen (B*25)) =
+      (if B*25<10^b*100 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  have c3 : 10^(b+4-digitsLen (B*125)) =
+      (if B*125<10^b*1000 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=2) lo up (by decide) (by decide)
+  have c4 : 10^(b+5-digitsLen (B*625)) =
+      (if B*625<10^b*1000 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=2) lo up (by decide) (by decide)
+  have c5 : 10^(b+6-digitsLen (B*3125)) =
+      (if B*3125<10^b*10000 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=3) lo up (by decide) (by decide)
+  have c6 : 10^(b+7-digitsLen (B*15625)) =
+      (if B*15625<10^b*100000 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=4) lo up (by decide) (by decide)
+
+  simp only [mul_one] at c0
+  interval_cases E <;> norm_num [Finset.sum_range_succ,Nat.add_assoc] at bad <;>
+    simp only [c0,c1,c2,c3,c4,c5,c6] at bad <;>
+    split_ifs at bad <;> norm_num at bad <;> omega
+
+theorem second_five_reflected {B e : ℕ} (hB : 1<B) (hi : ∃ z : ℤ, S (5^e*B) = z) :
+    B.minFac<100 := by
+  by_contra! hq
+  have hB0 : 0<B := by omega
+  rw [Nat.mul_comm] at hi
+  have bad := reflected_total hB hq hi
+  obtain ⟨b,lo,up⟩ := digit_decade hB0
+  have bl : digitsLen B=b+1 := by
+    have ll := (Nat.lt_digits_length_iff (by decide : 1<10) B).mpr lo
+    rw [←pow_succ] at up
+    have uu := (Nat.digits_length_le_iff (by decide : 1<10) B).mpr up
+    change (Nat.digits 10 B).length=b+1
+    omega
+  by_cases he : e≤6
+  · exact reflected_finite e he B b lo up (bl ▸ bad)
+  have ee : 7+(e-6)=e+1 := by omega
+  rw [←ee,Finset.sum_range_add] at bad
+  have tail : 25 ∣ ∑ j ∈ Finset.range (e-6),
+      2^(e-(7+j))*10^(digitsLen B+(7+j)-digitsLen (B*5^(7+j))) := by
+    apply Finset.dvd_sum
+    intro j _
+    have big : 10^2*B≤2^(7+j)*B :=
+      Nat.mul_le_mul_right _ ((by decide : 10^2≤2^7).trans (Nat.pow_le_pow_right (by decide : 0<2) (by omega)))
+    have wd := reflected_width (a:=7+j) (H:=2) hB0 hB0 big
+    exact dvd_mul_of_dvd_right ((by decide : 25∣10^2).trans (pow_dvd_pow 10 (by omega))) _
+  have front := (Nat.dvd_add_iff_left tail).mpr bad
+  have scaled : 25 ∣ 2^(e-6)*∑ j ∈ Finset.range (6+1),
+      2^(6-j)*10^(digitsLen B+j-digitsLen (B*5^j)) := by
+    rw [Finset.mul_sum]
+    have eq : ∀ j ∈ Finset.range 7, 2^(e-6)*(2^(6-j)*10^(digitsLen B+j-digitsLen (B*5^j))) =
+        2^(e-j)*10^(digitsLen B+j-digitsLen (B*5^j)) := by
+      intro j hj
+      have h := Finset.mem_range.mp hj
+      rw [←Nat.mul_assoc,←pow_add]
+      congr 2
+      omega
+    rw [Finset.sum_congr rfl eq]
+    exact front
+  have final := ((by decide : Nat.Coprime 25 2).pow_right (e-6)).dvd_of_dvd_mul_left scaled
+  exact reflected_finite 6 le_rfl B b lo up (bl ▸ final)
+
 /-- The two least distinct primes of any solution satisfy explicit absolute bounds. -/
 theorem first_two_primes {n : ℕ} (hn : 0<n) (hi : ∃ z : ℤ, S n = z) :
     ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ∣ n ∧ q ∣ n ∧ p<q ∧ p=n.minFac ∧
       (∀ t : ℕ, t.Prime → t ∣ n → p<t → q≤t) ∧
-      ((p=2 ∧ q<100) ∨ (p=3 ∧ (q=5 ∨ q=7)) ∨ (p=5 ∧ q<10000)) := by
+      ((p=2 ∧ q<100) ∨ (p=3 ∧ (q=5 ∨ q=7)) ∨ (p=5 ∧ q<100)) := by
   have hn1 : n ≠ 1 := by
     rintro rfl
     exact prime_power_nonintegral (by decide : Nat.Prime 2) 0 (by simpa using hi)
@@ -622,8 +780,7 @@ theorem first_two_primes {n : ℕ} (hn : 0<n) (hi : ∃ z : ℤ, S n = z) :
       have lo : 3<q := h ▸ hpq
       interval_cases q <;> norm_num at *
     · rw [h] at hi'
-      have hq' : q < 10000 := second_prime_bound (by decide) hb (by decide) (by decide)
-        (by decide) (by decide) (by decide) all_windows5 hi'
+      have hq' : q < 100 := second_five_reflected hb hi'
       exact Or.inr (Or.inr ⟨h,hq'⟩)
     · rw [h] at hi'
       have hq' : q < 10 := second_prime_bound (by decide) hb (by decide) (by decide)
@@ -639,7 +796,7 @@ open OMA.S_oeis_a276465 OMA.DecimalDivisors
 /-- The remaining divisor-count bound is needed only for the three surviving prime patterns. -/
 def H1 : Prop := ∀ n : ℕ, 0 < n →
     (∃ q : ℕ, q.Prime ∧ q ∣ n ∧ n.minFac < q ∧
-      ((n.minFac=2 ∧ q<100) ∨ (n.minFac=3 ∧ (q=5 ∨ q=7)) ∨ (n.minFac=5 ∧ q<10000))) →
+      ((n.minFac=2 ∧ q<100) ∨ (n.minFac=3 ∧ (q=5 ∨ q=7)) ∨ (n.minFac=5 ∧ q<100))) →
     (∃ z : ℤ, S n = z) → n.divisors.card ≤ 48
 
 /-- A finite classification, with a prime bound for pruning the search tree. -/

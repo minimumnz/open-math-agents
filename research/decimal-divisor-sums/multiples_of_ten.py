@@ -7,6 +7,7 @@ from sys import argv
 
 from flint import fmpz
 
+from fourth_prime import strip_bound
 from powers import check_pair
 from third_bound import bounds
 from two_primes import exponent_cutoff, survives
@@ -84,6 +85,7 @@ def classify(q, depth, stats):
     else:
         return hits, ("interior", q)
     verify(1, (1,), (2, 5, q), H)
+    stats["fourth prime bound"] = max(stats["fourth prime bound"], 10**H - 1)
     cut = exponent_cutoff(5, 10**H)
     stats["max H interior"] = max(stats["max H interior"], H)
     for fixed, cutoff, p, s in (
@@ -102,6 +104,7 @@ def classify(q, depth, stats):
             else:
                 return hits, ("face", q, fixed, e)
             verify(m, tuple(ds), (p, s), h)
+            stats["fourth prime bound"] = max(stats["fourth prime bound"], 10**h - 1)
             stats["faces"] += 1
             stats["max H face"] = max(stats["max H face"], h)
             A = exponent_cutoff(5 if (p, s) == (2, 5) else p, 10**h)
@@ -125,6 +128,13 @@ def classify(q, depth, stats):
                     )
                     verify(m * fprime**j, divisors, (free,), d)
                     hits.update(ys)
+                    last = exponent_cutoff(free, 10**d) - 1
+                    small = strip_bound(
+                        tuple(sorted(((fixed, e), (fprime, j)))), free, last
+                    )
+                    stats["fourth prime bound"] = max(
+                        stats["fourth prime bound"], 10**d - 1, small
+                    )
                     stats["lines"] += 1
                     stats["max H line"] = max(stats["max H line"], d)
     return hits, None

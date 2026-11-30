@@ -5,14 +5,14 @@ Write ℓ(d) for the number of decimal digits of a positive integer and let S(n)
 The following results impose no upper limit on n.
 
 * For every T, only finitely many solutions have at most T divisors. The proof gives an explicit computable bound and was checked in Lean.
-* Every solution has at least two distinct prime factors. If the smallest is 2, the second is below 100. If the smallest is 3, the second is 5 or 7. If the smallest is 5, the second is below 10,000. No other smallest prime occurs. Lean checks these bounds, including for numbers with arbitrarily many prime factors.
+* Every solution has at least two distinct prime factors. If the smallest is 2, the second is below 100. If the smallest is 3, the second is 5 or 7. If the smallest is 5, the second is below 100. No other smallest prime occurs. Lean checks these bounds, including for numbers with arbitrarily many prime factors.
 * Among integers with at most 48 divisors, the only solution is 16450. An exact enumeration visited 1,084,980 prefixes and evaluated 3,299,883 candidates. A second implementation visited the same 1,084,980 prefixes and independently recovered the same unique solution.
 * Among integers m p with 1 ≤ m ≤ 100,000,000 and p prime with p ∤ m, the only solution is 16450. Three choices of p give this number, namely 2, 7 and 47.
 * Among integers m p^e with 1 ≤ m ≤ 1000, p prime, p ∤ m and e ≥ 1, the only solution is 16450. In particular, no prime power works.
 * No solution has fewer than three distinct prime factors, even with unbounded primes and exponents. See the [two-prime exclusion](TWO-PRIMES.md).
-* Every solution has at least three distinct prime factors below 10^23. Every solution divisible by 10 has at least four distinct prime factors. The [third-prime argument and computations](THIRD-PRIME.md) cover all exponents.
+* Every solution has at least four distinct prime factors below 10^19, of which at least three are below 10,000. The [three-prime proof and exhaustive computation](THREE-PRIMES.md) treat all exponents. The known solution 16450 attains the minimum of four. It is the unique solution whose prime factors all divide 16450, and no 7-smooth number is a solution.
 
-Lean verifies the prime-power exclusion, the bounds on the two smallest primes and the finiteness theorem, as well as the numerator computation giving S(16450) = 9. The 48-divisor census, the two-prime exclusion, and the two bounded-cofactor searches use external exact arithmetic. The remaining hypotheses of the Lean reduction are a divisor-count bound for the three surviving prime patterns and the finite classification for T = 48. The unrestricted conjecture remains open.
+Lean verifies the prime-power exclusion, the bounds on the two smallest primes and the finiteness theorem, as well as the numerator computation giving S(16450) = 9. The divisor census, the exclusions of two- and three-prime supports, and the two bounded-cofactor searches use external exact arithmetic. The remaining hypotheses of the Lean reduction are a divisor-count bound for the three surviving prime patterns and the finite classification for T = 48. The unrestricted conjecture remains open.
 
 ## Bounding successive prime factors
 
@@ -30,6 +30,8 @@ Write n = B p^e, where p is the smallest prime divisor and p does not divide B. 
 For e < E, retain all e+1 multiples of B and cancel B, which is coprime to 10. For e ≥ E, write u = B p^(e−E) and retain only the multiples of u. The omitted multiples of B are at most u ≤ n/10^H. Cancel u modulo 5^H for p = 2, modulo 2^H for p = 5, and modulo 10^H for p = 3 or 7. The same argument with B = 1 excludes large prime powers directly. Small exponents are checked by evaluating the exact integer numerator.
 
 In each case the retained divisors have the form u, up, …, up^j. As u crosses a decade, each of these products gains one digit at a single rational threshold. The four Lean lemmas named `all_windows2`, `all_windows3`, `all_windows5`, and `all_windows7` exhaust those intervals and show a nonzero residue in every case. This proves q < 10^H, so p = 7 is impossible and p = 3 forces q = 5 or 7.
+
+For p = 5 one can instead clear the denominator relative to B. The surviving residue modulo 25 then depends only on the seven terms indexed by powers 5^a with a ≤ 6. The Lean lemma `second_five_reflected` checks these windows and improves the second-prime bound to 100. The [full derivation](THREE-PRIMES.md) uses both choices of scale to bound the third prime.
 
 ## Census by divisor count
 
