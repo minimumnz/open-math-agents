@@ -1,6 +1,7 @@
 import OMAStatements.S_oeis_a276465
 
-/-! A gap bound on consecutive prime factors of any integer whose decimal divisor sum is integral. -/
+/-! Prime-gap bounds, finiteness at fixed divisor count, exclusion of prime powers, and
+absolute bounds on the two least prime factors of any integral decimal divisor sum. -/
 namespace OMA.DecimalDivisors
 open OMA.S_oeis_a276465
 
@@ -215,13 +216,431 @@ theorem bounded_divisor_solutions_finite (T : ℕ) :
   change n ≤ (fun t : ℕ => 10*t^3)^[T] 1
   simpa only [one_mul] using h
 
+/-- Decimal length determines one switch per multiplier as u traverses a decade. -/
+lemma decimal_column {u b d h W : ℕ} (ulo : 10^b ≤ u) (uhi : u < 10^b * 10)
+    (dlo : 10^h ≤ d) (dhi : d < 10^(h+1)) :
+    (u*d < 10^b*10^(h+1) ∧
+      10^(b+W-(Nat.digits 10 (u*d)).length) = (10:ℕ)^(W-(h+1))) ∨
+    (10^b*10^(h+1) ≤ u*d ∧
+      10^(b+W-(Nat.digits 10 (u*d)).length) = (10:ℕ)^(W-(h+2))) := by
+  have len {j : ℕ} (lo : 10^b*10^j ≤ u*d) (hi : u*d < 10^b*10^(j+1)) :
+      (Nat.digits 10 (u*d)).length = b+j+1 := by
+    rw [← pow_add] at lo hi
+    have h₁ := (Nat.lt_digits_length_iff (by decide : 1<10) _).mpr lo
+    have h₂ := (Nat.digits_length_le_iff (by decide : 1<10) _).mpr hi
+    omega
+  by_cases cut : u*d < 10^b*10^(h+1)
+  · left
+    refine ⟨cut,?_⟩
+    rw [len (Nat.mul_le_mul ulo dlo) cut]
+    congr 1
+    omega
+  · right
+    refine ⟨by omega,?_⟩
+    have upper : u*d < 10^b*10^((h+1)+1) := by
+      calc u*d < (10^b*10)*10^(h+1) := Nat.mul_lt_mul'' uhi dhi
+           _ = _ := by rw [pow_succ (10:ℕ) (h+1)]; ring
+    rw [len (Nat.le_of_not_gt cut) upper]
+    congr 1
+    omega
+
+lemma decimal_weight {u b d h W : ℕ} (ulo : 10^b ≤ u) (uhi : u < 10^b*10)
+    (dlo : 10^h ≤ d) (dhi : d < 10^(h+1)) :
+    10^(b+W-(Nat.digits 10 (u*d)).length) =
+      (if u*d < 10^b*10^(h+1) then 10^(W-(h+1)) else 10^(W-(h+2)) : ℕ) := by
+  rcases decimal_column (W:=W) ulo uhi dlo dhi with h|h
+  · rw [if_pos h.1]; exact h.2
+  · rw [if_neg (Nat.not_lt.mpr h.1)]; exact h.2
+
+/-- Divisors divisible by u in u*a are exactly u times the divisors of a. -/
+lemma multiple_divisors (u a : ℕ) (hu : 0<u) :
+    (u*a).divisors.filter (fun d => u ∣ d) = a.divisors.image (fun i => u*i) := by
+  ext d
+  simp only [Finset.mem_filter, Finset.mem_image, Nat.mem_divisors]
+  constructor
+  · rintro ⟨⟨hd,hn⟩,i,rfl⟩
+    exact ⟨i,⟨Nat.dvd_of_mul_dvd_mul_left hu hd,by aesop⟩,rfl⟩
+  · rintro ⟨i,⟨hi,ha⟩,rfl⟩
+    exact ⟨⟨Nat.mul_dvd_mul_left u hi,Nat.mul_ne_zero hu.ne' ha⟩,dvd_mul_right u i⟩
+
+lemma digit_gap {d n H : ℕ} (hd : 0<d) (hs : 10^H*d ≤ n) :
+    (Nat.digits 10 d).length + H ≤ (Nat.digits 10 n).length := by
+  have hpos : 0 < (Nat.digits 10 d).length :=
+    (Nat.lt_digits_length_iff (by decide : 1<10) _).mpr (by simpa using (show 1≤d by omega))
+  obtain ⟨k,hk⟩ : ∃ k, (Nat.digits 10 d).length = k+1 :=
+    ⟨(Nat.digits 10 d).length-1,by omega⟩
+  have lo : 10^k ≤ d := (Nat.lt_digits_length_iff (by decide : 1<10) _).mp (by omega)
+  have lo' : 10^(H+k) ≤ n := by rw [pow_add]; exact (Nat.mul_le_mul_left _ lo).trans hs
+  have hh := (Nat.lt_digits_length_iff (by decide : 1<10) _).mpr lo'
+  omega
+
+/-- At the true decimal scale, all divisors at most n/10^H disappear modulo r^H.
+The factor on the left accounts for any extra places in the chosen common scale L. -/
+lemma top_window {u p E r H L : ℕ} (hp : p.Prime) (hu : 0<u) (hr : r ∣ 10)
+    (hc : r.Coprime u) (hscale : H ≤ (Nat.digits 10 (u*p^E)).length)
+    (hL : (Nat.digits 10 (u*p^E)).length ≤ L)
+    (small : ∀ d, d ∣ u*p^E → ¬ u ∣ d → 10^H*d ≤ u*p^E)
+    (hi : ∃ z : ℤ, S (u*p^E) = z) :
+    r^H*10^(L-(Nat.digits 10 (u*p^E)).length) ∣
+      ∑ j ∈ Finset.range (E+1), p^j*10^(L-(Nat.digits 10 (u*p^j)).length) := by
+  let n := u*p^E
+  let w := (Nat.digits 10 n).length
+  let f := fun d : ℕ => d*10^(w-(Nat.digits 10 d).length)
+  have hn : 0<n := Nat.mul_pos hu (pow_pos hp.pos _)
+  have hmod : r^H ∣ 10^H := pow_dvd_pow_of_dvd hr _
+  have ha : r^H ∣ ∑ d ∈ n.divisors, f d :=
+    hmod.trans ((pow_dvd_pow 10 hscale).trans ((integral_iff n).mp hi))
+  have hRest : r^H ∣ ∑ d ∈ n.divisors with ¬ u ∣ d, f d := by
+    apply Finset.dvd_sum
+    intro d hd
+    obtain ⟨hd,hnot⟩ := Finset.mem_filter.mp hd
+    have hdn := Nat.dvd_of_mem_divisors hd
+    have hh := digit_gap (Nat.pos_of_dvd_of_pos hdn hn) (small d hdn hnot)
+    change (Nat.digits 10 d).length + H ≤ w at hh
+    exact hmod.trans (dvd_mul_of_dvd_right (pow_dvd_pow 10 (by omega : H ≤ w-(Nat.digits 10 d).length)) _)
+  have ht : r^H ∣ ∑ d ∈ n.divisors with u ∣ d, f d := by
+    apply (Nat.dvd_add_iff_left hRest).mpr
+    simpa only [Finset.sum_filter_add_sum_filter_not] using ha
+  change r^H ∣ ∑ d ∈ (u*p^E).divisors.filter (fun d => u ∣ d), f d at ht
+  rw [multiple_divisors u _ hu,Finset.sum_image (by intro x hx y hy hxy; exact Nat.eq_of_mul_eq_mul_left hu hxy),
+    Nat.sum_divisors_prime_pow hp] at ht
+  have core : r^H ∣ ∑ j ∈ Finset.range (E+1), p^j*10^(w-(Nat.digits 10 (u*p^j)).length) := by
+    apply (hc.pow_left H).dvd_of_dvd_mul_left
+    rw [Finset.mul_sum]
+    simpa only [f,mul_assoc] using ht
+  have scaled := Nat.mul_dvd_mul_right core (10^(L-w))
+  rw [Finset.sum_mul] at scaled
+  convert scaled using 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hle := width_mono (Nat.mul_le_mul_left u (Nat.pow_le_pow_right hp.pos (show j≤E by simpa using (Finset.mem_range.mp hj))))
+  change (Nat.digits 10 (u*p^j)).length ≤ w at hle
+  change w ≤ L at hL
+  rw [Nat.mul_assoc,← pow_add]
+  congr 2
+  omega
+
+lemma digit_decade {u : ℕ} (hu : 0<u) : ∃ b : ℕ, 10^b ≤ u ∧ u < 10^b*10 := by
+  have hw : 0 < (Nat.digits 10 u).length :=
+    (Nat.lt_digits_length_iff (by decide : 1<10) _).mpr (by simpa using (show 1 ≤ u by omega))
+  let b := (Nat.digits 10 u).length-1
+  have h : (Nat.digits 10 u).length = b+1 := by dsimp [b]; omega
+  refine ⟨b,(Nat.lt_digits_length_iff (by decide : 1<10) _).mp (by omega),?_⟩
+  simpa only [h,pow_succ] using Nat.lt_base_pow_length_digits (m:=u) (by decide : 1<10)
+
+lemma window_contradiction {u p E r H W : ℕ} (hp : p.Prime) (hu : 0<u) (hr : r ∣ 10)
+    (hc : r.Coprime u) (hs : 10^H ≤ u*p^E) (hpE : 10*p^E ≤ 10^W)
+    (small : ∀ d, d ∣ u*p^E → ¬ u ∣ d → 10^H*d ≤ u*p^E)
+    (window : ∀ u b : ℕ, 10^b ≤ u → u < 10^b*10 →
+      ¬ r^H*10^(b+W-(Nat.digits 10 (u*p^E)).length) ∣
+        ∑ j ∈ Finset.range (E+1), p^j*10^(b+W-(Nat.digits 10 (u*p^j)).length)) :
+    ¬ ∃ z : ℤ, S (u*p^E) = z := by
+  intro hi
+  obtain ⟨b,lo,up⟩ := digit_decade hu
+  have scale := ((Nat.lt_digits_length_iff (by decide : 1<10) _).mpr hs).le
+  have hL : (Nat.digits 10 (u*p^E)).length ≤ b+W := by
+    apply (Nat.digits_length_le_iff (by decide : 1<10) _).mpr
+    rw [pow_add]
+    calc u*p^E < (10^b*10)*p^E := Nat.mul_lt_mul_of_pos_right up (pow_pos hp.pos _)
+         _ ≤ _ := by rw [Nat.mul_assoc]; exact Nat.mul_le_mul_left _ hpE
+  exact window _ _ lo up (top_window hp hu hr hc scale hL small hi)
+
+private theorem all_windows2 (e : ℕ) (he : e≤7) (u b : ℕ) (lo : 10^b≤u) (up : u<10^b*10) :
+    ¬ (if e=7 then 5 else 10)^2 * 10^(b+4-(Nat.digits 10 (u*2^e)).length) ∣
+      ∑ j ∈ Finset.range (e+1), 2^j*10^(b+4-(Nat.digits 10 (u*2^j)).length) := by
+  intro bad
+  have c0 : 10^(b+4-(Nat.digits 10 (u*1)).length) =
+      (if u*1 < 10^b*10 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c1 : 10^(b+4-(Nat.digits 10 (u*2)).length) =
+      (if u*2 < 10^b*10 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c2 : 10^(b+4-(Nat.digits 10 (u*4)).length) =
+      (if u*4 < 10^b*10 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c3 : 10^(b+4-(Nat.digits 10 (u*8)).length) =
+      (if u*8 < 10^b*10 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c4 : 10^(b+4-(Nat.digits 10 (u*16)).length) =
+      (if u*16 < 10^b*100 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  have c5 : 10^(b+4-(Nat.digits 10 (u*32)).length) =
+      (if u*32 < 10^b*100 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  have c6 : 10^(b+4-(Nat.digits 10 (u*64)).length) =
+      (if u*64 < 10^b*100 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  have c7 : 10^(b+4-(Nat.digits 10 (u*128)).length) =
+      (if u*128 < 10^b*1000 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=2) lo up (by decide) (by decide)
+  simp only [mul_one] at c0
+  interval_cases e <;> norm_num [Finset.sum_range_succ] at bad <;>
+    simp only [c0, c1, c2, c3, c4, c5, c6, c7] at bad <;>
+    split_ifs at bad <;> norm_num at bad <;> omega
+
+private theorem all_windows3 (e : ℕ) (he : e≤3) (u b : ℕ) (lo : 10^b≤u) (up : u<10^b*10) :
+    ¬ (if e=3 then 10 else 10)^1 * 10^(b+3-(Nat.digits 10 (u*3^e)).length) ∣
+      ∑ j ∈ Finset.range (e+1), 3^j*10^(b+3-(Nat.digits 10 (u*3^j)).length) := by
+  intro bad
+  have c0 : 10^(b+3-(Nat.digits 10 (u*1)).length) =
+      (if u*1 < 10^b*10 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c1 : 10^(b+3-(Nat.digits 10 (u*3)).length) =
+      (if u*3 < 10^b*10 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c2 : 10^(b+3-(Nat.digits 10 (u*9)).length) =
+      (if u*9 < 10^b*10 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c3 : 10^(b+3-(Nat.digits 10 (u*27)).length) =
+      (if u*27 < 10^b*100 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  simp only [mul_one] at c0
+  interval_cases e <;> norm_num [Finset.sum_range_succ] at bad <;>
+    simp only [c0, c1, c2, c3] at bad <;>
+    split_ifs at bad <;> norm_num at bad
+  omega
+
+private theorem all_windows5 (e : ℕ) (he : e≤6) (u b : ℕ) (lo : 10^b≤u) (up : u<10^b*10) :
+    ¬ (if e=6 then 2 else 10)^4 * 10^(b+6-(Nat.digits 10 (u*5^e)).length) ∣
+      ∑ j ∈ Finset.range (e+1), 5^j*10^(b+6-(Nat.digits 10 (u*5^j)).length) := by
+  intro bad
+  have c0 : 10^(b+6-(Nat.digits 10 (u*1)).length) =
+      (if u*1 < 10^b*10 then 100000 else 10000 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c1 : 10^(b+6-(Nat.digits 10 (u*5)).length) =
+      (if u*5 < 10^b*10 then 100000 else 10000 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c2 : 10^(b+6-(Nat.digits 10 (u*25)).length) =
+      (if u*25 < 10^b*100 then 10000 else 1000 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  have c3 : 10^(b+6-(Nat.digits 10 (u*125)).length) =
+      (if u*125 < 10^b*1000 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=2) lo up (by decide) (by decide)
+  have c4 : 10^(b+6-(Nat.digits 10 (u*625)).length) =
+      (if u*625 < 10^b*1000 then 1000 else 100 : ℕ) :=
+    decimal_weight (h:=2) lo up (by decide) (by decide)
+  have c5 : 10^(b+6-(Nat.digits 10 (u*3125)).length) =
+      (if u*3125 < 10^b*10000 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=3) lo up (by decide) (by decide)
+  have c6 : 10^(b+6-(Nat.digits 10 (u*15625)).length) =
+      (if u*15625 < 10^b*100000 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=4) lo up (by decide) (by decide)
+  simp only [mul_one] at c0
+  interval_cases e <;> norm_num [Finset.sum_range_succ] at bad <;>
+    simp only [c0, c1, c2, c3, c4, c5, c6] at bad <;>
+    split_ifs at bad <;> norm_num at bad <;> omega
+
+private theorem all_windows7 (e : ℕ) (he : e≤2) (u b : ℕ) (lo : 10^b≤u) (up : u<10^b*10) :
+    ¬ (if e=2 then 10 else 10)^1 * 10^(b+3-(Nat.digits 10 (u*7^e)).length) ∣
+      ∑ j ∈ Finset.range (e+1), 7^j*10^(b+3-(Nat.digits 10 (u*7^j)).length) := by
+  intro bad
+  have c0 : 10^(b+3-(Nat.digits 10 (u*1)).length) =
+      (if u*1 < 10^b*10 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c1 : 10^(b+3-(Nat.digits 10 (u*7)).length) =
+      (if u*7 < 10^b*10 then 100 else 10 : ℕ) :=
+    decimal_weight (h:=0) lo up (by decide) (by decide)
+  have c2 : 10^(b+3-(Nat.digits 10 (u*49)).length) =
+      (if u*49 < 10^b*100 then 10 else 1 : ℕ) :=
+    decimal_weight (h:=1) lo up (by decide) (by decide)
+  simp only [mul_one] at c0
+  interval_cases e <;> norm_num [Finset.sum_range_succ] at bad <;>
+    simp only [c0, c1, c2] at bad <;>
+    split_ifs at bad <;> norm_num at bad
+
+lemma omitted_divisor {a B d p E s H : ℕ} (hp : p.Prime) (hB : 0<B)
+    (ha : a=B*p^s) (hq : B=1 ∨ 10^H ≤ B.minFac) (hsize : 10^H ≤ p^E)
+    (hd : d ∣ a*p^E) (hnot : ¬ a ∣ d) : 10^H*d ≤ a*p^E := by
+  have hn : a*p^E = B*p^(s+E) := by simp [ha,pow_add,Nat.mul_assoc]
+  by_cases hdb : B ∣ d
+  · obtain ⟨i,rfl⟩ := hdb
+    rw [hn] at hd
+    obtain ⟨j,_,rfl⟩ := (Nat.dvd_prime_pow hp).mp (Nat.dvd_of_mul_dvd_mul_left hB hd)
+    have hjs : j ≤ s := by
+      by_contra! h
+      exact hnot (ha ▸ Nat.mul_dvd_mul_left B (pow_dvd_pow p h.le))
+    have hle : B*p^j ≤ a := ha ▸ Nat.mul_le_mul_left B (Nat.pow_le_pow_right hp.pos hjs)
+    calc 10^H*(B*p^j) ≤ p^E*a := Nat.mul_le_mul hsize hle
+         _ = _ := Nat.mul_comm _ _
+  · rcases hq with rfl|hq
+    · exact (hdb (one_dvd _)).elim
+    have hbn : B ∣ a*p^E := hn ▸ dvd_mul_right _ _
+    have hnpos : 0 < a*p^E := hn ▸ Nat.mul_pos hB (pow_pos hp.pos _)
+    have hshort := short_complement hbn hd hnpos hdb
+    calc 10^H*d ≤ B.minFac*d := Nat.mul_le_mul_right _ hq
+         _ = d*B.minFac := Nat.mul_comm _ _
+         _ ≤ a*p^E := (Nat.le_div_iff_mul_le (Nat.minFac_pos B)).mp hshort
+
+lemma long_exponent {p r H E W B s : ℕ} (hp : p.Prime) (hB : 0<B)
+    (hr : r ∣ 10) (hc : r.Coprime (B*p^s)) (hq : B=1 ∨ 10^H ≤ B.minFac)
+    (hsize : 10^H ≤ p^E) (hpE : 10*p^E ≤ 10^W)
+    (window : ∀ u b : ℕ, 10^b ≤ u → u < 10^b*10 →
+      ¬ r^H*10^(b+W-(Nat.digits 10 (u*p^E)).length) ∣
+        ∑ j ∈ Finset.range (E+1), p^j*10^(b+W-(Nat.digits 10 (u*p^j)).length)) :
+    ¬ ∃ z : ℤ, S (B*p^(s+E)) = z := by
+  have hu := Nat.mul_pos hB (pow_pos hp.pos s)
+  rw [pow_add,← Nat.mul_assoc]
+  apply window_contradiction hp hu hr hc (hsize.trans (Nat.le_mul_of_pos_left _ hu)) hpE
+  · exact fun d => omitted_divisor hp hB rfl hq hsize
+  · exact window
+
+lemma second_prime_bound {p r E W H B e : ℕ} (hp : p.Prime) (hB : 1<B)
+    (hr : r ∣ 10) (hc : r.Coprime p) (hsize : 10^H ≤ p^E)
+    (hmod : 10 ≤ 10^H) (hpE : 10*p^E ≤ 10^W)
+    (windows : ∀ j ≤ E, ∀ u b : ℕ, 10^b ≤ u → u < 10^b*10 →
+      ¬ (if j=E then r else 10)^H*10^(b+W-(Nat.digits 10 (u*p^j)).length) ∣
+        ∑ i ∈ Finset.range (j+1), p^i*10^(b+W-(Nat.digits 10 (u*p^i)).length))
+    (hi : ∃ z : ℤ, S (p^e*B) = z) : B.minFac < 10^H := by
+  by_contra! hq
+  have hcop : Nat.Coprime 10 B := by
+    by_contra h
+    obtain ⟨q,hh,hqt,hqb⟩ := Nat.Prime.not_coprime_iff_dvd.mp h
+    have hmn := Nat.minFac_le_of_dvd hh.two_le hqb
+    have hle := Nat.le_of_dvd (by decide : 0<10) hqt
+    have hne : q ≠ 10 := by rintro rfl; norm_num at hh
+    omega
+  rw [Nat.mul_comm] at hi
+  by_cases he : e<E
+  · have hunit : 10^H ≤ B*p^e := hq.trans ((Nat.minFac_le (by omega)).trans (Nat.le_mul_of_pos_right _ (pow_pos hp.pos _)))
+    have up := (Nat.mul_le_mul_left 10 (Nat.pow_le_pow_right hp.pos he.le)).trans hpE
+    apply window_contradiction hp (by omega : 0<B) (dvd_refl 10) hcop hunit up _ _ hi
+    · intro d hd hnd
+      have hh := short_complement (dvd_mul_right B (p^e)) hd (Nat.mul_pos (by omega) (pow_pos hp.pos _)) hnd
+      calc 10^H*d ≤ d*B.minFac := (Nat.mul_le_mul_right _ hq).trans_eq (Nat.mul_comm _ _)
+           _ ≤ _ := (Nat.le_div_iff_mul_le (Nat.minFac_pos B)).mp hh
+    · simpa only [if_neg he.ne] using windows e he.le
+  · obtain ⟨s,rfl⟩ : ∃ s, e=s+E := ⟨e-E,by omega⟩
+    have hcop' := (Nat.Coprime.of_dvd_left hr hcop).mul_right (hc.pow_right s)
+    exact long_exponent hp (by omega) hr hcop' (Or.inr hq) hsize hpE
+      (by simpa using windows E le_rfl) hi
+
+private theorem exclude2 (e : ℕ) : ¬ ∃ z : ℤ, S (2^e) = z := by
+  by_cases h : e < 7
+  · interval_cases e <;> rw [integral_iff] <;> decide +kernel
+  obtain ⟨s,rfl⟩ : ∃ s, e=s+7 := ⟨e-7,by omega⟩
+  have hc : Nat.Coprime 5 (1*2^s) := by
+    simpa only [one_mul] using (show Nat.Coprime 5 2 by decide).pow_right s
+  simpa only [one_mul] using long_exponent (p:=2) (H:=2) (W:=4) (E:=7)
+    (by decide) (by decide) (by decide) hc (Or.inl rfl) (by decide) (by decide)
+    (by simpa using all_windows2 7 le_rfl)
+
+private theorem exclude3 (e : ℕ) : ¬ ∃ z : ℤ, S (3^e) = z := by
+  by_cases h : e < 3
+  · interval_cases e <;> rw [integral_iff] <;> decide +kernel
+  obtain ⟨s,rfl⟩ : ∃ s, e=s+3 := ⟨e-3,by omega⟩
+  have hc : Nat.Coprime 10 (1*3^s) := by
+    simpa only [one_mul] using (show Nat.Coprime 10 3 by decide).pow_right s
+  simpa only [one_mul] using long_exponent (p:=3) (H:=1) (W:=3) (E:=3)
+    (by decide) (by decide) (by decide) hc (Or.inl rfl) (by decide) (by decide)
+    (by simpa using all_windows3 3 le_rfl)
+
+private theorem exclude5 (e : ℕ) : ¬ ∃ z : ℤ, S (5^e) = z := by
+  by_cases h : e < 6
+  · interval_cases e <;> rw [integral_iff] <;> decide +kernel
+  obtain ⟨s,rfl⟩ : ∃ s, e=s+6 := ⟨e-6,by omega⟩
+  have hc : Nat.Coprime 2 (1*5^s) := by
+    simpa only [one_mul] using (show Nat.Coprime 2 5 by decide).pow_right s
+  simpa only [one_mul] using long_exponent (p:=5) (H:=4) (W:=6) (E:=6)
+    (by decide) (by decide) (by decide) hc (Or.inl rfl) (by decide) (by decide)
+    (by simpa using all_windows5 6 le_rfl)
+
+private theorem exclude7 (e : ℕ) : ¬ ∃ z : ℤ, S (7^e) = z := by
+  by_cases h : e < 2
+  · interval_cases e <;> rw [integral_iff] <;> decide +kernel
+  obtain ⟨s,rfl⟩ : ∃ s, e=s+2 := ⟨e-2,by omega⟩
+  have hc : Nat.Coprime 10 (1*7^s) := by
+    simpa only [one_mul] using (show Nat.Coprime 10 7 by decide).pow_right s
+  simpa only [one_mul] using long_exponent (p:=7) (H:=1) (W:=3) (E:=2)
+    (by decide) (by decide) (by decide) hc (Or.inl rfl) (by decide) (by decide)
+    (by simpa using all_windows7 2 le_rfl)
+
+/-- No prime power, regardless of the exponent, has integral decimal divisor sum. -/
+theorem prime_power_nonintegral {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    ¬ ∃ z : ℤ, S (p^e) = z := by
+  intro hi
+  cases e with
+  | zero => exact exclude2 0 (by simpa using hi)
+  | succ e =>
+    have hgt : 1 < p^(e+1) := Nat.one_lt_pow (by omega) hp.one_lt
+    have h := next_prime_bound (a:=1) (b:=p^(e+1)) (by decide) hgt (by simpa using hi)
+    have hp10 : p ≤ 10 := by
+      simpa [Nat.pow_minFac (Nat.succ_ne_zero e), Nat.Prime.minFac_eq hp] using h
+    have cases : p=2 ∨ p=3 ∨ p=5 ∨ p=7 := by
+      interval_cases p <;> norm_num at *
+    rcases cases with rfl|rfl|rfl|rfl
+    · exact exclude2 _ hi
+    · exact exclude3 _ hi
+    · exact exclude5 _ hi
+    · exact exclude7 _ hi
+
+/-- The two least distinct primes of any solution satisfy explicit absolute bounds. -/
+theorem first_two_primes {n : ℕ} (hn : 0<n) (hi : ∃ z : ℤ, S n = z) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ∣ n ∧ q ∣ n ∧ p<q ∧ p=n.minFac ∧
+      (∀ t : ℕ, t.Prime → t ∣ n → p<t → q≤t) ∧
+      ((p=2 ∧ q<100) ∨ (p=3 ∧ (q=5 ∨ q=7)) ∨ (p=5 ∧ q<10000)) := by
+  have hn1 : n ≠ 1 := by
+    rintro rfl
+    exact prime_power_nonintegral (by decide : Nat.Prime 2) 0 (by simpa using hi)
+  let p := n.minFac
+  have hp : p.Prime := Nat.minFac_prime hn1
+  have hsmall := next_prime_bound (a:=1) (b:=n) (by decide) (by omega) (by simpa using hi)
+  have hp10 : p≤10 := by simpa [p] using hsmall
+  obtain ⟨e,B,hnot,he⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn.ne' p hp.ne_one
+  have hb0 : 0<B := by
+    by_contra! h
+    have h0 : B=0 := by omega
+    simp_all
+  have hb : 1<B := by
+    by_contra! h
+    have h1 : B=1 := by omega
+    rw [h1,mul_one] at he
+    exact prime_power_nonintegral hp e (he ▸ hi)
+  let q := B.minFac
+  have hq : q.Prime := Nat.minFac_prime (by omega)
+  have hqb : q ∣ B := Nat.minFac_dvd B
+  have hqn : q ∣ n := he ▸ hqb.trans (dvd_mul_left B _)
+  have hpq : p < q := lt_of_le_of_ne (Nat.minFac_le_of_dvd hq.two_le hqn) (fun h => hnot (h ▸ hqb))
+  have hi' : ∃ z : ℤ, S (p^e*B) = z := he ▸ hi
+  refine ⟨p,q,hp,hq,Nat.minFac_dvd n,hqn,hpq,rfl,?_,?_⟩
+  · intro t ht htn hpt
+    rw [he] at htn
+    rcases ht.dvd_mul.mp htn with htp|htb
+    · have := (Nat.prime_dvd_prime_iff_eq ht hp).mp (ht.dvd_of_dvd_pow htp)
+      omega
+    · exact Nat.minFac_le_of_dvd ht.two_le htb
+  · have cs : p=2 ∨ p=3 ∨ p=5 ∨ p=7 := by interval_cases p <;> norm_num at *
+    rcases cs with h|h|h|h
+    · rw [h] at hi'
+      have hq' : q < 100 := second_prime_bound (by decide) hb (by decide) (by decide)
+        (by decide) (by decide) (by decide) all_windows2 hi'
+      exact Or.inl ⟨h,hq'⟩
+    · rw [h] at hi'
+      have hq' : q < 10 := second_prime_bound (by decide) hb (by decide) (by decide)
+        (by decide) (by decide) (by decide) all_windows3 hi'
+      right; left
+      refine ⟨h,?_⟩
+      have lo : 3<q := h ▸ hpq
+      interval_cases q <;> norm_num at *
+    · rw [h] at hi'
+      have hq' : q < 10000 := second_prime_bound (by decide) hb (by decide) (by decide)
+        (by decide) (by decide) (by decide) all_windows5 hi'
+      exact Or.inr (Or.inr ⟨h,hq'⟩)
+    · rw [h] at hi'
+      have hq' : q < 10 := second_prime_bound (by decide) hb (by decide) (by decide)
+        (by decide) (by decide) (by decide) all_windows7 hi'
+      have lo : 7<q := h ▸ hpq
+      interval_cases q <;> norm_num at *
+
 end OMA.DecimalDivisors
 
 namespace OMA.R_oeis_a276465_R2
 open OMA.S_oeis_a276465 OMA.DecimalDivisors
 
-/-- A global bound on the number of divisors of any solution. -/
-def H1 : Prop := ∀ n : ℕ, 0 < n → (∃ z : ℤ, S n = z) → n.divisors.card ≤ 48
+/-- The remaining divisor-count bound is needed only for the three surviving prime patterns. -/
+def H1 : Prop := ∀ n : ℕ, 0 < n →
+    (∃ q : ℕ, q.Prime ∧ q ∣ n ∧ n.minFac < q ∧
+      ((n.minFac=2 ∧ q<100) ∨ (n.minFac=3 ∧ (q=5 ∨ q=7)) ∨ (n.minFac=5 ∧ q<10000))) →
+    (∃ z : ℤ, S n = z) → n.divisors.card ≤ 48
 
 /-- A finite classification, with a prime bound for pruning the search tree. -/
 def H2 : Prop := ∀ n : ℕ, 0 < n → n.divisors.card ≤ 48 →
@@ -235,7 +654,8 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a276465.main := by
   intro h₁ h₂ n hn
   constructor
   · intro hi
-    have ht := h₁ n hn hi
+    obtain ⟨p,q,_,hq,_,hd,hpq,rfl,_,hcases⟩ := first_two_primes hn hi
+    have ht := h₁ n hn ⟨q,hq,hd,hpq,hcases⟩ hi
     apply h₂ n hn ht
     · have h := bounded_completion 48 (a:=1) (b:=n) (by decide) hn (by simpa using hi)
           (by simpa using (show n.divisors.card ≤ 1+48 by omega))

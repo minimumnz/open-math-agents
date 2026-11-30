@@ -5,13 +5,13 @@ Write ℓ(d) for the number of decimal digits of a positive integer and let S(n)
 The following results impose no upper limit on n.
 
 * For every T, only finitely many solutions have at most T divisors. The proof gives an explicit computable bound and was checked in Lean.
+* Every solution has at least two distinct prime factors. If the smallest is 2, the second is below 100. If the smallest is 3, the second is 5 or 7. If the smallest is 5, the second is below 10,000. No other smallest prime occurs. Lean checks these bounds, including for numbers with arbitrarily many prime factors.
 * Among integers with at most 48 divisors, the only solution is 16450. An exact enumeration visited 1,084,980 prefixes and evaluated 3,299,883 candidates. A second implementation visited the same 1,084,980 prefixes and independently recovered the same unique solution.
 * Among integers m p with 1 ≤ m ≤ 100,000,000 and p prime with p ∤ m, the only solution is 16450. Three choices of p give this number, namely 2, 7 and 47.
 * Among integers m p^e with 1 ≤ m ≤ 1000, p prime, p ∤ m and e ≥ 1, the only solution is 16450. In particular, no prime power works.
-
 * No solution has fewer than three distinct prime factors, even with unbounded primes and exponents. See the [two-prime exclusion](TWO-PRIMES.md).
 
-The census and the prime-factor exclusions use external exact arithmetic. The Lean reduction proves the structural bound and S(16450) = 9 is witnessed in its integer numerator calculation. Its two hypotheses are the conjectural global divisor-count bound and the finite classification for T = 48. The unrestricted conjecture remains open.
+Lean verifies the prime-power exclusion, the bounds on the two smallest primes and the finiteness theorem, as well as the numerator computation giving S(16450) = 9. The 48-divisor census, the two-prime exclusion, and the two bounded-cofactor searches use external exact arithmetic. The remaining hypotheses of the Lean reduction are a divisor-count bound for the three surviving prime patterns and the finite classification for T = 48. The unrestricted conjecture remains open.
 
 ## Bounding successive prime factors
 
@@ -21,6 +21,14 @@ Suppose n = ab, b > 1, and S(n) is an integer. Let q be the smallest prime facto
     b < τ(a)·10^h ≤ 10 τ(a) n/q.
 
 Thus q < 10aτ(a). If b shares a prime factor with 10 then q ≤ 5. Removing q increases the divisor count of the accumulated product a strictly, and aq ≤ 10a³ since τ(a) ≤ a. Starting with a = 1, at most T such steps bring us to any solution with τ(n) ≤ T. Iterating x ↦ 10x³ exactly T times at 1 gives one explicit upper bound. The Lean file proves this for all T.
+
+## Absolute bounds for the second prime
+
+Write n = B p^e, where p is the smallest prime divisor and p does not divide B. Let q be the smallest prime dividing B. Take (p,H,E) to be (2,2,7), (3,1,3), (5,4,6), or (7,1,2). These are the four possibilities for p given by the first prime bound. Suppose q ≥ 10^H. A divisor missing some of B is at most n/q and hence contributes zero modulo 10^H at the scale 10^ℓ(n).
+
+For e < E, retain all e+1 multiples of B and cancel B, which is coprime to 10. For e ≥ E, write u = B p^(e−E) and retain only the multiples of u. The omitted multiples of B are at most u ≤ n/10^H. Cancel u modulo 5^H for p = 2, modulo 2^H for p = 5, and modulo 10^H for p = 3 or 7. The same argument with B = 1 excludes large prime powers directly. Small exponents are checked by evaluating the exact integer numerator.
+
+In each case the retained divisors have the form u, up, …, up^j. As u crosses a decade, each of these products gains one digit at a single rational threshold. The four Lean lemmas named `all_windows2`, `all_windows3`, `all_windows5`, and `all_windows7` exhaust those intervals and show a nonzero residue in every case. This proves q < 10^H, so p = 7 is impossible and p = 3 forces q = 5 or 7.
 
 ## Census by divisor count
 
