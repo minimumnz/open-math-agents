@@ -1,0 +1,5 @@
+'RoughWindows.covering_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughWindows.census_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughWindows.band_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughWindows.arbitrarily_long_initial_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoughWindows.pair_probability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

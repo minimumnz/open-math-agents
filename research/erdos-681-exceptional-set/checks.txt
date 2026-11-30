@@ -1,0 +1,2 @@
+Independent trial-division census matched through 100000
+Independent direct-shift check matched the last exception at every larger cutoff
