@@ -288,3 +288,31 @@ four. The iteration proves the stated bound for arbitrarily many prime
 factors. [Integral twist operators](BSDTwistDivisibility.lean).
 [Ordinary period residues](BSDImaginaryDivisibility.lean).
 [Normalized periods and the full bound](BSDNormalizedTwists.lean).
+
+## Exact central-value magnitude and a strict bound for triangle areas
+
+Write S for the signed integer certificate and ω₀ for the base level-32
+central period. For positive root number and squarefree N, the canonical
+Hasse–Weil continuation satisfies
+
+    √N |L(1)| = ω₀ |S|      for odd N
+    √N |L(1)| = 2 ω₀ |S|    for even N.
+
+The squared magnitude of each prime Gauss factor equals that prime. At an odd
+denominator one cusp coordinate vanishes. At an eighth translate the
+two coordinates agree, accounting for the factor of two in the even
+formula after passing from N/2 to N.
+
+Let D = 2^(r+1) for N > 2, where r counts the odd prime factors, and set
+D = 1 at N = 1 and 2. The formula and integrality give a strict test. A
+positive-sign central value is zero exactly when √N |L(1)| is smaller than
+ω₀ D for odd N, or 2 ω₀ D for even N. Theorem `arithmetic_iff_gap` proves
+that establishing these bounds on all rational right-triangle areas is
+equivalent to H2 of the merged reduction. The bound on triangle areas
+remains open. [Exact formulae and equivalence](BSDCentralMagnitude.lean).
+
+Tian, Yuan and Zhang use the real elliptic period in their formula for
+the analytic Tate–Shafarevich number. Their Theorem 1.1 gives an integer
+square root and its parity in the positive-sign cases. The scale proved
+here uses the base central value ω₀.
+[Genus Periods, Genus Points, and Congruent Number Problem](https://web.math.princeton.edu/~shouwu/publications/cn.pdf).

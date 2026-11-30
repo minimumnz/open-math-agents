@@ -33,14 +33,16 @@ theorem birch (p : ℕ) [Fact p.Prime] (hp : p≠2) (c₀ : ℕ → ℝ)
       rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro a _; rw [leadB_e_add]; ring
     _ = _ := by rw [hg]; unfold twist; push_cast; ring
 
-theorem gauss_nonzero (p : ℕ) [Fact p.Prime] (hp : p≠2) : leadB_G p≠0 := by
-  suffices h : leadB_G p=gauss p by rw [h]; exact gauss_ne_zero p hp
+theorem gauss_eq (p : ℕ) [Fact p.Prime] : leadB_G p=gauss p := by
   unfold leadB_G gauss gaussSum
   rw [← leadB_sum_range_zmod p]
   apply Finset.sum_congr rfl; intro a _
   rw [show (a:ZMod p)=((a:ℤ):ZMod p) by norm_cast,chi_jacobi,ZMod.stdAddChar_coe,
     jacobiSym.legendreSym.to_jacobiSym]
   unfold leadB_e; push_cast; congr 2; ring
+
+theorem gauss_nonzero (p : ℕ) [Fact p.Prime] (hp : p≠2) : leadB_G p≠0 := by
+  rw [gauss_eq]; exact gauss_ne_zero p hp
 
 theorem twist_5_13 : twist 5 (leadB_tw 13)=leadB_tw 65 := by
   funext m

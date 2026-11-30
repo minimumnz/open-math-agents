@@ -153,6 +153,7 @@ compile "$here" BSDTwistDivisibility
 compile "$here" BSDCertificateDivisibility
 compile "$here" BSDImaginaryDivisibility
 compile "$here" BSDNormalizedTwists
+compile "$here" BSDCentralMagnitude
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -193,6 +194,7 @@ import BSDFivePairFamily
 import BSDMixedPairFamily
 import BSDOddPairFamily
 import BSDNormalizedTwists
+import BSDCentralMagnitude
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -479,5 +481,13 @@ import BSDNormalizedTwists
 #print axioms BSDNormalizedTwists.certificate_dvd
 #print axioms BSDNormalizedTwists.recover_certificate
 #print axioms BSDNormalizedTwists.arithmetic_iff_normalized
+#print axioms BSDCentralMagnitude.prime_gauss
+#print axioms BSDCentralMagnitude.factor_norm
+#print axioms BSDCentralMagnitude.odd_magnitude
+#print axioms BSDCentralMagnitude.even_magnitude
+#print axioms BSDCentralMagnitude.odd_gap
+#print axioms BSDCentralMagnitude.even_gap
+#print axioms BSDCentralMagnitude.withinGap_iff
+#print axioms BSDCentralMagnitude.arithmetic_iff_gap
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
