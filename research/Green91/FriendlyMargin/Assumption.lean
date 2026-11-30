@@ -1,4 +1,4 @@
-import Central
+import CentralEnclosures
 import Mesh
 import EndpointNumbers
 import CriticalNumbers
@@ -20,21 +20,6 @@ structure NumericalBounds : Prop where
       < cutoff) delta 0.001 ∧
     p.full.All (fun l u v w => 2*log 2+2*binEntropy u+
       tangentBound gammaLo u l v+tangentBound gammaLo (1-l) (1-u) w < cutoff) 0.001 0.49
-  cellFaces : ∀ (i : Fin 20) γ, γ∈Icc gammaLo gammaHi → ∀ s∈gridCell 490 i,
-    0≤thresholdSlope γ s (-0.46) ∧ thresholdSlope γ s (-0.43)≤0
-  cellCurvature : ∀ (i : Fin 20) (j : Fin 30) γ, γ∈Icc gammaLo gammaHi →
-    ∀ s∈gridCell 490 i, ∀ v∈gridCell (-460) j,
-    Gxx s (γ+v)<0 ∧ Gbb s (γ+v)-(Gbx s (γ+v))^2/Gxx s (γ+v)<4
-
-private theorem overlap_cell {s : ℝ} (hs : s∈Icc 0.49 (1-0.49)) :
-    ∃ i : Fin 20, s∈gridCell 490 i := by
-  apply grid_cover 20 (by norm_num)
-  norm_num at hs ⊢; exact hs
-
-private theorem threshold_cell {v : ℝ} (hv : v∈Icc (-0.46) (-0.43)) :
-    ∃ j : Fin 30, v∈gridCell (-460) j := by
-  apply grid_cover 30 (by norm_num)
-  norm_num at hv ⊢; exact hv
 
 def scoreValues (γ l u : ℝ) : Set ℝ := {s | ∃ b∈Icc l u, ∃ x y, score γ b x y=s}
 
@@ -59,19 +44,30 @@ theorem certified_near_zero {γ b : ℝ} (mem : γ∈Icc gammaLo gammaHi) (hb : 
   have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
   exact endpoint_far_numeric.trans (by dsimp [cutoff] at low₄; linarith)
 
+/-- The full central assertion is independent of the outer partition witnesses. -/
+theorem certified_central_optimum {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
+    ∃ v, firstScore γ v = firstPeak γ ∧
+      (∀ b∈Icc 0.49 0.51, ∀ x y, score γ b x y ≤ 4*firstPeak γ ∧
+        (score γ b x y = 4*firstPeak γ ↔ b=1/2 ∧ x=v ∧ y=v)) ∧
+      ∀ db dx dy : ℝ, dx≠0 ∨ dy≠0 ∨ db≠0 →
+        deriv^[2] (fun t => score γ (1/2+t*db) (v+t*dx) (v+t*dy)) 0 < 0 := by
+  have edge (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) := CentralEnclosure.face_bounds mem hs
+  have curve (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) (v : ℝ) (hv : v∈Icc (-0.46) (-0.43)) :=
+    CentralEnclosure.curvature_bounds mem hs hv
+  obtain ⟨v,hv,central⟩ := central_optimum (by norm_num : (0:ℝ)<0.49)
+    (by norm_num : (-0.46:ℝ)≤ -0.43) edge curve
+  have half : (1/2:ℝ)∈Icc 0.49 (1-0.49) := by constructor <;> norm_num
+  refine ⟨v,hv,?_,fun _ _ _ ne =>
+    central_second_derivative (by norm_num) hv (edge _ half) (curve _ half) ne⟩
+  rwa [show (0.51:ℝ)=1-0.49 by norm_num]
+
 theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     ∃ v, VariationalConclusion γ v := by
   obtain ⟨p,_,smallChecks,fullChecks⟩ := h.partitions
   have floor := (firstScore_le_peak gammaHi (-0.4451833)).trans (firstPeak_strictAnti.antitone mem.2)
   have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
   have low₂ : cutoff<2*firstPeak γ := by dsimp [cutoff] at low₄ ⊢; linarith
-  have faces (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) := (overlap_cell hs).choose_spec
-  have edge (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) :=
-    h.cellFaces _ γ mem s (faces s hs)
-  have curve (s : ℝ) (hs : s∈Icc 0.49 (1-0.49)) (v : ℝ) (hv : v∈Icc (-0.46) (-0.43)) :=
-    h.cellCurvature _ _ γ mem s (faces s hs) v (threshold_cell hv).choose_spec
-  obtain ⟨v,hv,central⟩ := central_optimum (by norm_num : (0:ℝ)<0.49)
-    (by norm_num : (-0.46:ℝ)≤ -0.43) edge curve
+  obtain ⟨v,hv,central,hessian⟩ := certified_central_optimum mem
   obtain ⟨v',unique⟩ := firstPeak_unique γ
   have same := unique.2 v hv
   subst v'
@@ -90,7 +86,7 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
     · have lt := (outer (1-b) ⟨by linarith [hb.2],by linarith⟩ y x).trans low₄
       rw [score_symmetry] at lt
       exact ⟨lt.le,⟨fun e => (lt.ne e).elim,fun e => by linarith [e.1]⟩⟩
-    exact central _ ⟨le_of_not_gt left,le_of_not_gt right⟩ x y
+    exact central _ ⟨le_of_not_gt left,by linarith⟩ x y
   refine ⟨v,first,⟨?_,?_⟩,⟨?_,?_⟩,fun b hb x y => (middle b hb x y).2,?_⟩
   · refine ⟨0,by constructor <;> norm_num,0,v,?_⟩
     rw [endpoint_score,hv]; ring
@@ -104,9 +100,7 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
   · refine ⟨1/2,by constructor <;> norm_num,v,v,?_⟩
     rw [center_score,hv]; ring
   · rintro _ ⟨b,hb,x,y,rfl⟩; exact (middle b hb x y).1
-  · intro db dx dy ne
-    have half : (1/2:ℝ)∈Icc 0.49 (1-0.49) := by constructor <;> norm_num
-    exact central_second_derivative (by norm_num) hv (edge _ half) (curve _ half) ne
+  · exact hessian
 
 theorem VariationalConclusion.suprema {γ v : ℝ} (h : VariationalConclusion γ v) :
     sSup (scoreValues γ 0 0.001)=2*firstPeak γ ∧
@@ -123,6 +117,7 @@ theorem assumption_1_5 (h : NumericalBounds) :
   obtain ⟨c,hc,unique,win⟩ := critical_window critical_low_numeric critical_high_numeric
   exact ⟨c,hc,unique,fun _ hm => variational_conclusion h (win hm)⟩
 
+#print axioms certified_central_optimum
 #print axioms certified_critical_parameter
 #print axioms assumption_1_5
 end FriendlyGaussian
