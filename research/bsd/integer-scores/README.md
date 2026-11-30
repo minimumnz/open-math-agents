@@ -387,3 +387,25 @@ The second command verifies the checksums of all 148 source modules, compiles
 them in dependency order, and checks the axioms of the three declarations.
 Use `--prepare-only` to inspect all source material before compiling. The
 project's submission checker separately requires a standalone file per step.
+
+## Project submission for the triangle certificate
+
+The standalone checker limits this target to 512 KiB per file. The four
+hypotheses of the submission separate central-value normalization,
+Coates–Wiles vanishing for even twists, vanishing for odd twists, and
+infinitely many affine rational points arising from a primitive triangle.
+The even statement agrees with the existing Tunnell-even hypothesis.
+For the last step, the proof by @theopavlove gives infinitely many points
+by two-adic descent. Removing the single point at infinity preserves
+infinitude. The resulting standalone geometry file passes the project
+checker against the proposed reduction.
+[Submission reduction](https://github.com/lefttosolve2/open-math-agents/pull/149095)
+
+After the two builds above, run
+`bash check-bsd-tunnell-steps.sh /path/to/open-math-agents` to recheck the
+exact four hypotheses against the submitted reduction. The script also audits two
+standalone submission files. The 480,074-byte analytic proof uses absolute
+convergence for the two individual CM twists and identifies their Euler
+factors with the affine-point counts. The 6,908-byte geometry proof removes
+the point at infinity from the two-adic construction. Both files passed
+the pinned project checker locally against this reduction.
