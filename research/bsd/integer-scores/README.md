@@ -1033,3 +1033,11 @@ For the curve `y² = x³ − x + 1`, the candidate theta coefficient at every pr
 The inversion and translation formulas for all 23 shifted components give the two binary theta series the same quadratic character on Γ₀(23). Cusp bounds and dilation then give holomorphic weight-two products with trivial character on Γ₀(92). This supplies all four modular forms needed for the earlier Sturm argument and proves the full power-series differential equation. [Character transformation](BSDTheta23Character.lean) · [Cusp bounds](BSDTheta23Cusps.lean) · [Weight-two products](BSDLevel92PairForms.lean)
 
 The conditional weak BSD theorem for this curve now takes two inputs, the specified Hecke recurrences away from 46 and the bound `2 |cₚ| < p` for good primes greater than 16. The congruence theorem itself takes neither input.
+
+### Finite Hecke tests for 92b1
+
+At weight two on Γ₀(92), coefficients in degrees 0 through 24 determine a holomorphic modular form. The seven good primes at most 24 are 3, 5, 7, 11, 13, 17 and 19. For each of them the exact binary representation counts give the Hecke identity through degree 24. The resulting small-prime recurrences also determine the first 25 coefficients of every larger good-prime translate. [Weight-two Sturm argument and induction](BSDLevel92HeckeTest.lean) · [Exact finite certificate](BSDLevel92HeckeCertificate.lean)
+
+This reduces the Hecke input to the construction of the standard modular translate with its Fourier expansion. The size bound for coefficients at good primes above 16 remains a separate input.
+
+The projective action proof gives the permutation of the determinant-prime row directions used to construct these translates. [Projective rows](BSDHeckeProjectiveRows.lean)

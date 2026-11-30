@@ -5885,6 +5885,45 @@
     "BSDLevel92ThetaForms"
    ],
    "sha256": "a34f5337b12212742590665890b02ff9b7dc856b8950c8daccf7ce6abf15c4ca"
+  },
+  {
+   "name": "BSDLevel92HeckeTest",
+   "file": "BSDLevel92HeckeTest.lean",
+   "imports": [
+    "BSDLevel92DifferentialIdentity"
+   ],
+   "sha256": "ee6a8872dc1c4acc160423750f531cf01594b1d2c183173a8221f8523db34e61"
+  },
+  {
+   "name": "BSDBinaryThetaHistogram",
+   "file": "BSDBinaryThetaHistogram.lean",
+   "imports": [
+    "BSDBinaryRepresentations"
+   ],
+   "sha256": "f56ee061d0233484fd23f1adc8ae95a7dbcaeb7c65057d07da52ca9ea53ee960"
+  },
+  {
+   "name": "BSDLevel92HeckeCounts",
+   "file": "BSDLevel92HeckeCounts.lean",
+   "imports": [
+    "BSDLevel92HeckeTest",
+    "BSDBinaryThetaHistogram"
+   ],
+   "sha256": "94eb590d228f7a42d1b6fc864863ba1921fbee0411a7162b84b4a5ff87185491"
+  },
+  {
+   "name": "BSDLevel92HeckeCertificate",
+   "file": "BSDLevel92HeckeCertificate.lean",
+   "imports": [
+    "BSDLevel92HeckeCounts"
+   ],
+   "sha256": "94bc1d96d5f0219c2bb06aec8b289a09d48ecf26be8b3045b0d4eb7085f6797f"
+  },
+  {
+   "name": "BSDHeckeProjectiveRows",
+   "file": "BSDHeckeProjectiveRows.lean",
+   "imports": [],
+   "sha256": "dd3777dbb1c83d627990272d4097044814fb324b271fb69dce1f1dc816a5ed6b"
   }
  ],
  "audit": [
@@ -6714,7 +6753,18 @@
   "BSDLevel92DifferentialIdentity.weight_two",
   "BSDLevel92DifferentialIdentity.identity",
   "BSDLevel92DifferentialIdentity.trace_mod",
-  "BSDLevel92DifferentialIdentity.weakBSD"
+  "BSDLevel92DifferentialIdentity.weakBSD",
+  "BSDLevel92HeckeTest.weight_two_sturm",
+  "BSDLevel92HeckeTest.of_initial",
+  "BSDLevel92HeckeTest.relations",
+  "BSDBinaryThetaHistogram.correct",
+  "BSDLevel92HeckeCounts.u_values",
+  "BSDLevel92HeckeCounts.v_values",
+  "BSDLevel92HeckeCertificate.table",
+  "BSDLevel92HeckeCertificate.relations",
+  "BSDHeckeProjectiveRows.next_mul",
+  "BSDHeckeProjectiveRows.finite_row",
+  "BSDHeckeProjectiveRows.infinity_row"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6763,6 +6813,8 @@
   "BSDBinaryUnipotents",
   "BSDTheta23Scalar",
   "BSDUnaryThetaFourier",
-  "BSDLevel92DifferentialIdentity"
+  "BSDLevel92DifferentialIdentity",
+  "BSDLevel92HeckeCertificate",
+  "BSDHeckeProjectiveRows"
  ]
 }
