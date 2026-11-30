@@ -28,6 +28,10 @@ Suppose m ≥ 2 and n = a(m). For every factorization n = pᵉs with p prime and
 
 An integer with exactly two prime factors p, q and m middle divisors must consequently have both prime exponents at least m−1. For m ≥ 18, a two-prime minimum also satisfies pq ≤ 15¹⁷, since (pq)^(m−1) ≤ a(m) ≤ 15^(16m+1) ≤ (15¹⁷)^(m−1). The open two-prime replacement step compares indices differing by two, so it can treat square and nonsquare witnesses independently.
 
+## Eventual exclusion of two-prime minima
+
+For m ≥ 12085, a three-prime family realizes m below 15^(m−1), the lower bound for all odd integers with two distinct prime factors and that many middle divisors. An elementary proof uses an exactly checked finite covering by 192 rational points. Formalization in Lean is pending. [Proof](three-primes.md) · [Certificate](two_prime_bound.py)
+
 ## Computed values
 
 The [table](terms.tsv) contains 254 computed minima, including every index from 1 through 196. Each line gives the index and its value. Gaps after 196 are indices outside the established table. The OEIS b-file gives the first 30 terms, and the entry also reports a(32) and a(34). All agree with the searches here. [OEIS b-file](https://oeis.org/A354385/b354385.txt) · [OEIS comments](https://oeis.org/A354385/internal)
