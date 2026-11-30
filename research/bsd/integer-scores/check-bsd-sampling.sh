@@ -135,6 +135,8 @@ Path(sys.argv[2]).write_text('import BSDPrimeFamilyExtension\n\n' + '\n'.join(li
 PYTHON
 compile "$build" BSDDescentFamilies
 compile "$here" BSDEvenSemiprimeChecks
+compile "$here" BSDQuarticInfinite8
+compile "$here" BSDTriangleRankZero
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -168,6 +170,7 @@ import BSDSemiprimeModels
 import BSDCentralValueAlgorithm
 import BSDCentralReductionCertificate
 import BSDEvenSemiprimeChecks
+import BSDTriangleRankZero
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -369,5 +372,8 @@ import BSDEvenSemiprimeChecks
 #print axioms BSDEvenSemiprimeChecks.at114
 #print axioms BSDEvenSemiprimeChecks.at130
 #print axioms BSDEvenSemiprimeChecks.at418
+#print axioms BSDQuarticInfinite8.infinite_of_quartic
+#print axioms BSDTriangleRankZero.no_triangle
+#print axioms BSDTriangleRankZero.no_triangle_even_pair
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"

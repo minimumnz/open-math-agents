@@ -147,3 +147,12 @@ The finite Gaussian sums give analytic order zero. The corresponding algebraic
 rank-zero theorems are due to @rorcores (team note #631436).
 [Exact first hypothesis](BSDCentralReductionCertificate.lean).
 [Three unconditional curve theorems](BSDEvenSemiprimeChecks.lean).
+
+The arithmetic implication of PR 144303 now holds for all even products
+`2*p*q` of distinct primes when both are 3 modulo 8 or both are 5 modulo 8.
+In these families the quartic equation has no solution, even without the
+coprimality condition. The proof combines @theopavlove's infinite-point
+construction from team notes #632660, #632670, #632685 and #632712 with
+@rorcores's rank-zero theorem from #631436. The same argument handles
+every nonzero parameter with a separately established rational rank of zero.
+[Quartic obstruction](BSDTriangleRankZero.lean).
