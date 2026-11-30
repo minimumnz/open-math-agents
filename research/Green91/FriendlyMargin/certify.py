@@ -29,8 +29,7 @@ def objective(b,w,x):
     f,df=probability(b,x+gamma)
     assert f>0,(b,w,x,f)
     return -2*x*x+2*w*f.log(), -4*x+2*w*df/f
-@lru_cache(maxsize=16384)
-def maxbound(bq,wq):
+def candidate(bq,wq):
     b,w=ball(bq),ball(wq)
     # Fixed candidate chosen approximately; only the rigorous tangent bound matters.
     left,right=-1.,0.
@@ -39,9 +38,15 @@ def maxbound(bq,wq):
         _,gr=objective(b,w,arb(x))
         if gr>0:left=x
         else:right=x
-    x=arb((left+right)/2)
-    val,gr=objective(b,w,x)
+    return Fraction((left+right)/2)
+
+def tangent_at(bq,wq,xq):
+    val,gr=objective(ball(bq),ball(wq),ball(xq))
     return val+gr*gr/8
+@lru_cache(maxsize=16384)
+def maxbound(bq,wq):
+    return tangent_at(bq,wq,candidate(bq,wq))
+
 def upper(l,u):
     return 2*arb(2).log()+2*H(ball(u))+maxbound(u,l)+maxbound(1-l,1-u)
 def check(l,u,tol,stats):
