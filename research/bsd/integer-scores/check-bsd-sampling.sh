@@ -101,7 +101,7 @@ fi
 } > "$build/BSDPrimeFamilyExtension.lean"
 compile "$build" BSDPrimeFamilyExtension
 compile "$here" BSDInfinitePartners
-for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros; do
+for module in BSDExplicitCusps BSDCuspWords BSDCuspTwist BSDCentralVanishing BSDRankTwoPoints BSDRankTwoDescent BSDSecondMellin BSDSecondCertificate BSDSecondIntegral BSDRankTwoModels BSDMellinVariation BSDCongruentVariation BSDRealZeros BSDPrimePairBinary BSDPrimePairTernary; do
   compile "$here" "$module"
 done
 python3 "$here/bsd-level32-weil.py"
@@ -129,6 +129,7 @@ import BSDRankTwoDescent
 import BSDRankTwoModels
 import BSDCongruentVariation
 import BSDRealZeros
+import BSDPrimePairTernary
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -285,5 +286,11 @@ import BSDRealZeros
 #print axioms BSDCongruentVariation.both_signs
 #print axioms BSDRealZeros.weighted_rolle
 #print axioms BSDRealZeros.no_five_real_zeros
+#print axioms BSDPrimePairBinary.binary_classes
+#print axioms BSDPrimePairBinary.axis_counts
+#print axioms BSDPrimePairBinary.no_squares
+#print axioms BSDPrimePairTernary.counts
+#print axioms BSDPrimePairTernary.signed_count
+#print axioms BSDPrimePairTernary.unequal
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
