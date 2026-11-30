@@ -18,13 +18,17 @@ BSDTwoIsogenyDescent.lean also proves rank zero is equivalent for every nonsingu
 
 [The four curves in isogeny class 32.a](https://www.lmfdb.org/EllipticCurve/Q/32/a/).
 
+## Twists with matching Euler data
+
+For any prescribed finite cutoff, a positive-density set of prime twists of 234446.a1 shares that Euler prefix and the entire 2-Selmer subspace while its rational rank is zero. A separate kernel-checked theorem constructs positive-rank congruent-number curves that exactly copy any finite Euler prefix of a rank-zero curve. The same pair has respectively zero and nonzero central L-values. [Proof, density and numerical controls](BSDLocalPrefixes.md).
+
 ## Verification
 
 In a full checkout of the Left to Solve repository with its pinned formal-conjectures project set up, run the following from this directory. Pass the checkout root to the script. To use a separate pinned formal-conjectures installation, set OMA_FC to its absolute directory.
 
     bash check-bsd-sampling.sh /path/to/open-math-agents
 
-The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the general rank-zero transfer, the two additional weak BSD theorems and the complete four-model list. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
+The build imports merged absolute convergence and Mordell–Weil inputs by Git blob ID. It verifies the hash of the CM input, compiles the Lean modules and prints the axioms of the five sampling results and the general rank-zero transfer, the two additional weak BSD theorems and the complete four-model list. It also audits the finite-prefix and pairing theorems. The checker needs Lean, Mathlib and Git history containing the specified input blobs.
 
 The exact scores and the independent interval experiment for curve 234446.a1 and its twists by 41 and 201 can be reproduced with these commands. The first needs PARI/GP. The second also needs python-flint.
 
@@ -33,4 +37,12 @@ The exact scores and the independent interval experiment for curve 234446.a1 and
 
 For 234446.a1 the certificate proves 15 < B/A < 17 throughout 1000 ≤ m ≤ 10^37. This finite range leaves open what happens at arbitrarily large indices. For the two comparison twists the certificate proves their respective rank windows for every m ≥ 10^16.
 
-[CM continuation and the eight special cases](https://github.com/rorcores/open-math-agents/blob/6ef4226e97685eee745ff823cd23ea03ea81dc7b/special-cases/hasseWeil_twists.lean). [Project problem and team discussion](https://lefttosolve.com/p/WeierstrassCurve.Affine.Rat.weakBSD).
+[CM continuation, root numbers and the eight special cases](https://github.com/rorcores/open-math-agents/blob/c662f6cd79f33a1b2e2cf0f1244ebceb2b19bc21/special-cases/congruent_rootNumbers.lean). [Project problem and team discussion](https://lefttosolve.com/p/WeierstrassCurve.Affine.Rat.weakBSD).
+
+For the four explicit prime twists and the composite twist with the same 4-Selmer group, the following command runs the descent comparisons and rigorously encloses the two rank-zero central values and the rank-two control's second derivative. It also determines the exact real-period multiples 1024 and 64 and verifies the 2-part of the leading-term formula for the twist by 13729. It uses PARI/GP and python-flint.
+
+    python3 bsd-prefix-certificate.py --gp gp --central
+
+The four original 2-coverings have explicit rational preimages. Run the following to verify them and the rank-zero and rank-two comparisons by 41 and 201.
+
+    gp -fq bsd-234446-descent.gp

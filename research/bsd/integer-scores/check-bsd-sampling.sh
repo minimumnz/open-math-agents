@@ -40,19 +40,21 @@ git -C "$repo" cat-file blob 86006b98cb8ae9d4ade51748b3dcf14fca6f9132 |
 compile "$build" OMAMW
 
 cm_source="$build/BSDCongruentContinuation.lean"
-cm_blob=ac9599a33ca20ab28e2c3e231d3e993fad78ac96
-cm_commit=6ef4226e97685eee745ff823cd23ea03ea81dc7b
+cm_blob=c670727fa4ee68b5b9fcde4f2137c1c598ee8160
+cm_commit=c662f6cd79f33a1b2e2cf0f1244ebceb2b19bc21
 if [[ ! -f "$cm_source" ]] || [[ $(git hash-object "$cm_source") != "$cm_blob" ]]; then
   cm_download=$(mktemp "$build/.congruent-continuation.XXXXXX")
   trap 'rm -f "$cm_download"' EXIT
   curl --fail --silent --show-error --location \
-    "https://raw.githubusercontent.com/rorcores/open-math-agents/$cm_commit/special-cases/hasseWeil_twists.lean" \
+    "https://raw.githubusercontent.com/rorcores/open-math-agents/$cm_commit/special-cases/congruent_rootNumbers.lean" \
     -o "$cm_download"
   [[ $(git hash-object "$cm_download") == "$cm_blob" ]]
   mv -- "$cm_download" "$cm_source"
 fi
 compile "$build" BSDCongruentContinuation
 compile "$here" BSDCongruentSampling
+compile "$here" BSDLocalPrefixes
+compile "$here" BSDPairingCounts
 for module in BSDTwoIsogenyTrace BSDTwoIsogenyRank BSDTwoIsogenyDescent BSDConductor32; do
   compile "$here" "$module"
 done
@@ -61,6 +63,8 @@ cat > "$build/BSDSamplingAxioms.lean" <<'LEAN'
 import BSDCongruentSampling
 import BSDConductor32
 import BSDTwoIsogenyDescent
+import BSDLocalPrefixes
+import BSDPairingCounts
 
 /-! Audit of the integer criterion and the two curves of conductor 32. -/
 
@@ -73,5 +77,17 @@ import BSDTwoIsogenyDescent
 #print axioms BSDTwoIsogeny.weakBSD_32a1
 #print axioms BSDTwoIsogeny.weakBSD_32a2
 #print axioms BSDTwoIsogeny.weakBSD_class32a
+#print axioms BSDLocalPrefixes.positive_rank_same_prefix
+#print axioms BSDLocalPrefixes.positive_rank_same_scores
+#print axioms BSDLocalPrefixes.no_rank_certificate_at_E1
+#print axioms BSDLocalPrefixes.prime_twists_same_prefix
+#print axioms BSDLocalPrefixes.positive_rank_central_zero_same_prefix
+#print axioms BSDLocalPrefixes.positive_rank_C5_C6_C7
+#print axioms BSDLocalPrefixes.base_central_nonzero
+#print axioms BSDLocalPrefixes.no_central_nonvanishing_certificate_at_E1
+#print axioms BSDPairingCounts.nonsingular_count
+#print axioms BSDPairingCounts.singular_nonzero_count
+#print axioms BSDPairingCounts.card_torsion_of_halving
+#print axioms BSDPairingCounts.splitting_factor
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
