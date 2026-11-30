@@ -3,10 +3,9 @@
 Let M(n) be the number of divisors d of an odd integer n satisfying n ≤ 2d² and d² < 2n. Write a(m) for the least odd n with M(n) = m, and ω(n) for the number of distinct prime factors of n. All logarithms below are natural unless a base is indicated.
 
 **Theorem.** As m tends to infinity through all positive integers,
-[
- log a(m)=Theta(log m,loglog m),
- qquad omega(a(m))=Theta(log m).
-]
+$$
+\log a(m)=\Theta(\log m\,\log\log m),\qquad \omega(a(m))=\Theta(\log m).
+$$
 In particular, for each r, every sufficiently late minimum has more than r distinct prime factors. The conjecture recorded in A354385 asks which individual primes must eventually divide every minimum. [OEIS A354385](https://oeis.org/A354385)
 
 This is a written proof. Its external number-theoretic input is the known theorem that every sufficiently large pair of consecutive cubes contains a prime between them. The Lean proof in this repository establishes the explicit bound of three distinct primes from index 12085. [Dudek, *An Explicit Result for Primes Between Cubes*](https://arxiv.org/abs/1401.4233) · [Lean source](../../reductions/oeis-a354385.R1.lean)
@@ -14,9 +13,9 @@ This is a written proof. Its external number-theoretic input is the known theore
 ## 1. Varying a window through the divisors of an odd square
 
 For an odd square S and a positive real u put
-[
- F_S(u)=#{dmid S: d^2/(2S)<ule 2d^2/S},qquad c(S)=F_S(1)=M(S).
-]
+$$
+F_S(u)=\#\{d\mid S:\ d^2/(2S)<u\le 2d^2/S\},\qquad c(S)=F_S(1)=M(S).
+$$
 On the interval from 1 to 2S+1, the function is constant between successive endpoints. Each crossing changes its value by one. Within either family of endpoints the divisors give distinct values. A collision between the two families would require one odd divisor to equal twice another. All endpoints, including the ends of the interval, are integer multiples of 1/(2S), so each open interval between successive distinct endpoints has length at least 1/(2S). The argument at 1 lies inside a region of constancy because S and its divisors are odd.
 
 Let K be the largest value on these open intervals. One of them realizes every integer between 0 and K, inclusive. Indeed the last interval has value zero. One can walk from an interval realizing K to the last interval, with jumps of size at most one. Each endpoint value agrees with a one-sided value because a single divisor enters or leaves there. In particular K ≥ c(S).
@@ -38,17 +37,17 @@ For N = S P² Q² consider the total exponent of P and Q in a divisor. At total 
 Let p₁,p₂,… be the odd primes in increasing order. Put Xⱼ = p₁⋯pⱼ, Sⱼ = Xⱼ², and cⱼ = c(Sⱼ), with X₀ = 1. The consecutive-cubes theorem gives pⱼ = O((j+1)³), by taking one prime from each successive cube interval after its threshold. Consequently log Sⱼ = O(j log(j+1)).
 
 Each Xⱼ has 2ʲ divisors. Group its divisors d by ⌊log₂(d²)⌋. If d₀ is the smallest member of a group, every member d gives a distinct divisor d Xⱼ/d₀ of Sⱼ in [Xⱼ,√2 Xⱼ). There are at most 1+⌊log₂ Sⱼ⌋ groups. Therefore
-[
- c_j ge rac{2^j}{1+log_2 S_j}.
-]
+$$
+c_j\ \ge\ \frac{2^j}{1+\log_2 S_j}.
+$$
 In particular j = ⌈2 log₂(m+1)⌉ gives cⱼ ≥ m for all sufficiently large m. The first index crossing either m or m/2 is O(log m) and tends to infinity with m.
 
 For even m take the first j with cⱼ ≥ m/2. Section 2 with S = Sⱼ and k = m/2 supplies an exact witness.
 
 For odd m take the first j with cⱼ ≥ m. Write S = Sⱼ₋₁ and q = pⱼ. The divisors of S q² in the layer q d contribute c(S); the d and q² d layers are complementary. Hence
-[
- c_j=c(S)+2F_S(q^2).
-]
+$$
+c_j=c(S)+2F_S(q^2).
+$$
 The number c(S) is odd: the complementary middle-divisor pairs have exactly one fixed point, √S. Thus k = (m−c(S))/2 is a nonnegative integer at most F_S(q²). If F_S(q²) is positive, q² lies in [1,2S+1] and its value is at most K. If it vanishes, k = 0 also qualifies. Section 2 supplies an odd square with exactly m middle divisors. This argument covers counts crossed in one large jump of the primorial-square sequence.
 
 In both cases we have a(m) ≤ Sⱼ⁵², hence log a(m) = O(log m log log m).
