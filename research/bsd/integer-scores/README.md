@@ -264,3 +264,27 @@ required by the shared triangle hypothesis modulo that power of two.
 The reciprocal symmetry comes
 from the team's earlier work with @mallison10.
 [Certificate, weak BSD and infinitely many partners](BSDOddPairFamily.lean).
+
+## Divisibility for every squarefree parameter
+
+Let N be squarefree and greater than two, and let r be its number of odd
+prime factors. The integer central certificate for C_N is divisible by
+2^(r+1). This includes odd and even N and both coordinates used by the
+central-value test. Every squarefree rational triangle area with at least
+four odd prime factors therefore has certificate zero modulo 32. The bound
+also holds when N is outside the triangle family. The shared arithmetic
+hypothesis requires equality to zero. The executable normalized certificate
+divides out the proven factor, keeping N = 1 and 2 intact. Theorem
+`arithmetic_iff_normalized` identifies its vanishing on all triangle areas
+with the formal H2 in project reduction #144303.
+
+The proof expresses the quadratic twist as the full Hecke sum minus the
+zero class and twice the nonsquare sum. Square dilations preserve these
+weights. The integral real and imaginary periods have fixed parity at an
+ordinary cusp and at an odd eighth translate. Subtracting the parity and
+halving the period gives an integral function. Its Hecke relation has an
+even constant correction since the trace at an odd prime p is p+1 modulo
+four. The iteration proves the stated bound for arbitrarily many prime
+factors. [Integral twist operators](BSDTwistDivisibility.lean).
+[Ordinary period residues](BSDImaginaryDivisibility.lean).
+[Normalized periods and the full bound](BSDNormalizedTwists.lean).

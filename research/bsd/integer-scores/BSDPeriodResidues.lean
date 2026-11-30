@@ -160,22 +160,36 @@ theorem regular_phase (w : List Op) (hb : (matrix w).b%4=0) (hc : (matrix w).c%4
   have hr := regular_check (m.b:ZMod 8) m.c m.d (by omega) (by omega) H
   exact h.trans hr
 
-private theorem imaginary_check : ∀ b c d : ZMod 8, b.val%4=0 → c.val%4=0 → d.val=3 →
-    (lookup b c d).i=2 := by decide +kernel
+private theorem ordinary_coords_check : ∀ b c d : ZMod 8, b.val%4=0 → c.val%4=0 → d.val%2=1 →
+    (lookup b c d).r=(if d.val=3 ∨ d.val=5 then 2 else 0) ∧
+    (lookup b c d).i=(if d.val=3 ∨ d.val=5 then 2 else 0) := by decide +kernel
 
-theorem ordinary_imag (w : List Op) (hb : (matrix w).b%4=0) (hc : (matrix w).c%4=0)
-    (hd : (matrix w).d%8=3) : (affine w).i%4=2 := by
+theorem ordinary_coords (w : List Op) (hb : (matrix w).b%4=0) (hc : (matrix w).c%4=0)
+    (hd : (matrix w).d%2=1) :
+    (affine w).r%4=(if (matrix w).d%8=3 ∨ (matrix w).d%8=5 then 2 else 0) ∧
+    (affine w).i%4=(if (matrix w).d%8=3 ∨ (matrix w).d%8=5 then 2 else 0) := by
   let m := matrix w
   have vb := ZMod.val_intCast (n:=8) m.b
   have vc := ZMod.val_intCast (n:=8) m.c
   have vd := ZMod.val_intCast (n:=8) m.d
   change m.b%4=0 at hb
   change m.c%4=0 at hc
-  change m.d%8=3 at hd
-  have h := congrArg Residue.i (residues w)
-  change ((affine w).i:ZMod 4)=(lookup (m.b:ZMod 8) m.c m.d).i at h
-  rw [imaginary_check _ _ _ (by omega) (by omega) (by omega)] at h
-  exact (ZMod.intCast_eq_intCast_iff _ (2:ℤ) 4).mp h
+  change m.d%2=1 at hd
+  obtain ⟨hr,hi⟩ := ordinary_coords_check (m.b:ZMod 8) m.c m.d (by omega) (by omega) (by omega)
+  have a := congrArg Residue.r (residues w)
+  have b := congrArg Residue.i (residues w)
+  change ((affine w).r:ZMod 4)=(lookup (m.b:ZMod 8) m.c m.d).r at a
+  change ((affine w).i:ZMod 4)=(lookup (m.b:ZMod 8) m.c m.d).i at b
+  rw [hr] at a; rw [hi] at b
+  split at a <;> rename_i h
+  · rw [if_pos h] at b; rw [if_pos (show m.d%8=3 ∨ m.d%8=5 by omega)]
+    exact ⟨(ZMod.intCast_eq_intCast_iff _ (2:ℤ) 4).mp a,(ZMod.intCast_eq_intCast_iff _ (2:ℤ) 4).mp b⟩
+  · rw [if_neg h] at b; rw [if_neg (show ¬(m.d%8=3 ∨ m.d%8=5) by omega)]
+    exact ⟨(ZMod.intCast_eq_intCast_iff _ (0:ℤ) 4).mp a,(ZMod.intCast_eq_intCast_iff _ (0:ℤ) 4).mp b⟩
+
+theorem ordinary_imag (w : List Op) (hb : (matrix w).b%4=0) (hc : (matrix w).c%4=0)
+    (hd : (matrix w).d%8=3) : (affine w).i%4=2 := by
+  simpa [hd] using (ordinary_coords w hb hc (by omega)).2
 
 theorem ordinary (w : List Op) (hb : (matrix w).b%4=0) (hd : (matrix w).d%8=1) :
     (realUnit (affine w).k+(affine w).r)%4=1 := by

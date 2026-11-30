@@ -89,6 +89,30 @@ theorem swaps {n a b : ℤ} (ho : Odd n) (h : n ∣ 64*a*b-1) :
     (evaluate (cusp n a)).im = (evaluate (cusp n b)).re := by
   rw [inverse ho h]; simp [J]
 
+theorem translated_coords {n a : ℤ} (ho : Odd n) (hc : IsCoprime a n) :
+    let t : ℤ := if n%8=1 ∨ n%8=7 then 1 else 3
+    (evaluate (cusp n a)).re%4=t ∧ (evaluate (cusp n a)).im%4=t := by
+  have hc' : IsCoprime (64*a) n :=
+    (show IsCoprime 64 n by simpa using (Int.isCoprime_two_left.mpr ho).pow_left (m:=6)).mul_left hc
+  obtain ⟨b,k,hk⟩ := hc'
+  obtain ⟨v,hv⟩ := determinant_lift (a:=a) (b:=b) ho ⟨-k,by linear_combination hk⟩
+  let m : Mat := ⟨n+8*a,4*v,n,n+8*b⟩
+  obtain ⟨w,hw⟩ := exists_word m (by dsimp [m,det]; linear_combination hv)
+  have hInf := at_matrix w (x:=1) (y:=0) (z:=0) (by decide) (by simp [At])
+  have h := (correct _).trans (at_unique (endpoint (a:=a) (n:=n) (by have := Int.odd_iff.mp ho; omega)) (by simpa [hw,m] using hInf))
+  rw [affine_action,mul_zero,zero_add] at h
+  have hR := congrArg Complex.re h
+  have hI := congrArg Complex.im h
+  simp [shift] at hR hI
+  rw [← GaussianInt.intCast_re] at hR
+  rw [← GaussianInt.intCast_im] at hI
+  have H := translated w (by rw [hw]; dsimp [m]; omega) (by rw [hw]; dsimp [m]; omega)
+    (by rw [hw]; dsimp [m]; have := Int.odd_iff.mp ho; omega)
+  have hd : (matrix w).d%8=n%8 := by rw [hw]; dsimp [m]; omega
+  rw [hd] at H
+  simpa only [show (evaluate (cusp n a)).re=(affine w).r by exact_mod_cast hR,
+    show (evaluate (cusp n a)).im=(affine w).i by exact_mod_cast hI] using H
+
 theorem real_mod_four {n a : ℤ} (h8 : n%8=1) (hc : IsCoprime a n) :
     (evaluate (cusp n a)).re%4=1 := by
   have ho : Odd n := Int.odd_iff.mpr (by omega)

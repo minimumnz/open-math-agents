@@ -149,6 +149,10 @@ compile "$here" BSDMixedPairFamily
 compile "$here" BSDOddPairQuadrant
 compile "$here" BSDOddPairHecke
 compile "$here" BSDOddPairFamily
+compile "$here" BSDTwistDivisibility
+compile "$here" BSDCertificateDivisibility
+compile "$here" BSDImaginaryDivisibility
+compile "$here" BSDNormalizedTwists
 
 python3 "$here/bsd-level32-weil.py"
 python3 "$here/bsd-234446-theta-sign.py"
@@ -188,6 +192,7 @@ import BSDEvenPrimeFamily
 import BSDFivePairFamily
 import BSDMixedPairFamily
 import BSDOddPairFamily
+import BSDNormalizedTwists
 
 /-! Audit of the weak BSD criteria, transfer theorems and explicit curves. -/
 
@@ -461,5 +466,18 @@ import BSDOddPairFamily
 #print axioms BSDOddPairFamily.weakBSD
 #print axioms BSDOddPairFamily.four_models
 #print axioms BSDOddPairFamily.infinite_partners
+#print axioms BSDPeriodResidues.ordinary_coords
+#print axioms BSDEighthReciprocity.translated_coords
+#print axioms BSDTwistDivisibility.iter_dvd_family
+#print axioms BSDTwistDivisibility.iter_dvd
+#print axioms BSDCertificateDivisibility.sum_dvd
+#print axioms BSDCertificateDivisibility.certificate_dvd
+#print axioms BSDCertificateDivisibility.triangle_divisibility
+#print axioms BSDImaginaryDivisibility.ordinary_period
+#print axioms BSDImaginaryDivisibility.imaginary_dvd
+#print axioms BSDNormalizedTwists.sum_dvd
+#print axioms BSDNormalizedTwists.certificate_dvd
+#print axioms BSDNormalizedTwists.recover_certificate
+#print axioms BSDNormalizedTwists.arithmetic_iff_normalized
 LEAN
 run_lean "$build/BSDSamplingAxioms.lean"
