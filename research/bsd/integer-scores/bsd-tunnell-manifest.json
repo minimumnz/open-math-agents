@@ -20,6 +20,32 @@
    "sha256": "01c54176e14877e67bd0ab917d454bd9cb51bdf317be487407b0027e9332a2a2"
   },
   {
+   "name": "BSDCubicMellinKernel",
+   "imports": [
+    "BSDWeightedMellinBounds"
+   ],
+   "file": "BSDCubicMellinKernel.lean",
+   "sha256": "d9dabb129c9df99c6836e620b7fa8c393304b5894c2ab920ce330d8cb930e0c5"
+  },
+  {
+   "name": "BSDCubicTailCertificate",
+   "imports": [
+    "BSDEvenGaussianCoefficients",
+    "BSDMomentBlocks"
+   ],
+   "file": "BSDCubicTailCertificate.lean",
+   "sha256": "05d6b10aeacfaf2bae39bf8c3c8cd6ead12381dda9b07307d5a184e83150210e"
+  },
+  {
+   "name": "BSDEvenGaussianCoefficients",
+   "imports": [
+    "BSDFastGaussianTrace",
+    "BSDSignedMellinModel"
+   ],
+   "file": "BSDEvenGaussianCoefficients.lean",
+   "sha256": "628f86d35cb138dfd65cef2d0462ec95cdffd55d136fb874df418e156eef954f"
+  },
+  {
    "name": "BSDFastGaussianTrace",
    "imports": [
     "BSDCentralCertificate"
@@ -180,6 +206,24 @@
    "sha256": "dc5ea7e9b8410e2a15f8673ece126ef65590fc04e6a0631b6659158b80235a94"
   },
   {
+   "name": "BSDRankThreeMellin",
+   "imports": [
+    "BSDCubicMellinKernel",
+    "BSDCubicTailCertificate",
+    "BSDHigherRankMoments"
+   ],
+   "file": "BSDRankThreeMellin.lean",
+   "sha256": "a80bae7e491d47a3459e80c4eb0bb9a676c3db305a04286bd67830832d6956e5"
+  },
+  {
+   "name": "BSDRankThreePartners",
+   "imports": [
+    "BSDRankThreeMellin"
+   ],
+   "file": "BSDRankThreePartners.lean",
+   "sha256": "23907ede055f1a12eb00f15ac6b6aef2b1b43e9c28418bc3f8883a8d6c5d87c6"
+  },
+  {
    "name": "BSDRankTwoCriterion",
    "imports": [
     "BSDRankZeroIsogenyClass",
@@ -313,6 +357,14 @@
    ],
    "sha256": "6cb77e77668b38f29f8e6e70f24b73600647a7cae89c9cb52edd060beef5dc29",
    "file": "BSDTunnellWeights.lean"
+  },
+  {
+   "name": "BSDWeightedMellinBounds",
+   "imports": [
+    "BSDSteppedMellin"
+   ],
+   "file": "BSDWeightedMellinBounds.lean",
+   "sha256": "c3f3fd16dc194cbd64d2aea29dfaf53ddb1fcee314e0768ca5b703e7f28d2ffa"
   },
   {
    "name": "BSDWitnesses1254",
@@ -3390,7 +3442,25 @@
   "BSDHigherRankCertificates.H2_1254",
   "BSDHigherRankCertificates.H2_29274",
   "BSDHigherRankCertificates.boxes_29274_iff_integral",
-  "BSDHigherRankMoments.order_two_iff"
+  "BSDHigherRankMoments.order_two_iff",
+  "BSDEvenGaussianCoefficients.twist",
+  "BSDEvenGaussianCoefficients.actual",
+  "BSDWeightedMellinBounds.series",
+  "BSDWeightedMellinBounds.steps",
+  "BSDWeightedMellinBounds.positive",
+  "BSDCubicMellinKernel.log_cube",
+  "BSDCubicMellinKernel.head_le",
+  "BSDCubicMellinKernel.first_term",
+  "BSDCubicTailCertificate.upper",
+  "BSDRankThreeMellin.cubic_positive",
+  "BSDRankThreeMellin.order_one_or_three",
+  "BSDRankThreeMellin.higher_rank_branch",
+  "BSDRankThreeMellin.weakBSD_iff",
+  "BSDRankThreeMellin.weakBSD_of_rank_one_implication",
+  "BSDRankThreePartners.of_same_rank_and_orders",
+  "BSDRankThreePartners.partner_models",
+  "BSDRankThreePartners.weakBSD_iff_rank_one_bound",
+  "BSDRankThreePartners.weakBSD_of_board_H3"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -3398,6 +3468,7 @@
   "BSDRankTwoPrimeExtensions",
   "BSDRepairedTailWindow",
   "BSDHigherRankMoments",
-  "BSDHigherRankCertificates"
+  "BSDHigherRankCertificates",
+  "BSDRankThreePartners"
  ]
 }

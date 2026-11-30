@@ -546,8 +546,7 @@ Let Iⱼ be the half-line integral of the actual Fourier series of Cₙ
 against (log t)ʲ from 1 to infinity. The scale comes from the proven
 functional equation. For C₁₂₅₄ weak BSD is equivalent to I₁ = 0 and
 I₃ ≠ 0. For C₂₉₂₇₄ the constant moment vanishes unconditionally and
-weak BSD is equivalent to I₂ = 0 and I₄ ≠ 0. These final moment values
-remain open in this development. [Integral criteria](BSDHigherRankMoments.lean)
+weak BSD is equivalent to I₂ = 0 and I₄ ≠ 0. The cubic moment for 1254 is positive by the certificate below. The linear moment for 1254 and the quadratic and quartic moments for 29274 remain to be settled in Lean. [Integral criteria](BSDHigherRankMoments.lean)
 
 The shared reduction R3.H4.R1 asks for rational points separated by
 binary characters and a bound on points of small height. Its height
@@ -557,3 +556,30 @@ is equivalent to the single condition I₂ = 0. The assembly reuses the
 team's character and height lemmas, including the approximate parallelogram
 law from the Mordell–Weil proof. [Board hypotheses](BSDHigherRankCertificates.lean) ·
 [Shared reduction](https://github.com/lefttosolve2/open-math-agents/pull/123497)
+
+## A certified analytic rank bound for the rank-three curve
+
+The Fourier integral I₃ for C₁₂₅₄ is strictly positive. The functional
+equation and the derivative formula therefore put the central order of
+every meromorphic continuation in {1, 3}. Since this curve has rational
+rank 3, the project's higher-rank implication R3.H4 holds on this curve.
+It also holds on all three of its rational two-isogeny partners and all
+rational changes of the four models. [Proof of positivity and central orders](BSDRankThreeMellin.lean) ·
+[Isogeny transfer](BSDRankThreePartners.lean)
+
+For this curve, a formal proof that analytic rank one implies rational
+rank at most one would now finish weak BSD. The implication is the
+classical Gross–Zagier–Kolyvagin rank-one theorem. The Lean assembly
+proves the deduction from that input and leaves its proof open.
+Equivalently, the sole outstanding moment identity is I₁ = 0.
+[Precise remaining hypothesis](BSDRankThreePartners.lean) ·
+[Wiles’s account for the Clay Mathematics Institute, pp. 3–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf)
+
+The proof bounds (2/3)(log t)³ by t − 1 for t ≥ 1. With κ = π/2508
+and q = exp(−κ), five steps starting at 21, 55, 149, 405 and 1102
+give a lower bound for the first Fourier term. The remaining loss is
+bounded by the sum of max(−aₘ,0)qᵐ/m². A rational certificate checks
+the coefficients through m = 3999 and bounds the infinite remainder by
+a geometric series. The calculation uses the actual elliptic-curve
+coefficients and rational bounds throughout. [Weight bounds](BSDCubicMellinKernel.lean) ·
+[Gaussian coefficients](BSDEvenGaussianCoefficients.lean) · [Finite certificate](BSDCubicTailCertificate.lean)
