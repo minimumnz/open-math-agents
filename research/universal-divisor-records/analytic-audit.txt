@@ -1,0 +1,3 @@
+'OMA.LowellAnalytic.all_exceptional_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LowellAnalytic.prefix_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LowellAnalytic.sufficient_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
