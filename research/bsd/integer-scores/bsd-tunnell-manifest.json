@@ -8,6 +8,24 @@
    "file": "BSDOddCharacter.lean"
   },
   {
+   "name": "BSDQuarticCMPoints",
+   "imports": [
+    "BSDRankZeroIsogenyClass"
+   ],
+   "sha256": "776947c86e5eb60e0332167a0cf3dd7fdfbba1e9af52ca90a0d9ea11ca94b1b9",
+   "file": "BSDQuarticCMPoints.lean"
+  },
+  {
+   "name": "BSDRankZeroIsogenyClass",
+   "imports": [
+    "BSDTunnellConclusion",
+    "BSDMarkedPartners",
+    "BSDPrimitiveModels"
+   ],
+   "sha256": "6102f7f68ffd0ebaa757952908ed58b039e4388ebf5723fc17cf5ecf210d1e09",
+   "file": "BSDRankZeroIsogenyClass.lean"
+  },
+  {
    "name": "BSDTunnellConclusion",
    "imports": [
     "BSDTunnellTriangle",
@@ -2953,6 +2971,21 @@
  "audit": [
   "BSDTunnellConclusion.arithmetic",
   "BSDTunnellConclusion.analytic_rank_zero_excludes_triangles",
-  "BSDTunnellConclusion.weakBSD_of_analytic_rank_zero"
+  "BSDTunnellConclusion.weakBSD_of_analytic_rank_zero",
+  "BSDRankZeroIsogenyClass.marked_model_of_j",
+  "BSDRankZeroIsogenyClass.representative_of_j",
+  "BSDRankZeroIsogenyClass.weakBSD_of_j",
+  "BSDRankZeroIsogenyClass.all_ranks_iff",
+  "BSDRankZeroIsogenyClass.continuation_of_j",
+  "BSDRankZeroIsogenyClass.certificate_of_j",
+  "BSDRankZeroIsogenyClass.universal_iff_primitive_away",
+  "BSDQuarticCMPoints.four_point_bound_of_rank_zero",
+  "BSDQuarticCMPoints.card_two_or_four",
+  "BSDQuarticCMPoints.uniform_two_power_bound",
+  "BSDQuarticCMPoints.rational_point_count"
+ ],
+ "audit_imports": [
+  "BSDTunnellConclusion",
+  "BSDQuarticCMPoints"
  ]
 }

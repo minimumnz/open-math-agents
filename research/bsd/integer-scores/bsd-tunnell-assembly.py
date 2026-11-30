@@ -101,7 +101,8 @@ def main():
                 print(f"[{len(done)}/{len(modules)}] {name}", flush=True)
 
     check = src / "AuditTunnell.lean"
-    check.write_text("import BSDTunnellConclusion\n" +
+    check.write_text("".join("import " + name + "\n" for name in manifest["audit_imports"]) +
+                     "\n/-! Audit the assembled theorems. -/\n" +
                      "".join("#print axioms " + name + "\n" for name in manifest["audit"]))
     result = subprocess.run([lean, "-j2", str(check)], cwd=project, env=env, capture_output=True, text=True)
     print(result.stdout, end="")

@@ -409,3 +409,43 @@ convergence for the two individual CM twists and identifies their Euler
 factors with the affine-point counts. The 6,908-byte geometry proof removes
 the point at infinity from the two-adic construction. Both files passed
 the pinned project checker locally against this reduction.
+
+## All rational elliptic curves with j-invariant 287496
+
+Every rational elliptic curve with j = 287496 has the same rational rank
+and the same order at 1 of its Hasse–Weil continuation as a squarefree
+congruent-number curve. On a short model y² = x³ + ax + b the invariant
+forces 196a³ + 1331b² = 0. The rational parameter d = −11b/(14a)
+then gives a = −11d² and b = 14d³. Removing a rational square from
+d and retaining its sign produces an integral parameter t with
+t² = n² for a squarefree positive n. The marked curve
+y² = x³ + 6t x² + t²x is a two-isogenous partner of the congruent-number
+curve with parameter n. Changes of rational coordinates and the finite
+Euler-factor comparison preserve the central order. The comparison
+uses the project's Coates–Wiles, two-isogeny and Mordell–Weil developments.
+
+Theorem `representative_of_j` proves this equality for every rank.
+Theorem `all_ranks_iff` identifies universal weak BSD on the entire
+j = 287496 family with universal weak BSD on the congruent-number family.
+Theorem `universal_iff_primitive_away` reduces rational weak BSD to
+primitive integral short models with j different from 287496.
+Theorems `continuation_of_j` and `certificate_of_j` supply a meromorphic
+continuation with finite nonnegative central order and a finite test
+for order zero.
+
+When that order is zero, `rational_point_count` gives four rational points
+(including infinity) for signed parameters t = 1 and t = 2, and exactly two
+for every other t. For a nonzero affine abscissa x the dual isogeny sends
+the point to abscissa (x+t)²/(4x) on the congruent-number curve. Its
+rank-zero point classification forces x = t or x = −t. Both branches
+cannot have rational ordinates because their squared ordinates differ
+by a factor of two. The two branches have rational ordinates precisely
+when 2t or t is a rational square. On a signed squarefree representative
+these conditions select exactly t = 2 and t = 1. Consequently four also
+bounds the quotient by every power of two on every rational model in
+the analytic-rank-zero family.
+
+The sources are [BSDRankZeroIsogenyClass.lean](BSDRankZeroIsogenyClass.lean)
+and [BSDQuarticCMPoints.lean](BSDQuarticCMPoints.lean).
+The existing `bsd-tunnell-assembly.py` command now verifies all 150 source
+modules and audits the new conclusions.
