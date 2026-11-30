@@ -93,19 +93,20 @@ private theorem penalty_mono {b δ q : ℝ} (hb : 0<b) (hδ : b≤δ)
 
 open MeasureTheory
 
-private theorem overlap_pos {s : ℝ} (hs : 0<s) (h1 : s<1) (z : ℝ) : 0<overlap s z := by
-  have grow : StrictMonoOn (fun t => overlap t z) (Ioo 0 1) := by
-    apply strictMonoOn_of_deriv_pos (convex_Ioo _ _)
-    · exact fun t ht => (overlap_derivative ht.1 ht.2 z).continuousAt.continuousWithinAt
-    · intro t ht
-      have mt := interior_subset ht
-      rw [(overlap_derivative mt.1 mt.2 z).deriv]
-      exact div_pos (exp_pos _) (mul_pos (by positivity) (sqrt_pos.mpr (mul_pos mt.1 (sub_pos.mpr mt.2))))
+theorem overlap_strictMonoOn (z : ℝ) : StrictMonoOn (fun t => overlap t z) (Ioo 0 1) := by
+  apply strictMonoOn_of_deriv_pos (convex_Ioo _ _)
+  · exact fun t ht => (overlap_derivative ht.1 ht.2 z).continuousAt.continuousWithinAt
+  · intro t ht
+    have mt := interior_subset ht
+    rw [(overlap_derivative mt.1 mt.2 z).deriv]
+    exact div_pos (exp_pos _) (mul_pos (by positivity) (sqrt_pos.mpr (mul_pos mt.1 (sub_pos.mpr mt.2))))
+
+theorem overlap_pos {s : ℝ} (hs : 0<s) (h1 : s<1) (z : ℝ) : 0<overlap s z := by
   have lo : 0<s/2 := by linarith
   have hi : s/2<1 := by linarith
   have nonneg : 0≤overlap (s/2) z := by
     rw [← joint_eq_overlap lo hi.le]; exact ENNReal.toReal_nonneg
-  exact nonneg.trans_lt (grow ⟨lo,hi⟩ ⟨hs,h1⟩ (by linarith))
+  exact nonneg.trans_lt (overlap_strictMonoOn z ⟨lo,hi⟩ ⟨hs,h1⟩ (by linarith))
 
 /-- The verifier's scalar test at δ implies the strict endpoint comparison
 throughout the entire punctured interval, uniformly in the first threshold. -/

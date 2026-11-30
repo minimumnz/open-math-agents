@@ -74,7 +74,7 @@ theorem conditional_derivative {c : ℝ} (hc : 0<c) (a z : ℝ) (hsq : c^2=1+a^2
     shifted_tail hc, ← sq_sqrt pi_pos.le, sqrt_sq (sqrt_nonneg π)]
   field_simp [(sqrt_pos.mpr pi_pos).ne',hc.ne']
 
-private theorem qlimit : Tendsto Q atTop (𝓝 0) := by
+theorem qlimit : Tendsto Q atTop (𝓝 0) := by
   simp_rw [funext Q_tail]
   simpa using (tendsto_integral_Ioi_zero (f := fun t : ℝ => exp (-t^2)) (μ := volume)
     (tendsto_id (α := ℝ))).div_const (√π)
@@ -89,7 +89,7 @@ private theorem conditional_limit {c : ℝ} (hc : 0<c) (a : ℝ) :
   change Tendsto (fun z => ∫ t, Q (c*z+a*|t|) ∂halfVarianceNormal) atTop (𝓝 0)
   simpa using h
 
-private theorem angular_limit {a : ℝ} (ha : 0 ≤ a) : Tendsto (F a) atTop (𝓝 0) := by
+theorem angular_limit {a : ℝ} (ha : 0 ≤ a) : Tendsto (F a) atTop (𝓝 0) := by
   let k (z t : ℝ) := exp (-(z^2)*(1+t^2))/(1+t^2)
   have kd (t : ℝ) : Tendsto (fun z => k z t) atTop (𝓝 0) := by
     have h := (tendsto_pow_atTop (α := ℝ) (by norm_num : (2:ℕ) ≠ 0)).const_mul_atTop_of_neg
