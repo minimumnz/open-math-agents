@@ -71,7 +71,7 @@ theorem central_midpoint {γ l L R b x y : ℝ} (hl : 0<l) (hb : b∈Icc l (1-l)
 noncomputable def thresholdSlope (γ s x : ℝ) :=
   -4*x+2*s*(fz s (γ+x)/overlap s (γ+x))
 
-private theorem threshold_restrict {γ s L R : ℝ} (hs : 0<s) (hs' : s<1) (hLR : L≤R)
+theorem threshold_restrict {γ s L R : ℝ} (hs : 0<s) (hs' : s<1) (hLR : L≤R)
     (hL : 0≤thresholdSlope γ s L) (hR : thresholdSlope γ s R≤0) (x : ℝ) :
     ∃ v∈Icc L R, scoreTerm γ s s x ≤ scoreTerm γ s s v := by
   have hd (v : ℝ) : HasDerivAt (scoreTerm γ s s) (thresholdSlope γ s v) v := by

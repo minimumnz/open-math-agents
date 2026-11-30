@@ -110,9 +110,9 @@ theorem overlap_pos {s : ℝ} (hs : 0<s) (h1 : s<1) (z : ℝ) : 0<overlap s z :=
 
 /-- The verifier's scalar test at δ implies the strict endpoint comparison
 throughout the entire punctured interval, uniformly in the first threshold. -/
-theorem boundary_score_lt {b δ R z : ℝ} (hb : 0<b) (hδ : b≤δ) (h1 : δ<1)
-    (hz : |z|≤R) (hq : 0<Q R) (hlog : log δ+log (Q R)≤ -1)
-    (htest : √δ*(1-log δ-log (Q R)) < (1-δ)*(exp (-(R^2)/(1-δ))/π))
+theorem boundary_score_lt_of_lower {b δ R z q : ℝ} (hb : 0<b) (hδ : b≤δ) (h1 : δ<1)
+    (hz : |z|≤R) (hq : 0<q) (qr : q≤Q z) (hlog : log δ+log q≤ -1)
+    (htest : √δ*(1-log δ-log q) < (1-δ)*(exp (-(R^2)/(1-δ))/π))
     (x y w : ℝ) :
     2*log 2 + 2*(-b*log b-(1-b)*log (1-b)) - 2*x^2 + 2*b*log (overlap b w)
         - 2*y^2 + 2*(1-b)*log (overlap (1-b) z)
@@ -120,9 +120,6 @@ theorem boundary_score_lt {b δ R z : ℝ} (hb : 0<b) (hδ : b≤δ) (h1 : δ<1)
   let c := exp (-(R^2)/(1-δ))/π
   have hc : 0<c := div_pos (exp_pos _) pi_pos
   have b1 := hδ.trans_lt h1
-  have qr : Q R ≤ Q z := by
-    rw [← Q_probability,← Q_probability]
-    exact measureReal_mono (Ioi_subset_Ioi (le_trans (le_abs_self _) hz))
   have q1 : Q z ≤ 1 := by rw [← Q_probability]; exact measureReal_le_one
   have logloss := probability_log_loss (overlap_pos (sub_pos.mpr b1) (by linarith) z)
     (hq.trans_le qr) q1 (mul_nonneg hc.le (sqrt_nonneg b)) (overlap_endpoint_loss hb hδ h1 hz)
@@ -130,17 +127,29 @@ theorem boundary_score_lt {b δ R z : ℝ} (hb : 0<b) (hδ : b≤δ) (h1 : δ<1)
   have first : log (overlap b w) ≤ 0 := by
     apply log_nonpos (overlap_pos hb b1 w).le
     rw [← joint_eq_overlap hb b1.le]; exact measureReal_le_one
-  have strict : √b*(1-log b-log (Q R)) < (1-b)*c := by
+  have strict : √b*(1-log b-log q) < (1-b)*c := by
     calc _ ≤ _ := penalty_mono hb hδ hlog
          _ < (1-δ)*c := htest
          _ ≤ _ := by gcongr
   have pen := mul_lt_mul_of_pos_right strict (sqrt_pos.mpr hb)
-  have fac : √b*(1-log b-log (Q R))*√b = b*(1-log b-log (Q R)) := by
+  have fac : √b*(1-log b-log q)*√b = b*(1-log b-log q) := by
     rw [mul_right_comm, mul_self_sqrt hb.le]
   rw [fac] at pen
   have loss := mul_le_mul_of_nonneg_left logloss (sub_nonneg.mpr b1.le)
   nlinarith [entropy_upper b1, mul_nonpos_of_nonneg_of_nonpos hb.le first,
     mul_le_mul_of_nonneg_left lq hb.le, sq_nonneg x]
+
+theorem boundary_score_lt {b δ R z : ℝ} (hb : 0<b) (hδ : b≤δ) (h1 : δ<1)
+    (hz : |z|≤R) (hq : 0<Q R) (hlog : log δ+log (Q R)≤ -1)
+    (htest : √δ*(1-log δ-log (Q R)) < (1-δ)*(exp (-(R^2)/(1-δ))/π))
+    (x y w : ℝ) :
+    2*log 2 + 2*(-b*log b-(1-b)*log (1-b)) - 2*x^2 + 2*b*log (overlap b w)
+        - 2*y^2 + 2*(1-b)*log (overlap (1-b) z)
+      < 2*(-y^2+log 2+log (Q z)) := by
+  have qr : Q R ≤ Q z := by
+    rw [← Q_probability,← Q_probability]
+    exact measureReal_mono (Ioi_subset_Ioi (le_trans (le_abs_self _) hz))
+  exact boundary_score_lt_of_lower hb hδ h1 hz hq qr hlog htest x y w
 
 #print axioms overlap_endpoint_loss
 #print axioms boundary_score_lt

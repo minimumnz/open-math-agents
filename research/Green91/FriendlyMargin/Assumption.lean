@@ -1,5 +1,6 @@
 import CentralEnclosures
 import Mesh
+import EndpointInterval
 import EndpointNumbers
 import CriticalNumbers
 
@@ -16,8 +17,6 @@ abbrev cutoff : ℝ := -0.0000003
 threshold when the first nonpositive summand has been discarded. -/
 structure NumericalBounds : Prop where
   partitions : ∃ p, readPartitions = .ok p ∧
-    p.reduced.All (fun l u _ w => 2*log 2+2*binEntropy u+tangentBound gammaLo (1-l) (1-u) w
-      < cutoff) delta 0.001 ∧
     p.full.All (fun l u v w => 2*log 2+2*binEntropy u+
       tangentBound gammaLo u l v+tangentBound gammaLo (1-l) (1-u) w < cutoff) 0.001 0.49
 
@@ -44,6 +43,18 @@ theorem certified_near_zero {γ b : ℝ} (mem : γ∈Icc gammaLo gammaHi) (hb : 
   have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
   exact endpoint_far_numeric.trans (by dsimp [cutoff] at low₄; linarith)
 
+/-- The first supremum identity in Assumption 1.5, including attainment at zero. -/
+theorem certified_endpoint_optimum {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
+    IsGreatest (scoreValues γ 0 0.001) (2*firstPeak γ) := by
+  obtain ⟨v,hv⟩ := firstPeak_attained γ
+  constructor
+  · refine ⟨0,by constructor <;> norm_num,0,v,?_⟩
+    rw [endpoint_score,← hv]; ring
+  · rintro _ ⟨b,hb,x,y,rfl⟩
+    rcases eq_or_lt_of_le hb.1 with e|pos
+    · subst b; rw [endpoint_score]; nlinarith [firstScore_le_peak γ y,sq_nonneg x]
+    exact (full_endpoint_strict mem pos hb.2 x y).le
+
 /-- The full central assertion is independent of the outer partition witnesses. -/
 theorem certified_central_optimum {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     ∃ v, firstScore γ v = firstPeak γ ∧
@@ -63,10 +74,9 @@ theorem certified_central_optimum {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
 
 theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc gammaLo gammaHi) :
     ∃ v, VariationalConclusion γ v := by
-  obtain ⟨p,_,smallChecks,fullChecks⟩ := h.partitions
+  obtain ⟨p,_,fullChecks⟩ := h.partitions
   have floor := (firstScore_le_peak gammaHi (-0.4451833)).trans (firstPeak_strictAnti.antitone mem.2)
   have low₄ : cutoff<4*firstPeak γ := peak_lower_numeric.trans_le (mul_le_mul_of_nonneg_left floor (by norm_num))
-  have low₂ : cutoff<2*firstPeak γ := by dsimp [cutoff] at low₄ ⊢; linarith
   obtain ⟨v,hv,central,hessian⟩ := certified_central_optimum mem
   obtain ⟨v',unique⟩ := firstPeak_unique γ
   have same := unique.2 v hv
@@ -87,16 +97,7 @@ theorem variational_conclusion (h : NumericalBounds) {γ : ℝ} (mem : γ∈Icc 
       rw [score_symmetry] at lt
       exact ⟨lt.le,⟨fun e => (lt.ne e).elim,fun e => by linarith [e.1]⟩⟩
     exact central _ ⟨le_of_not_gt left,by linarith⟩ x y
-  refine ⟨v,first,⟨?_,?_⟩,⟨?_,?_⟩,fun b hb x y => (middle b hb x y).2,?_⟩
-  · refine ⟨0,by constructor <;> norm_num,0,v,?_⟩
-    rw [endpoint_score,hv]; ring
-  · rintro _ ⟨b,hb,x,y,rfl⟩
-    rcases eq_or_lt_of_le hb.1 with eq|pos
-    · subst b; rw [endpoint_score]; nlinarith [sq_nonneg x,firstScore_le_peak γ y]
-    by_cases small : b≤delta
-    · exact (certified_near_zero mem pos small x y).le
-    obtain ⟨l,u,_,w,hl,lb,bu,hu,box⟩ := p.reduced.cover smallChecks ⟨le_of_not_ge small,hb.2⟩
-    exact ((reduced_box_bound (lt_of_lt_of_le (by norm_num [delta]) hl) lb bu (hu.trans (by norm_num)) mem.1 w x y).trans_lt box).le.trans low₂.le
+  refine ⟨v,first,certified_endpoint_optimum mem,⟨?_,?_⟩,fun b hb x y => (middle b hb x y).2,?_⟩
   · refine ⟨1/2,by constructor <;> norm_num,v,v,?_⟩
     rw [center_score,hv]; ring
   · rintro _ ⟨b,hb,x,y,rfl⟩; exact (middle b hb x y).1
@@ -117,6 +118,7 @@ theorem assumption_1_5 (h : NumericalBounds) :
   obtain ⟨c,hc,unique,win⟩ := critical_window critical_low_numeric critical_high_numeric
   exact ⟨c,hc,unique,fun _ hm => variational_conclusion h (win hm)⟩
 
+#print axioms certified_endpoint_optimum
 #print axioms certified_central_optimum
 #print axioms certified_critical_parameter
 #print axioms assumption_1_5
