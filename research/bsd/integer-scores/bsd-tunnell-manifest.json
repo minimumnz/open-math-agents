@@ -5924,6 +5924,63 @@
    "file": "BSDHeckeProjectiveRows.lean",
    "imports": [],
    "sha256": "dd3777dbb1c83d627990272d4097044814fb324b271fb69dce1f1dc816a5ed6b"
+  },
+  {
+   "name": "BSDHeckeTriangularMatrices",
+   "file": "BSDHeckeTriangularMatrices.lean",
+   "imports": [
+    "BSDHeckeProjectiveRows"
+   ],
+   "sha256": "d8b39578b691338e2806eaed0ac9ac2306f35359ab965e07aa76a5be99cfa2e3"
+  },
+  {
+   "name": "BSDHeckeRepresentatives",
+   "file": "BSDHeckeRepresentatives.lean",
+   "imports": [
+    "BSDHeckeTriangularMatrices"
+   ],
+   "sha256": "4e14bd9d62324971891d4b8ec3dbec9730d5d35e7ebacf366d93d874777d67ae"
+  },
+  {
+   "name": "BSDHeckeModularForm",
+   "file": "BSDHeckeModularForm.lean",
+   "imports": [
+    "BSDHeckeRepresentatives"
+   ],
+   "sha256": "5dfe2a001190b2c018c1749b154db6ce8db9bce8c042fb06a33353d7890139f9"
+  },
+  {
+   "name": "BSDHeckeArguments",
+   "file": "BSDHeckeArguments.lean",
+   "imports": [
+    "BSDHeckeRepresentatives"
+   ],
+   "sha256": "3aff358e04deb244a4ef216d6322aa2b4103a72441c07cb1e6a54cc91e24db98"
+  },
+  {
+   "name": "BSDHeckeFourierFilter",
+   "file": "BSDHeckeFourierFilter.lean",
+   "imports": [],
+   "sha256": "bc19bed91456b279d9d2b6f8c2c64256b5bbe79398e4eeeffd9822f13289a04d"
+  },
+  {
+   "name": "BSDHeckeExpansion",
+   "file": "BSDHeckeExpansion.lean",
+   "imports": [
+    "BSDHeckeModularForm",
+    "BSDHeckeArguments",
+    "BSDHeckeFourierFilter"
+   ],
+   "sha256": "ea1a7e0fd8e7f963f511c0ffb50d9ee008ef1068acfd8d4cf7e1dbd1849a095b"
+  },
+  {
+   "name": "BSDLevel92Eigenform",
+   "file": "BSDLevel92Eigenform.lean",
+   "imports": [
+    "BSDHeckeExpansion",
+    "BSDLevel92HeckeCertificate"
+   ],
+   "sha256": "a9094ca6c67acb39f966e343f0265d0eeacc40cf7e54e70b8ea6dce0facbc635"
   }
  ],
  "audit": [
@@ -6764,7 +6821,30 @@
   "BSDLevel92HeckeCertificate.relations",
   "BSDHeckeProjectiveRows.next_mul",
   "BSDHeckeProjectiveRows.finite_row",
-  "BSDHeckeProjectiveRows.infinity_row"
+  "BSDHeckeProjectiveRows.infinity_row",
+  "BSDHeckeTriangularMatrices.determinant",
+  "BSDHeckeTriangularMatrices.cancel",
+  "BSDHeckeTriangularMatrices.annihilates_mod",
+  "BSDHeckeTriangularMatrices.divisible",
+  "BSDHeckeTriangularMatrices.factor",
+  "BSDHeckeTriangularMatrices.special",
+  "BSDHeckeRepresentatives.belongs",
+  "BSDHeckeRepresentatives.matrix",
+  "BSDHeckeRepresentatives.positive",
+  "BSDHeckeRepresentatives.intertwines",
+  "BSDHeckeModularForm.value",
+  "BSDHeckeArguments.infinity_arg",
+  "BSDHeckeArguments.finite_arg",
+  "BSDHeckeArguments.infinity_term",
+  "BSDHeckeArguments.finite_term",
+  "BSDHeckeFourierFilter.average",
+  "BSDHeckeFourierFilter.old",
+  "BSDHeckeExpansion.coefficient",
+  "BSDLevel92Eigenform.coprime",
+  "BSDLevel92Eigenform.modular",
+  "BSDLevel92Eigenform.relations",
+  "BSDLevel92Eigenform.eigen",
+  "BSDLevel92Eigenform.weakBSD"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -6815,6 +6895,7 @@
   "BSDUnaryThetaFourier",
   "BSDLevel92DifferentialIdentity",
   "BSDLevel92HeckeCertificate",
-  "BSDHeckeProjectiveRows"
+  "BSDHeckeProjectiveRows",
+  "BSDLevel92Eigenform"
  ]
 }

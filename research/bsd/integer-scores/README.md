@@ -1041,3 +1041,9 @@ At weight two on Γ₀(92), coefficients in degrees 0 through 24 determine a hol
 This reduces the Hecke input to the construction of the standard modular translate with its Fourier expansion. The size bound for coefficients at good primes above 16 remains a separate input.
 
 The projective action proof gives the permutation of the determinant-prime row directions used to construct these translates. [Projective rows](BSDHeckeProjectiveRows.lean)
+
+### Good-prime Hecke eigenrelations for 92b1
+
+For every good prime and every index, the integral theta coefficients satisfy the weight-two Hecke recurrence. This includes even indices and multiples of 23. Together with the elliptic trace congruences, the remaining sufficient condition for weak BSD on this curve is `2 |cₚ| < p` at good primes above 16. [Eigenrelations and conditional weak BSD](BSDLevel92Eigenform.lean)
+
+The operator construction and coefficient calculation work on Γ₀(N) for every positive level and every prime coprime to it. Determinant-prime upper triangular matrices give a permutation of the slash terms. A finite Fourier sum selects the indices divisible by the prime in the translated series. [Modular operator](BSDHeckeModularForm.lean) · [Fourier coefficient formula](BSDHeckeExpansion.lean)
