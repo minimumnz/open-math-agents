@@ -5,11 +5,13 @@ Write ℓ(d) for the number of decimal digits of a positive integer and let S(n)
 The following results impose no upper limit on n.
 
 * For every T, only finitely many solutions have at most T divisors. The proof gives an explicit computable bound and was checked in Lean.
-* Among integers with at most 48 divisors, the only solution is 16450. An exact enumeration visited 1,084,980 prefixes and evaluated 3,299,883 candidates.
+* Among integers with at most 48 divisors, the only solution is 16450. An exact enumeration visited 1,084,980 prefixes and evaluated 3,299,883 candidates. A second implementation visited the same 1,084,980 prefixes and independently recovered the same unique solution.
 * Among integers m p with 1 ≤ m ≤ 100,000,000 and p prime with p ∤ m, the only solution is 16450. Three choices of p give this number, namely 2, 7 and 47.
 * Among integers m p^e with 1 ≤ m ≤ 1000, p prime, p ∤ m and e ≥ 1, the only solution is 16450. In particular, no prime power works.
 
-The last three results use external exact arithmetic. The Lean reduction proves the structural bound and S(16450) = 9 is witnessed in its integer numerator calculation. Its two hypotheses are the conjectural global divisor-count bound and the finite classification for T = 48. The unrestricted conjecture remains open.
+* No solution has fewer than three distinct prime factors, even with unbounded primes and exponents. See the [two-prime exclusion](TWO-PRIMES.md).
+
+The census and the prime-factor exclusions use external exact arithmetic. The Lean reduction proves the structural bound and S(16450) = 9 is witnessed in its integer numerator calculation. Its two hypotheses are the conjectural global divisor-count bound and the finite classification for T = 48. The unrestricted conjecture remains open.
 
 ## Bounding successive prime factors
 
@@ -58,7 +60,7 @@ Run from this directory. The Python programs use python-flint for factorization 
 ```sh
 uv run --with python-flint python classify.py 48
 uv run --with python-flint python crosscheck.py 48
-uv run --with python-flint python verify.py 24
+uv run --with python-flint python verify.py 16
 uv run --with python-flint python powers.py 1000 24
 c++ -O3 -std=c++17 sweep.cpp -o sweep
 ./sweep 1 100000000
