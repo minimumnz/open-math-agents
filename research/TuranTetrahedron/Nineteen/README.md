@@ -41,3 +41,32 @@ The intermediate catalogue path caches the first stage for this input. Use a fre
 Suppose the parent vertices split into k triples, and deleting any one block leaves a smaller parent whose link graph has at most U edges. Write E for the edge count of a candidate link and I for its edges internal to one block. Summing the k smaller bounds gives (k−2)E + I ≤ kU. Each crossing edge survives k−2 deletions and an internal edge survives one more. [Lean counting proof](../PartitionLinks.lean)
 
 For a link with at least 88 edges on eighteen vertices, a partition into six blocks whose complements have link bound 60 therefore contains at most eight internal link edges. The optional `--partition-cuts` mode first checks every smaller Kostochka mask. For each proposed block, it verifies an isomorphism between the induced complement and one of those smaller parents; each retained partition consists of disjoint certified blocks covering every vertex. The selected partitions provide redundant constraints for the original SAT problem. [Partition generation](./partition_cuts.py)
+
+## Completed classification above a 275-triple core
+
+Exactly sixteen isomorphism types of 81-regular, tetrahedron-free families on eighteen vertices contain a fifteen-vertex subsystem with 275 triples. They are precisely the sixteen balanced Kostochka masks. For this regular-family statement the bound on sixteen vertices suffices: regularity gives the 405-triple single deletions directly. The seventeen-vertex upper bound is needed to infer regularity from the edge count alone.
+
+The 106 inputs produced 4,368 labelled first-stage extensions and 494 seventeen-vertex isomorphism types. Exactly 48 of the 494 representatives admitted a regular extension, with one labelled link apiece. Each matched one of the sixteen masks under an explicitly checked permutation, and all sixteen occurred. The counts in mask order 0 through 15 were 1, 2, 3, 2, 3, 4, 3, 2, 3, 4, 5, 4, 3, 4, 3, 2.
+
+An independent [neighbourhood enumerator](./regular_links.cpp) assigns a whole vertex neighbourhood at a time. Its members must lose one unit of residual degree. Two members cannot subsequently be joined if their triple with that vertex belongs to the parent. A still-available neighbouring vertex requiring every remaining incident edge forces its inclusion. Among admissible neighbourhoods of the required cardinality the recursion tries all choices. For each of the [494 intermediate representatives](./17-405-dense275.json.gz) its labelled output matched the SAT solver exactly.
+
+```sh
+c++ -O3 -std=c++20 regular_links.cpp -o regular_links
+python3 cross_regular.py 17-405-dense275.json.gz ./regular_links /path/to/cadical
+```
+
+The expected comparison is `494 48 48 identical labelled links`.
+
+## A nineteen-vertex obstruction
+
+None of those sixteen regular families admits a link of 90 edges. Thus an eighteen-vertex deletion of size 486 containing a 275-triple core cannot occur in a 576-triple nineteen-vertex family if the seventeen-vertex maximum is 405. A family of size 576 must have at least one such 486-triple deletion by averaging, so every such deletion must avoid the 275-triple fifteen-vertex cores. [Lean proof that a 486-triple deletion is necessary](../NineteenBound.lean)
+
+For an independent finite check, restrict a hypothetical link to exactly 90 edges. In every partition into six triples whose complements have link upper bound 60, the partition inequality gives at most 6·60 − 4·90 = 0 within-block edges. Count all perfect partitions by recursively choosing the block containing the first uncovered vertex. A triple belongs to a perfect partition exactly when its complement can be partitioned. The [partition counter](./partition_weights.py) identifies all pairs forced absent this way. The [packing verifier](./pack_regular.py) checks all 918 occurrences of eligible 275-triple complements against the eight smaller masks whose link bound 60 was checked above.
+
+Among the remaining pairs, each parent triple still requires at least one absent pair. In fifteen of the sixteen masks, an explicit collection of pair-disjoint parent triples forces the link below 90 immediately. For mask 10 there are 129 remaining pairs and 39 pair-disjoint triples, so reaching 90 would require exactly one omission per triple and no others. The verifier propagates requirements from the other parent triples and reaches a contradiction after fourteen restrictions. The packing search only proposes a list; the verifier checks membership and pair-disjointness directly.
+
+```sh
+python3 pack_regular.py
+```
+
+Each of the sixteen output lines ends with `excludes 90`.

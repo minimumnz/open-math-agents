@@ -61,6 +61,17 @@ theorem density_from_seventeen (upper : Bound V 17 405) {n : ℕ} (hn : 19 ≤ n
     Bound V n (192*n.choose 3/323) :=
   propagate_density (s:=19) (by decide) (by decide) (nineteen_from_seventeen upper) hn
 
+theorem nineteen_needs_full_parent {S : Finset V} {F : Finset (Finset V)}
+    (h : Valid S F) (size : S.card=19) (edges : F.card=576) (upper : Bound V 17 405) :
+    ∃ x∈S, (deleteAt F x).card=486 := by
+  have m := deletion_multiplicity h (a:=486) (fun x hx =>
+    eighteen_from_seventeen upper _ _ (by rw [card_erase_of_mem hx,size]) (omit_valid h x))
+  rw [size,edges] at m
+  have pos : 0 < (S.filter (fun x => (deleteAt F x).card=486)).card := by omega
+  obtain ⟨x,hx⟩ := card_pos.mp pos
+  exact ⟨x,mem_filter.mp hx⟩
+
+#print axioms nineteen_needs_full_parent
 #print axioms nineteen_witness
 #print axioms density_from_seventeen
 #print axioms nineteen_from_seventeen
