@@ -6446,7 +6446,7 @@
     "BSDFermatResidueSieve",
     "BSDFermatLocalRankBound"
    ],
-   "sha256": "b7e26f7c31cbb64317ec5db87011ebbbb6b93cfdc83ce3b4278acb6741d2449f"
+   "sha256": "4d62ac1012c4fbbad965652bf300f2b59877c4e26b8a834d4753f5137626e24c"
   },
   {
    "name": "BSDFermatSieveExamples",
@@ -6564,6 +6564,90 @@
     "BSDFermatStableSieve"
    ],
    "sha256": "b696c079a0f0934ac209330db4a66779a2be54c6b0d4a42386b16f4033ed964f"
+  },
+  {
+   "name": "BSDFermatMovingFactors",
+   "file": "BSDFermatMovingFactors.lean",
+   "imports": [
+    "BSDFermatPolynomialSupport"
+   ],
+   "sha256": "7d018069e3ccb17ab4b4d301ad66a7925294380b8127ec511795c6f1ef3bb5b6"
+  },
+  {
+   "name": "BSDFermatMovingTable",
+   "file": "BSDFermatMovingTable.lean",
+   "imports": [
+    "BSDFermatMovingFactors",
+    "BSDFermatDescentTables"
+   ],
+   "sha256": "0f8ae43a2c5aa22f94d5d1b98d7ec0030ed9ff1938ed369bded025db4300e457"
+  },
+  {
+   "name": "BSDFermatLucas",
+   "file": "BSDFermatLucas.lean",
+   "imports": [
+    "BSDFermatResidueSieve"
+   ],
+   "sha256": "1ba93df9d8d588a14c45c7adb5ecfc64f3e255d32d0c467847c99753d3debdf2"
+  },
+  {
+   "name": "BSDFermatMovingPrimes",
+   "file": "BSDFermatMovingPrimes.lean",
+   "imports": [
+    "BSDFermatLucas"
+   ],
+   "sha256": "f5cbfaa1b97fb9b848fb57da73b426a8f5a09bd507893460b96bc8fe4b6ba105"
+  },
+  {
+   "name": "BSDFermatShiftedPencil",
+   "file": "BSDFermatShiftedPencil.lean",
+   "imports": [
+    "BSDFermatMovingFactors"
+   ],
+   "sha256": "e3de910a743f8dc2eea628a0093321a850df2cf4fbbc6085365493830f7ca5e8"
+  },
+  {
+   "name": "BSDFermatMovingRank",
+   "file": "BSDFermatMovingRank.lean",
+   "imports": [
+    "BSDFermatMovingTable",
+    "BSDFermatShiftedPencil",
+    "BSDFermatLucas"
+   ],
+   "sha256": "706467c010eb61177e688d4508251df6e92d96f938531f62fbafdb3f289fcd06"
+  },
+  {
+   "name": "BSDFermatMovingExamples",
+   "file": "BSDFermatMovingExamples.lean",
+   "imports": [
+    "BSDFermatMovingPrimes",
+    "BSDFermatMovingRank"
+   ],
+   "sha256": "b8ca11ca40a68751f6d395c024062eaf1d4bfd991c3c116d52ffaf4b51031088"
+  },
+  {
+   "name": "BSDFermatMovingCharacters",
+   "file": "BSDFermatMovingCharacters.lean",
+   "imports": [
+    "BSDFermatMovingTable"
+   ],
+   "sha256": "6ede94cd7593179f7fafaa5ed8149bf2c5886d5f9de89b37b5263fe2b5894a44"
+  },
+  {
+   "name": "BSDFermatMovingNonresidue",
+   "file": "BSDFermatMovingNonresidue.lean",
+   "imports": [
+    "BSDFermatMovingCharacters"
+   ],
+   "sha256": "d0a7b9020ef121cbda4520839ef56da7e2ab678993c76f69416ff433ef1e587d"
+  },
+  {
+   "name": "BSDFermatMovingExclusion",
+   "file": "BSDFermatMovingExclusion.lean",
+   "imports": [
+    "BSDFermatMovingNonresidue"
+   ],
+   "sha256": "3ca5ba5c809a35734bf1b4d44080e875b2e1ea6de2b11a8e70a99cfed3de29b9"
   }
  ],
  "audit": [
@@ -7638,7 +7722,45 @@
   "BSDFermatPolynomialSupport.cofactor_support",
   "BSDFermatPolynomialSupport.four_row_support",
   "BSDFermatPolynomialSupport.disjoint",
-  "BSDFermatPolynomialSupport.simple_degree_nine"
+  "BSDFermatPolynomialSupport.simple_degree_nine",
+  "BSDFermatSievedRank.bound_labels",
+  "BSDFermatMovingFactors.factorization",
+  "BSDFermatMovingFactors.pencil",
+  "BSDFermatMovingFactors.split_data",
+  "BSDFermatMovingFactors.normalize",
+  "BSDFermatMovingFactors.all_roots",
+  "BSDFermatMovingTable.norms",
+  "BSDFermatMovingTable.accurate",
+  "BSDFermatLucas.check",
+  "BSDFermatLucas.noncube",
+  "BSDFermatMovingPrimes.parameter1",
+  "BSDFermatMovingPrimes.cubicPrime1",
+  "BSDFermatMovingPrimes.sexticPrime1",
+  "BSDFermatMovingPrimes.parameter2",
+  "BSDFermatMovingPrimes.cubicPrime2",
+  "BSDFermatMovingPrimes.sexticPrime2",
+  "BSDFermatShiftedPencil.decomposition",
+  "BSDFermatShiftedPencil.lower",
+  "BSDFermatShiftedPencil.of_prime",
+  "BSDFermatShiftedPencil.unbounded",
+  "BSDFermatMovingRank.squarefree_three",
+  "BSDFermatMovingRank.rank_two",
+  "BSDFermatMovingRank.analytic_target",
+  "BSDFermatMovingExamples.At767551.squarefree",
+  "BSDFermatMovingExamples.At767551.four_labels",
+  "BSDFermatMovingExamples.At767551.rank",
+  "BSDFermatMovingExamples.At767551.weakBSD_iff",
+  "BSDFermatMovingExamples.At1137781.squarefree",
+  "BSDFermatMovingExamples.At1137781.four_labels",
+  "BSDFermatMovingExamples.At1137781.rank",
+  "BSDFermatMovingExamples.At1137781.weakBSD_iff",
+  "BSDFermatMovingFactors.coordinate",
+  "BSDFermatMovingCharacters.product",
+  "BSDFermatMovingCharacters.distinguished",
+  "BSDFermatMovingCharacters.classes",
+  "BSDFermatMovingNonresidue.three_times",
+  "BSDFermatMovingNonresidue.unit_at_root",
+  "BSDFermatMovingExclusion.excluded"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7709,6 +7831,8 @@
   "BSDSignedLeadingDerivative",
   "BSDFermatStableSieve",
   "BSDFermatIndependentTwists",
-  "BSDFermatPolynomialSupport"
+  "BSDFermatPolynomialSupport",
+  "BSDFermatMovingExamples",
+  "BSDFermatMovingExclusion"
  ]
 }

@@ -1280,3 +1280,63 @@ rank-two argument using this pencil must allow the primes in the
 descent table to vary or use different rational point witnesses.
 [Polynomial and local obstruction](BSDFermatPolynomialSupport.lean) ·
 [Faltings](https://doi.org/10.1007/BF01388432)
+
+### Moving descent primes in a point-bearing Fermat pencil
+
+Write C(s,v) = s³ − 9s²v + 81sv² − 243v³ and
+S(s,v) = s⁶ + 9s⁵v + 243s³v³ + 4374s²v⁴ + 19683sv⁵ + 59049v⁶.
+The degree-nine cofactor ((s³ + 243v³)³ − 2·243³v⁹) equals C(s,v)S(s,v).
+When S(s,v) is a prime q away from 3v, three explicit integral elements
+of ℤ[∛2] have norm q. Their vanishing at the three different cube roots of
+2 modulo q gives a complete descent table that varies with s and v.
+
+On the shifted pencil s = 12v − 7, let D(v) = 2v C(s,v) S(s,v). The two
+polynomial points give rational rank at least two whenever v is positive
+and congruent to 1 modulo 301. For each prime v > 7 congruent to 1
+modulo 3612, the positive squarefree part d of D(v) is divisible by v and
+is 1 modulo 12. This gives unbounded distinct twists. The row bound can
+use the number of distinct ideal labels after the local tests. Different
+unit choices with the same label yield the same ideal exponents modulo two.
+
+Lean proves exact rational rank two on y² = x³ + 16d³ for both of the following
+squarefree twists. The primes in each factorization have kernel-checked
+primality certificates. In both examples D(v) = 4d.
+
+| v | d |
+|---|---:|
+| 767551 | 270687952962296809365074266946994754135127292706605025203403839118609 |
+| 1137781 | 13867051591216395151496870776424963215900202025270206166991468628323309 |
+
+The second v is itself a prime congruent to 1 modulo 3612. At the first v
+eight rows project to four ideal labels. At the second v four rows give four
+labels. The analytic target in both cases is vanishing of the central
+modular symbol score and nonvanishing of the second logarithmic moment.
+Both analytic tests remain open on these examples.
+
+The generators satisfy quadratic character identities across the pencil.
+At the distinguished cubic root r with s = 3v(1−r+r²), the first two
+sextic generators, multiplied by S, have the square class of r−1.
+At the two other cube roots x they have the square class of 1−x.
+The third generator, multiplied by S, is a square at every root. For
+v = 1 and s congruent to 5 modulo 12, quadratic reciprocity gives
+(3s/q) = −1 at the prime q = S(s,1). The distinguished unit r−1 at q
+is then a nonsquare. Two explicit square identities rule out the first
+two nontrivial pure sextic choices in the test at the third root when
+the unit exponent is zero.
+
+A separate PARI/GP survey checks prime values, generator norms, roots
+and all local residue tests. Among the first 45 eligible parameters on
+s = 12v − 7 with v congruent to 1 modulo 301, 42 have four surviving
+labels and three have eight. In the first 180 eligible cases of
+s = 12v − 1 with v congruent to 1 modulo 91, all have sixteen labels.
+The script specifies the selection rules, including the primality of
+C/2 and S and the cubic nonresidue condition on the squarefree part
+of v. The survey establishes a finite comparison. Infinitude of eligible
+prime pairs and exact rank two on an unbounded set remain open.
+
+[Moving table](BSDFermatMovingTable.lean) ·
+[Unbounded shifted pencil](BSDFermatShiftedPencil.lean) ·
+[Exact rational ranks](BSDFermatMovingExamples.lean) ·
+[Quadratic characters](BSDFermatMovingCharacters.lean) ·
+[Reciprocity obstruction](BSDFermatMovingExclusion.lean) ·
+[Reproduce the survey with PARI/GP](check-bsd-fermat-moving.gp)

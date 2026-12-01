@@ -118,12 +118,25 @@ private theorem represented {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).P
       rw [hg]; change _ = (v.g:R)*(∏ t, ((A t).gen (i t)).elem)*unitFactor ng ep*w^2
       ring
 
-/-- Count the permitted global classes after imposing every listed local residue test. -/
-theorem bound {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).Prime]
+/-- Forget the auxiliary unit choices after imposing the local tests. -/
+def survivingLabels (D : ℤ) (p : ι → ℕ) (A : ι → Table) :=
+  (rows D p A).image Prod.fst
+
+omit [DecidableEq ι] in
+private theorem span_rep (p : ι → ℕ) (A : ι → Table) (h : Row A) :
+    Ideal.span {representative p A h} = Ideal.span {(mass p h:R)*factors A h} := by
+  have hu : IsUnit (unitFactor h.2.1 h.2.2) := by
+    rcases h with ⟨i,n,e⟩
+    cases n <;> cases e <;> simp [unitFactor]
+  rw [representative,←Ideal.span_singleton_mul_span_singleton,Ideal.span_singleton_eq_top.mpr hu,
+    Ideal.mul_top]
+
+/-- The ideal labels suffice for injectivity even when different units pass the tests. -/
+theorem bound_labels {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).Prime]
     (odd : Odd D) (sf : Squarefree D.natAbs) (inj : Function.Injective p) (p2 : ∀ t, p t≠2)
     (dp : ∀ t, (p t:ℤ)∣D) (supp : Supported D p)
     {A : ι → Table} (a : ∀ t, Accurate (p t) (A t)) :
-    2^Module.finrank ℤ (model D).Point ≤ (rows D p A).card := by
+    2^Module.finrank ℤ (model D).Point ≤ (survivingLabels D p A).card := by
   classical
   have dn : D≠0 := fun e ↦ sf.ne_zero (by simp [e])
   let := elliptic (b:=16*(D:ℚ)^3) (mul_ne_zero (by norm_num) (pow_ne_zero 3 (by exact_mod_cast dn)))
@@ -131,22 +144,27 @@ theorem bound {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).Prime]
   let rep (g : G) := Classical.choose (QuotientAddGroup.mk_surjective (s:=(BSDTwoCosetCertificates.two (model D)).range) g)
   have eqrep (g : G) : (rep g:G)=g := Classical.choose_spec (QuotientAddGroup.mk_surjective (s:=(BSDTwoCosetCertificates.two (model D)).range) g)
   have H (g : G) := represented odd sf inj p2 dp supp a (rep g)
-  let f (g : G) : ↥(rows D p A) := ⟨(H g).choose,(H g).choose_spec.1⟩
-  have vals (g : G) : ∃ w : R, numerator D (rep g)=representative p A (f g).val*w^2 := (H g).choose_spec.2
+  let row (g : G) := (H g).choose
+  let f (g : G) : ↥(survivingLabels D p A) := ⟨(row g).1,Finset.mem_image_of_mem _ (H g).choose_spec.1⟩
+  have vals (g : G) : ∃ w : R, numerator D (rep g)=representative p A (row g)*w^2 := (H g).choose_spec.2
   have inj : Function.Injective f := by
     intro i j eq
     obtain ⟨v,hv⟩ := vals i
     obtain ⟨w,hw⟩ := vals j
-    rw [eq] at hv
-    have ni := ne dn (rep i)
-    rw [hv] at ni
+    have labels : (row i).1=(row j).1 := congrArg Subtype.val eq
+    have spans : Ideal.span {representative p A (row i)} = Ideal.span {representative p A (row j)} := by
+      rw [span_rep,span_rep]
+      simp only [mass,factors,labels]
+    have ni := hv ▸ ne dn (rep i)
+    have nj := hw ▸ ne dn (rep j)
     have nc := left_ne_zero_of_mul ni
+    have nd := left_ne_zero_of_mul nj
     have vn := right_ne_zero_of_mul ni
-    have wn := right_ne_zero_of_mul (hw ▸ ne dn (rep j))
+    have wn := right_ne_zero_of_mul nj
     obtain ⟨t,ht⟩ := same_coset odd sf (rep i) (rep j) (by
       intro I; rw [hv,hw,←Ideal.span_singleton_mul_span_singleton,←Ideal.span_singleton_mul_span_singleton,
-        exponent_mul (by simpa using nc) (by simpa using vn),exponent_mul (by simpa using nc) (by simpa using wn),
-        ←Ideal.span_singleton_pow,←Ideal.span_singleton_pow,exponent_square,exponent_square]
+        exponent_mul (by simpa using nc) (by simpa using vn),exponent_mul (by simpa using nd) (by simpa using wn),
+        ←Ideal.span_singleton_pow,←Ideal.span_singleton_pow,exponent_square,exponent_square,spans]
       omega)
     rw [←eqrep i,←eqrep j]
     exact QuotientAddGroup.eq_iff_sub_mem.mpr ⟨t,ht⟩
@@ -155,5 +173,13 @@ theorem bound {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).Prime]
   refine le_trans ?_ card
   rw [show Nat.card G=_ from BSDTwoCosetCertificates.coset_count (model D)]
   exact Nat.le_mul_of_pos_right _ (by omega)
+
+/-- Count the permitted global classes after imposing every listed local residue test. -/
+theorem bound {D : ℤ} {p : ι → ℕ} [hp : ∀ t, Fact (p t).Prime]
+    (odd : Odd D) (sf : Squarefree D.natAbs) (inj : Function.Injective p) (p2 : ∀ t, p t≠2)
+    (dp : ∀ t, (p t:ℤ)∣D) (supp : Supported D p)
+    {A : ι → Table} (a : ∀ t, Accurate (p t) (A t)) :
+    2^Module.finrank ℤ (model D).Point ≤ (rows D p A).card := by
+  exact (bound_labels odd sf inj p2 dp supp a).trans Finset.card_image_le
 
 end BSDFermatSievedRank
