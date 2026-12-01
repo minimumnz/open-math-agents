@@ -38,3 +38,9 @@ To regenerate this catalogue after building both fourteen-vertex inputs, run
 ```sh
 python3 ../SixteenExact/fourteen.py ../Sixteen337/links ../SixteenExact/14-219.json ../Sixteen337/output/14-220.json 15-273.json --fifteen
 ```
+
+The direct two-stage extension check accepts either deletion-size stratum. It restores a minimum-degree vertex to reach 335 triples and then a minimum-degree vertex to reach 406, writing out any qualifying 406-edge family. Intermediate counts are labelled chains and can include isomorphic families. For example, run
+
+```sh
+python3 sparse_chains.py 15-273.json.gz ../Sixteen337/links 219 --workers 3
+```
