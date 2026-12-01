@@ -24,7 +24,7 @@ Each group in B can meet at most one group in A, since distinct A groups are adj
 
 ## Reduction to four patterns
 
-Order the groups within each color by nonincreasing size, breaking ties once. Call the first group the favorite. Keep the group sizes fixed and optimize the arrows. Among maxima prefer better-ranked targets lexicographically in a fixed order of sources, with no target ranked last. An arrow can be redirected to its favorite unless the favorite has a two-step directed path back to its source. Such a redirection either gains edges or improves the tie-break. A favorite has at most one two-step endpoint. Hence in each class at most one source fails to choose the favorite of its target class.
+Order the groups within each color by nonincreasing size, breaking ties once. Call the first group the favorite. Keep the group sizes fixed and optimize the arrows. Among maxima choose an arrow map with the most sources pointing to their favorite. An arrow can be redirected to its favorite unless the favorite has a two-step directed path back to its source. Such a redirection either gains edges or improves the tie-break. A favorite has at most one two-step endpoint. Hence in each class at most one source fails to choose the favorite of its target class. [Lean proof of favorite optimization and uniqueness](./FavoriteArrows.lean)
 
 All incoming arrows to a class therefore choose its favorite or one other group, called the alternative. The exceptional source itself has an incoming arrow, since it ends a two-step path. Thus it is either a favorite or an alternative. Groups outside those two receive no arrows and all choose the favorite. Splitting each such group into singletons retains cross-edges and adds all the intra-class edges between its members. This creates no forbidden triangle: the original group has no neighbors in its successor color. We may thus take every remaining group to be a singleton.
 
@@ -57,7 +57,7 @@ The four patterns give the following identities.
 
    This is nonnegative for k ≥ 2. For k=1 the entire core is one triple, so the link on its three vertices has at most two edges.
 
-This proves the sharp bound. Lean checks the four integer inequalities. Lean also checks the passage to weighted groups and the uniqueness of predecessor neighbors. The optimization of arrows down to the candidate finite patterns is a written argument.
+This proves the sharp bound. Lean checks the four integer inequalities. Lean also checks the passage to weighted groups and the uniqueness of predecessor neighbors. Lean verifies that an optimal arrow assignment has at most one exceptional source per class. The remaining passage from that assignment to the five allowed local actions, including the singleton splitting argument, is written above.
 
 ## Consequence on 3k vertices
 
