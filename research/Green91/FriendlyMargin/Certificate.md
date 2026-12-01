@@ -177,3 +177,9 @@ Build GraphInfluence, InfluenceSum, SensitivityMoments, SensitivityCriterion, Dy
 ## Single-file replay of Assumption 1.5
 
 The project's check.sh accepted the [standalone Lean submission](submission/Green91.green_91.variants.all_friendly.R2.H1.lean) locally with the proposed R2 reduction available. Elapsed time was 872.76 seconds and peak resident memory was 15,253,132 KiB. The final axiom audit lists propext, Classical.choice and Quot.sound. [Checker verdict and log](submission/verdict.json)
+
+## Exact finite moments by deleting vertices
+
+The [first-moment recursion](DegreeRecursion.lean) counts graphs satisfying an integer degree threshold at every vertex. Deleting a vertex exposes its neighborhood and lowers the remaining thresholds by one at its neighbors. The [second-moment recursion](SwitchedDegreeRecursion.lean) carries a second threshold vector for the graph switched across a cut. It proves the exact second moment after summing over bisection overlaps. Both recursions terminate at the unique empty graph. The uniform asymptotic estimates in H2 and H3 remain open.
+
+An [exact arithmetic implementation](finite_moments.py) groups vertices of equal color and equal thresholds, weighting each neighborhood choice by a product of binomial coefficients. Its first and second moments agree with direct enumeration of all labeled graphs of orders 0, 2, 4 and 6 at margins −1, 0 and 1. At order 10 and margin 1 it gives E[X] = 20807293437/549755813888 and E[X²] = 21009554937/274877906944, where each bisection is counted with its two orientations for positive order.
