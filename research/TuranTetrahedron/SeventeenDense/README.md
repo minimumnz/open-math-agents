@@ -103,4 +103,4 @@ python3 rows_check.py ./terminal_rows 15-273.json.gz 15 273 335 406 --max-deleti
 python3 rows_check.py ./terminal_rows 15-273.json.gz 15 273 335 406 --max-deletion 220
 ```
 
-The solver agreed with direct subset enumeration on all 406 small target pairs tested, including 53 with solutions. It separately excluded all 610 dense sixteen-vertex parents. The two sparse checks can be run independently from the supplied fifteen-vertex catalogue.
+The solver agreed with direct subset enumeration on all 406 small target pairs tested, including 53 with solutions. It separately excluded all 610 dense sixteen-vertex parents. Both sparse replays finished. They returned `done 7352 69 0` and `done 16360 2939 0`, matching the first solver on every group total. Combined with the 610 dense-parent check, this independently repeats the entire extension exclusion using the same input catalogues. The catalogue construction is a shared dependency. The twelve Lean modules supporting the deletion arguments and lower witnesses also compiled from a clean directory using the published sources and the pinned project toolchain.

@@ -72,3 +72,24 @@ python3 pack_regular.py
 Each of the sixteen output lines ends with `excludes 90`.
 
 The partition identity, the zero-internal-edge consequence at 90, and the bound obtained from pair-disjoint forbidden triples are included in the [Lean verification](../PartitionLinks.lean). The explicit finite packings and the final propagation for mask 10 are checked by the linked Python verifier.
+
+## Regular families with sparse deletions
+
+For an 81-regular eighteen-vertex family let c(x,y) be a pair codegree. Deleting three vertices x,y,z leaves 243 + c(x,y) + c(x,z) + c(y,z) − 𝟙[xyz is a triple] triples. Thus when all fifteen-vertex cores have at most 273 triples, two codegree-eleven pairs through x have their other endpoints joined by a pair of codegree at most nine. Equality forces xyz to belong to the family. [Lean inclusion-exclusion proof](../TripleCodegree.lean)
+
+Consider the subcase in which all codegrees are at most ten and an induced fifteen-vertex core has 273 triples. Its three omitted vertices form a nonedge and each pair among them has codegree ten. For an old vertex i, let b(i) count how many of the three restored pairs make a triple with i. For an old pair ij let l(ij) count its extensions to the three restored vertices. The sum of b is 30; the sum of l is 183. At i, the sum of its incident l values is 81−d(i)−b(i), where d(i) is its degree in the core. Its three codegrees with the restored vertices sum to 81−d(i)+b(i) and each is at most ten. Also l(ij) ≤ 10−c(i,j), using the core codegree on the right.
+
+If b(i)+b(j) is at least four, some restored pair makes a triple with both i and j. The link of ij cannot use both of those restored vertices, so l(ij) ≤ 2. If b(i)=b(j)=3, then l(ij) ≤ 1. Finally, on every core triple the three pair variables sum to at most six, since each restored link must avoid containing the whole triangle.
+
+The [integer bounds check](./sparse_relax.cpp) propagates these necessary inequalities. It excludes 7,474 of the 23,712 possible cores from this particular type of regular completion; 16,238 pass the filter. As a positive check, at codegree cap eleven it retains all 1,524 labelled deletions yielding a 273-triple core across the sixteen known eighteen-vertex families, using the actual status of the restored triple in each case.
+
+```sh
+c++ -O3 -std=c++20 sparse_relax.cpp -o sparse_relax
+python3 -c 'import gzip,json,sys; rows=json.load(gzip.open("../SeventeenDense/15-273.json.gz","rt")); sys.stdout.writelines("%d %d %d\n"%tuple(t) for row in rows for t in row)' | ./sparse_relax
+```
+
+For an individual core the [joint SAT check](./sparse_joint.py) enforces all tetrahedron constraints, final regular degrees, and the pair codegree bounds. The three restored links each have exactly 61 old pairs, since each restored vertex also lies in ten triples with each of the two others. Permuting the restored vertices lets their three old-pair links be ordered lexicographically. The command below checks zero-based catalogue entries in a half-open range.
+
+```sh
+python3 sparse_joint.py /path/to/cadical ../SeventeenDense/15-273.json.gz 0 10
+```
