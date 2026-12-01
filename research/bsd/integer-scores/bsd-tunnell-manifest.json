@@ -6521,6 +6521,49 @@
     "BSDFermatSignedCriterion"
    ],
    "sha256": "00d2345f6a3d689cdb4898cb5f4f1694ca72162bc79aabfef94e578275ea6c49"
+  },
+  {
+   "name": "BSDFermatNoncubeInfinitude",
+   "file": "BSDFermatNoncubeInfinitude.lean",
+   "imports": [
+    "BSDFermatNoncubePrimes",
+    "BSDFermatCubicCoefficients"
+   ],
+   "sha256": "1e85597e9860215af74493cac72838bbf29b22d0562084a2d75a2f26a23aa7c9"
+  },
+  {
+   "name": "BSDFermatCongruentProducts",
+   "file": "BSDFermatCongruentProducts.lean",
+   "imports": [
+    "BSDFermatNoncubeInfinitude",
+    "BSDFermatNoncubeBSD"
+   ],
+   "sha256": "d2ea7ef48a633a5c262a082867851458581eb5437701bdf879cf7454ba115969"
+  },
+  {
+   "name": "BSDFermatStableSieve",
+   "file": "BSDFermatStableSieve.lean",
+   "imports": [
+    "BSDFermatCongruentProducts",
+    "BSDFermatSieveExamples"
+   ],
+   "sha256": "25f7efcdd1b7472db49629892ded48cf59b9ad6f90733fb94ae1dc2bc4c006ba"
+  },
+  {
+   "name": "BSDFermatIndependentTwists",
+   "file": "BSDFermatIndependentTwists.lean",
+   "imports": [
+    "BSDFermatCongruentProducts"
+   ],
+   "sha256": "ba1e250766aebcf4fe7fc34c47f138426204700cf0c45efcf6d96619dab77f86"
+  },
+  {
+   "name": "BSDFermatPolynomialSupport",
+   "file": "BSDFermatPolynomialSupport.lean",
+   "imports": [
+    "BSDFermatStableSieve"
+   ],
+   "sha256": "b696c079a0f0934ac209330db4a66779a2be54c6b0d4a42386b16f4033ed964f"
   }
  ],
  "audit": [
@@ -7583,7 +7626,19 @@
   "BSDFermatSignedExamples.weakBSD_229",
   "BSDFermatSignedExamples.weakBSD_of_control_checks",
   "BSDSignedLeadingDerivative.canonical",
-  "BSDSignedLeadingDerivative.fermat"
+  "BSDSignedLeadingDerivative.fermat",
+  "BSDFermatNoncubeInfinitude.prime_trace",
+  "BSDFermatNoncubeInfinitude.exists_prime_gt",
+  "BSDFermatCongruentProducts.product",
+  "BSDFermatCongruentProducts.rank_zero",
+  "BSDFermatStableSieve.rows_eq",
+  "BSDFermatStableSieve.stable",
+  "BSDFermatStableSieve.rank_le_two",
+  "BSDFermatIndependentTwists.family",
+  "BSDFermatPolynomialSupport.cofactor_support",
+  "BSDFermatPolynomialSupport.four_row_support",
+  "BSDFermatPolynomialSupport.disjoint",
+  "BSDFermatPolynomialSupport.simple_degree_nine"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7651,6 +7706,9 @@
   "BSDFermatUnboundedTwists",
   "BSDFermatSieveExamples",
   "BSDFermatSignedExamples",
-  "BSDSignedLeadingDerivative"
+  "BSDSignedLeadingDerivative",
+  "BSDFermatStableSieve",
+  "BSDFermatIndependentTwists",
+  "BSDFermatPolynomialSupport"
  ]
 }

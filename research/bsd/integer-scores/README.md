@@ -1219,3 +1219,64 @@ g++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all check-bsd-ferm
 [Integer verifier](check-bsd-fermat-signed.cpp) ·
 [Central-value enclosure](BSDFermatCentralEnclosure.lean) ·
 [Exact finite checks for both curves](BSDFermatSignedExamples.lean)
+
+### Independent families with rank-zero weak BSD
+
+For every positive modulus M and every bound H, there is an increasing
+sequence of pairwise coprime positive integers such that every finite
+subproduct d is squarefree and congruent to 1 modulo M. Different finite
+subsets give different d. Every prime dividing any such d exceeds H and
+has no cube root of 2. On both y² = x³ + 16d³ and its rational
+three-isogenous partner y² = x³ − 432d³ the algebraic and analytic ranks
+are zero. Taking products of the first n parameters gives 2ⁿ distinct
+twists of each model. The proof also allows a prescribed lower bound on
+the number of prime divisors.
+
+The prime supply follows by factoring a primary Eisenstein integer
+1 + 3Kω, where K is an odd multiple of every odd prime up to H.
+Its norm is prime to those small primes. Each rational prime divisor
+splits, and some primary prime factor has odd imaginary coordinate.
+The trace formula gives an odd Frobenius trace at that prime, so the
+cubic x³ = 2 has no solution there. Finite pigeonholing and Euler's
+theorem supply disjoint squarefree products congruent to 1 modulo M.
+
+The two-descent table also persists under these auxiliary twists. If
+the product of its table primes divides d, a squarefree multiplier c
+made of new cubic nonresidue primes, congruent to 1 modulo d, produces
+exactly the same rows. For the rank-two parameter 10569109, arbitrarily
+large squarefree twists 10569109c have rational rank at most two and c
+can be prescribed to be 1 modulo M. Proving rational rank two and
+analytic order two together on an unbounded subfamily remains open.
+
+[Prime supply](BSDFermatNoncubeInfinitude.lean) ·
+[Congruence and factor counts](BSDFermatCongruentProducts.lean) ·
+[Independent rank-zero twists](BSDFermatIndependentTwists.lean) ·
+[Two-descent stability](BSDFermatStableSieve.lean)
+
+### Why the current upper and lower rank-two families cannot be combined
+
+Let F(v) = ((12v−1)³ + 243v³)³ − 2·243³v⁹ and D(v) = 2vF(v).
+If every prime of the normalized twist admitting a cube root of 2
+divides B, the squarefree part e of F(v) divides 2B. For a prime p
+dividing e with p different from 2, the polynomial gives p coprime to
+3v, and the valuation identity from D(v) = m²d gives p dividing d.
+The polynomial cofactor also supplies a cube root of 2 modulo p.
+
+For B = 10569109 this leaves eight possible e. The two-point lower
+bound uses v congruent to 1 modulo 7 and modulo 13. Then F(v) equals
+1 modulo 7 and 12 modulo 13, and always equals 2 modulo 3. For every
+one of the eight e, one of these residues rules out F(v) = e y².
+Consequently the two-point progression and the four-row family have
+empty intersection, even allowing arbitrary square factors in D(v).
+This disjointness theorem is unconditional in Lean.
+
+There is a further classical obstruction when v varies freely and B
+is fixed. The Lean proof checks that F has degree nine and no repeated
+complex root. Each candidate e gives a smooth projective hyperelliptic
+curve of genus four with affine equation F(v) = e y². Faltings's
+theorem gives only finitely many rational points on each. This use
+of Faltings is an inference outside the Lean development. An infinite
+rank-two argument using this pencil must allow the primes in the
+descent table to vary or use different rational point witnesses.
+[Polynomial and local obstruction](BSDFermatPolynomialSupport.lean) ·
+[Faltings](https://doi.org/10.1007/BF01388432)
