@@ -31,3 +31,5 @@ diff expected.txt reference.txt
 ```
 
 The remaining size 336 has a special feature. If all its fifteen-vertex deletions have at most 273 triples, each must have exactly 273, because 336 × 13 = 16 × 273. Such a family is regular of degree 63. The [Lean source](../SixteenDeficits.lean) verifies this implication and two counting steps from the earlier 338-edge argument.
+
+The search also excluded a 336-edge extension from all 288 parents when the added vertex has minimum degree. Thus any 336-edge family must be regular of degree 63. Run the driver with `--dense-336` to include this check. Its additional output line is `16 336 288 0 0`. The regular case remains unresolved by this computation.
