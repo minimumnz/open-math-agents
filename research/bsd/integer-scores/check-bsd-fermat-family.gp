@@ -16,6 +16,7 @@ x = Q[1]; y = Q[2];
 R = [(x^3 - 108*b)/(9*x^2), y*(x^3 + 216*b)/(27*x^3)];
 if (!ellisoncurve(E,P) || !ellisoncurve(companion,Q) || !ellisoncurve(E,R), error("Point mismatch"));
 
+if (elltors(E)[1] != 1, error("Unexpected rational torsion"));
 descent = ellrank(E, 0, [P,R]);
 print("Twist ", d, " has PARI descent bounds ", descent[1..2], " and pairing rank ", descent[3]);
 if (descent[1..3] != [2,2,2], error("Unexpected descent bounds"));

@@ -1586,3 +1586,128 @@ four. To use this route to settle the complex order, one would still
 need to prove that complex order two forces a nonzero class for some
 admissible triple on E. The exact p-adic computations above settle the
 cyclotomic orders without supplying that implication. [Castella, Theorem B](https://arxiv.org/abs/2204.09608).
+
+### A full rational basis and a fourth-derivative comparison
+
+Take d = 4740013 = 1423·3331 and E given by y² = x³ + 16d³. The four
+points of the [rank computation](BSDFermatRankJump.lean) generate E(ℚ).
+Their full regulator, with the x-height normalization of formal-conjectures,
+is 25020.08867190927969 with absolute error below 3.2·10⁻¹⁵.
+Both the 2-primary and 3-primary parts of the Tate–Shafarevich group vanish.
+
+**Bounding the index.** Write u = x/(4d) = A/B in lowest terms with B > 0.
+The x-coordinate after doubling, in the same scale, is F/G with
+F = A(A³−2B³) and G = B(4A³+B³). Two polynomial identities show that
+gcd(F,G) divides both 9A⁷ and 9B⁷. Reduction modulo 9 rules out
+divisibility by 9. With H = max(|A|,B), the real maximum of |F| and |G|
+is between H⁴/2 and 5H⁴. The difference between the new logarithmic height and four times the
+old logarithmic height is therefore at most log 6 in absolute value.
+After n steps the normalized height differs from its limit by at most
+log(6)/(3·4ⁿ). Replacing u by x changes their naive heights by at most a
+fixed constant and preserves the limit. [Duplication and tail bounds](BSDFermatDuplicationHeight.lean).
+
+For each finite rational point, w = yB²/(4d) satisfies w² = dG.
+Squarefreeness implies d divides the nonzero integer G, so d ≤ 5H⁴. Lean proves
+the lower bound for the canonical height of every finite rational point, using the actual point group duplication law and the upstream height.
+Here it exceeds 2.843. [Rational point theorem](BSDFermatPointHeight.lean).
+Good reduction at 5 and 7 gives group orders 6
+and 7 respectively. PARI independently verifies trivial rational torsion.
+
+In dimension four, open balls of radius half the square root of the
+height lower bound have disjoint interiors on the full Mordell–Weil
+lattice. Their volume gives a lower bound π² h_min²/32 for its
+covolume. Dividing the covolume of the four points by this bound gives
+index below 63.44. For each of the 18 primes below 64, four explicit
+good reductions and discrete logarithms give an invertible matrix over
+the residue field. These maps rule out every prime divisor of the
+index. Lean proves the abstract cokernel argument. The witness matrices,
+point arithmetic, ball volumes and numerical determinants are evaluated
+outside Lean. [Saturation theorem](BSDFermatLatticeSaturation.lean) ·
+[Local calculations](check-bsd-fermat-heights.gp).
+
+**Two and three descent.** PARI gives [4,4,0] in the first three
+positions of ellrank, with trivial rational torsion. The 2-Selmer
+dimension is four by the documented relation between these entries.
+The cubic descent field is ℚ(∛2), and its number field data pass
+bnfcertify. The rank-four Kummer image exhausts the 2-Selmer group, so
+Sha[2] is zero. Hence Sha[2ⁿ] is zero for every n. [PARI ellrank](https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html#ellrank).
+
+For any squarefree d > 1 congruent to 1 modulo 12, let K = ℚ(√−3d)
+and let φ be the canonical three-isogeny from E to its companion E′
+with coefficient −432d³. The φ-Selmer group embeds in Cl(K)[3].
+Indeed its representatives in K×/K×³ have cube norm. At all primes
+away from 3d, including 2, good reduction on the target puts the local
+class in the unit subgroup. Each prime dividing 3d ramifies with
+residue degree one in K, so cube norm again forces the ideal valuation
+to be divisible by three. Taking the cube root of the resulting
+principal ideal gives a class in Cl(K)[3]. The kernel is trivial since
+the only units of K are ±1, both cubes.
+
+Both rational isogeny kernels are trivial. For k = 16d³, the local
+Selmer ratios for φ at infinity and at 3 are 1/3 and 3, respectively.
+At every other prime the ratio is one, since v₂(4k) = 6 and the other
+valuations away from 3 are zero or three. Cassels' formula therefore
+equates the two isogeny-Selmer sizes. The exact sequence for
+multiplication by three bounds the full 3-Selmer dimension by twice
+the 3-rank of Cl(K). In particular, the earlier unbounded positive
+rank-at-least-two pencil gives unbounded d with 3 dividing the class
+number of ℚ(√−3d). [Bhargava, Elkies and Shnidman, Remarks 19–20, Propositions 28–29 and §7.3](https://arxiv.org/abs/1610.05759) ·
+[Unbounded rational ranks of at least two](BSDFermatShiftedPencil.lean).
+
+At d = 4740013 the class group has invariant factors 144 and 18.
+PARI certifies the class group, and enumerating all 2592 reduced
+primitive forms independently gives nine classes killed by three.
+The upper bound on Sel₃ is thus four, attained by the rational points.
+It follows that Sha[3ⁿ] is zero for every n. Consequently at both p = 2
+and p = 3 the pⁿ-Selmer group has order p^(4n) for every n. For the four earlier rank-two curves d = 85, 109, 229, 457, each imaginary
+quadratic class group has 3-rank one and each computed two-descent gives
+[2,2,0] with trivial rational torsion. The same argument makes both
+primary parts zero on all four curves. At the base d = 1935424705 of the
+earlier unbounded family the behavior at 2 differs. Its [2,2,2] descent
+with trivial rational torsion gives dimension two for Sha[2] and for
+Sha[2]/2Sha[4]. Hence Sha[4] = Sha[2], and its entire 2-primary part is
+(ℤ/2ℤ)². [Base two-descent](check-bsd-fermat-family.gp). The descent
+comparison is classical and external to Lean.
+
+**The complex coefficients.** Let k = 2π/(√27 d) and use the previous
+normalized half-Mellin moments. Since L(1) = 0 and the completed
+function is even about 1, L″(1)/2 = kM₂. Expanding kˢ/Γ(s) at 1 gives
+
+    L⁽⁴⁾(1)/4! = kM₄/12 + kM₂·((log k + γ)² − π²/6)/2.
+
+The minimal model has coefficients [0,0,1,0,(d³−1)/4] and discriminant
+−27d⁶. Its real period is 2 B(1/3,1/2)/(4^(1/3)√d), from integrating
+the minimal differential on its connected real locus. Its Tamagawa
+product is 16. Using the full regulator and outward-rounded arithmetic
+gives the unconditional enclosure
+
+    0.99999999999 < L⁽⁴⁾(1)/(4! · Ω · 16 · Reg) < 1.00000000001.
+
+Under full BSD the only possible positive integer order of Sha is one.
+The enclosure alone gives neither exact equality nor exact vanishing
+of L″(1). The two possible complex central orders remain two and four.
+
+There is also a quantitative test on a proposed formula for the second
+derivative. The minimum Gram determinant R(P,Q) for two independent
+rational points is 121.772482240297602 with error below 2.1·10⁻¹⁶,
+attained by the first two basis points. To see this, take the exterior
+square of the four-by-four height matrix. All leading principal minors
+after subtracting 65 times the identity are strictly positive, so any
+integer exterior coordinate vector of squared norm at least two gives
+determinant greater than 130. Testing the six coordinate axes gives
+the claimed minimum. Since |kM₂| < 2·10⁻¹¹, an identity
+m L″(1)/(2Ω) = a R(P,Q) is impossible for independent P,Q, a nonzero
+integer a, and an integer 1 ≤ m ≤ 14,000,000,000. This excludes a
+specified class of comparisons. A theorem placing a nonzero derivative
+in such a class is still needed for this strategy.
+
+Run these commands in order. The first checks both Mellin input
+intervals used by the last. The local and real calculations together certify the
+full regulator. The Python files use python-flint.
+
+```sh
+python check-bsd-fermat-jump.py
+gp -q check-bsd-fermat-heights.gp
+gp -q -f check-bsd-fermat-family.gp
+python check-bsd-fermat-regulator.py
+```

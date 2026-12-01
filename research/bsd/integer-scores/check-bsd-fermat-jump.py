@@ -91,7 +91,7 @@ for j in (0, 2, 4):
     elif j == 2:
         assert value.contains(0) and value.abs_upper() < arb("2e-11")
     else:
-        assert value > 11694 and value < 11695
+        assert (value - arb("11694.16759861")).abs_upper() < arb("7.2e-9")
 
 # For F(z)=k*completed(1+z)/2, the even Taylor coefficients are k*Mj/j!.
 # On x>=0, |k exp(x) theta(exp(x))| <= (3/k)*exp(-x).

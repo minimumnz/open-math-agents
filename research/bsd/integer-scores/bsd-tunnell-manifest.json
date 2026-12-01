@@ -6759,6 +6759,27 @@
    "file": "BSDFermatCyclotomicLayers.lean",
    "imports": [],
    "sha256": "e3796e661060fedf3af5a9ece6f8441fb5b0ad14344b9c88a299ef6a48e09d94"
+  },
+  {
+   "name": "BSDFermatDuplicationHeight",
+   "file": "BSDFermatDuplicationHeight.lean",
+   "imports": [],
+   "sha256": "21e9cfb18fbc097303fd85c616202f8b5cb3eb0d2f79d4ca888a10b42b1a11a6"
+  },
+  {
+   "name": "BSDFermatLatticeSaturation",
+   "file": "BSDFermatLatticeSaturation.lean",
+   "imports": [],
+   "sha256": "7d991cbf29f5f348465ae853d8bba990e8a968cf57444a9cc61ca5170f338b2b"
+  },
+  {
+   "name": "BSDFermatPointHeight",
+   "file": "BSDFermatPointHeight.lean",
+   "imports": [
+    "BSDFermatDuplicationHeight",
+    "BSDMordellScaling"
+   ],
+   "sha256": "36e5f7c16aefedde936072ed6c7121a9727072f01423907f9eae3878e1255485"
   }
  ],
  "audit": [
@@ -7919,7 +7940,25 @@
   "BSDFermatCyclotomicLayers.coeff_layer",
   "BSDFermatCyclotomicLayers.lift_coeff",
   "BSDFermatCyclotomicLayers.four_bound",
-  "BSDFermatCyclotomicLayers.unit_after_four"
+  "BSDFermatCyclotomicLayers.unit_after_four",
+  "BSDFermatDuplicationHeight.gcd_dvd_nine",
+  "BSDFermatDuplicationHeight.gcd_le_three",
+  "BSDFermatDuplicationHeight.unit_box",
+  "BSDFermatDuplicationHeight.homogeneous",
+  "BSDFermatDuplicationHeight.twist_denominator",
+  "BSDFermatDuplicationHeight.twist_height",
+  "BSDFermatDuplicationHeight.mul_height_divInt",
+  "BSDFermatDuplicationHeight.double_height",
+  "BSDFermatDuplicationHeight.canonical_tail",
+  "BSDFermatDuplicationHeight.denominator_ne_zero",
+  "BSDFermatDuplicationHeight.rational_orbit",
+  "BSDFermatDuplicationHeight.squarefree_orbit_lower",
+  "BSDFermatLatticeSaturation.quotient_saturated",
+  "BSDFermatLatticeSaturation.surjective_of_index_bound",
+  "BSDFermatPointHeight.denominator",
+  "BSDFermatPointHeight.dup_formula",
+  "BSDFermatPointHeight.canonical_eq_orbit",
+  "BSDFermatPointHeight.rational_point_lower"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7999,6 +8038,9 @@
   "BSDFermatFourthOrderTest",
   "BSDFermatOddPencil",
   "BSDFermat473BSD",
-  "BSDFermatCyclotomicLayers"
+  "BSDFermatCyclotomicLayers",
+  "BSDFermatDuplicationHeight",
+  "BSDFermatLatticeSaturation",
+  "BSDFermatPointHeight"
  ]
 }
