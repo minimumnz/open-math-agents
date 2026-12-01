@@ -1138,3 +1138,35 @@ central cusp sum and rational three-descent then prove weak BSD at rank two
 for y² = x³ + 1527103888 and its companion y² = x³ − 41231804976.
 The numerical bounds refer to the second logarithmic moment in
 `BSDFermatSecondOrderTest.second`.
+
+### Two-descent on the polynomial twists
+
+For the curve y² = x³ + 16d³, a finite list of primes and tables of integral
+generators in ℚ(∛2) give an executable upper bound for the rational rank.
+The list must contain each prime dividing the odd squarefree d at which two
+has a cube root. For each global descent class the proof chooses generators
+at those primes, determines its possible unit factors, and tests the same
+class at each available residue root. Positive norm fixes the sign of the
+unit factor. Two rational points represented by the same row give the same
+class modulo doubling. Thus 2 to the power of the rational rank is bounded
+by the number of passing rows. See [the rank theorem](BSDFermatSievedRank.lean)
+and [the local residue tests](BSDFermatResidueSieve.lean).
+
+At the polynomial parameter s = 5, v = 1, the squarefree twist parameter
+is d = 10569109 = 31 · 340939. Four rows pass. Points on both three-isogenous
+curves give the matching lower bound, so the rational rank is exactly two.
+At s = 11, v = 1, the base of the earlier progression, d = 1935424705.
+Sixteen rows pass, giving the rank interval [2, 4]. PARI/GP's independent
+rank computation for the base gives [2, 2] using the Cassels pairing.
+[Lean proofs for both curves](BSDFermatSieveExamples.lean).
+
+The first curve also diagnoses a limitation of the present analytic criterion.
+At interval 374977 the normalized quadratic spline recurrence has a negative
+upper bound for every precision. With exact logarithmic knot widths the
+adjusted profile itself is below −11 at log(2000001). The required cutoff
+is N + 1 ≥ 306504161. The [reproducible integer calculation](check-bsd-fermat-spline.py)
+uses directed rounding and the series for 2 atanh(1/(2n+1)). All two million
+curve coefficients were independently cross-checked against PARI/GP's ellan.
+This analytic diagnostic is separate from the Lean rank proofs. It suggests
+estimating the signed contributions of intervals to the second derivative.
+The order of vanishing for this twist remains to be certified.
