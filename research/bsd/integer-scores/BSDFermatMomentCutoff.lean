@@ -16,10 +16,8 @@ private theorem blocks_large (d : ℕ) : 32*d ≤ 2^blocks d := by
   rw [show 6+Nat.log 2 d=5+(Nat.log 2 d+1) by omega,pow_add]
   exact Nat.mul_le_mul_left 32 h.le
 
-theorem tail_check {d N : ℕ} (hd : 84≤ d) (hN : d*blocks d≤ N+1) :
-    let l : ℚ := 1/d
-    let u : ℚ := 2/d
-    3*(1/(1+l))^(N+1)/(l^2*(N+1:ℚ)*(1-1/(1+l))) < 9*(1-u)^21/(8*u) := by
+theorem geometric_decay {d N : ℕ} (hd : 84≤ d) (hN : d*blocks d≤ N+1) :
+    (1/(1+1/(d:ℚ)))^(N+1) ≤ 1/(32*(d:ℚ)) := by
   let D : ℚ := d
   let q : ℚ := 1/(1+1/D)
   have D84 : 84≤ D := by dsimp [D]; exact_mod_cast hd
@@ -33,15 +31,25 @@ theorem tail_check {d N : ℕ} (hd : 84≤ d) (hN : d*blocks d≤ N+1) :
     rw [dd] at H
     dsimp [q]; rw [div_pow,one_pow]
     exact one_div_le_one_div_of_le (by norm_num) (by linarith)
-  have decay : q^(N+1)≤1/(32*D) := by
-    calc
-      q^(N+1) ≤ q^(d*blocks d) := pow_le_pow_of_le_one q0.le q1 hN
-      _ = (q^d)^(blocks d) := pow_mul _ _ _
-      _ ≤ (1/2)^(blocks d) := pow_le_pow_left₀ (by positivity) half _
-      _ ≤ 1/(32*D) := by
+  change q^(N+1)≤1/(32*D)
+  calc
+    q^(N+1) ≤ q^(d*blocks d) := pow_le_pow_of_le_one q0.le q1 hN
+    _ = (q^d)^(blocks d) := pow_mul _ _ _
+    _ ≤ (1/2)^(blocks d) := pow_le_pow_left₀ (by positivity) half _
+    _ ≤ 1/(32*D) := by
         rw [div_pow,one_pow]
         apply one_div_le_one_div_of_le (by positivity)
         dsimp [D]; exact_mod_cast blocks_large d
+
+theorem tail_check {d N : ℕ} (hd : 84≤ d) (hN : d*blocks d≤ N+1) :
+    let l : ℚ := 1/d
+    let u : ℚ := 2/d
+    3*(1/(1+l))^(N+1)/(l^2*(N+1:ℚ)*(1-1/(1+l))) < 9*(1-u)^21/(8*u) := by
+  let D : ℚ := d
+  let q : ℚ := 1/(1+1/D)
+  have D84 : 84≤ D := by dsimp [D]; exact_mod_cast hd
+  have pos : 0< D := by linarith
+  have decay : q^(N+1)≤1/(32*D) := geometric_decay hd hN
   have hn : D ≤ (N:ℚ)+1 := by
     have hm : 1≤ blocks d := by unfold blocks; omega
     have le := (Nat.le_mul_of_pos_right d hm).trans hN

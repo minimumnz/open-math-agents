@@ -13,7 +13,7 @@ def b {R : Type*} [CommRing R] (t : R) := (a t^2-d t^2)*d t^4
 theorem factor {R : Type*} [CommRing R] (t : R) :
     b t=3*(t-15)*(t+3)*(5*t+9)*(t-9)*d t^4 := by unfold b a d; ring
 
-private theorem nonsquare {n : ℤ} {q : ℕ} [NeZero q] (h : ∀ x : ZMod q, x^2≠(n:ZMod q)) :
+theorem nonsquare {n : ℤ} {q : ℕ} [NeZero q] (h : ∀ x : ZMod q, x^2≠(n:ZMod q)) :
     ¬IsSquare (n:ℚ) := by
   rw [Rat.isSquare_intCast_iff]
   rintro ⟨x,hx⟩

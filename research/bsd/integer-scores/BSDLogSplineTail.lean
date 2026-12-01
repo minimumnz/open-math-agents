@@ -36,11 +36,13 @@ private theorem tail {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k l q : 
   apply le_trans (le_of_eq _) sum
   dsimp [C]; rw [div_mul_eq_div_div,div_eq_mul_inv (3*q^M/(l^2*M))]; ring
 
-theorem positive {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k : ℝ} {l u : ℚ}
-    (hl : 0< l) (hlk : (l:ℝ)≤ k) (hku : k≤(u:ℝ)) (hu : u≤1) (N : ℕ)
-    (hhead : J k ≤ 8*∑ j ∈ Finset.range N, (a (j+1):ℝ)*J (k*(j+1:ℝ)))
-    (test : 3*(1/(1+l))^(N+1)/(l^2*(N+1:ℚ)*(1-1/(1+l))) < 9*(1-u)^21/(8*u)) :
-    0 < ∫ t in Ioi (1:ℝ), (∑' n : ℕ, (a n:ℝ)*Real.exp (-k*n*t))*(Real.log t)^2 := by
+/-- Lower bound with a finite prefix and an explicitly controlled endpoint error. -/
+theorem moment_lower {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k : ℝ} {l u : ℚ}
+    (hl : 0< l) (hlk : (l:ℝ)≤ k) (hku : k≤(u:ℝ)) (hu : u≤1) (N L : ℕ)
+    (hhead : J k - L*(Real.exp (-(k*(N+1)))/((N+1)*k^2)) ≤
+      8*∑ j ∈ Finset.range N, (a (j+1):ℝ)*J (k*(j+1:ℝ))) :
+    ((9*(1-u)^21/(8*u) - (3/(1-1/(1+l))+(L:ℚ)/8)*(1/(1+l))^(N+1)/(l^2*(N+1:ℚ)):ℚ):ℝ) ≤
+      ∫ t in Ioi (1:ℝ), (∑' n : ℕ, (a n:ℝ)*Real.exp (-k*n*t))*(Real.log t)^2 := by
   have l0 : (0:ℝ)< l := by exact_mod_cast hl
   have hk := l0.trans_le hlk
   have u0 := hk.trans_le hku
@@ -55,15 +57,36 @@ theorem positive {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k : ℝ} {l 
     rw [div_div, mul_comm (k:ℝ) 8]
     apply div_le_div₀ (by positivity : (0:ℝ)≤9*Real.exp (-k)^21) _ (by positivity) (by gcongr)
     gcongr
-  have small : 3*q^(N+1)/((l:ℝ)^2*((N+1:ℕ):ℝ)*(1-q)) < 9*(1-(u:ℝ))^21/(8*u) := by
-    dsimp only [q]; exact_mod_cast (Rat.cast_lt (K:=ℝ)).mpr test
+  have enz : Real.exp (-(k*((N:ℝ)+1))) = (Real.exp (-k))^(N+1) := by
+    rw [←Real.exp_nat_mul]; push_cast; congr 1; ring
+  have endpoint : Real.exp (-(k*((N:ℝ)+1)))/(((N:ℝ)+1)*k^2) ≤ q^(N+1)/((l:ℝ)^2*(N+1)) := by
+    rw [enz,mul_comm _ (k^2)]
+    apply div_le_div₀ (by positivity) (pow_le_pow_left₀ (Real.exp_pos _).le qhigh _) (by positivity)
+    gcongr
+  have err := mul_le_mul_of_nonneg_left endpoint (Nat.cast_nonneg (α:=ℝ) L)
   have t := tail hb l0 hlk qhigh q1 (M:=N+1) (by omega)
   obtain ⟨summ,eq⟩ := BSDSecondIntegral.series hk hb
   rw [eq,←summ.sum_add_tsum_nat_add (N+1),Finset.sum_range_succ']
   have hz := (abs_le.mp (hb 0))
   have a0 : (a 0:ℝ)=0 := by norm_num at hz; exact_mod_cast le_antisymm hz.2 hz.1
   simp only [Nat.cast_add,Nat.cast_one,a0,zero_mul,add_zero] at t ⊢
-  push_cast at small
-  linarith
+  push_cast
+  change 9*(1-(u:ℝ))^21/(8*u)-(3/(1-q)+(L:ℝ)/8)*q^(N+1)/((l:ℝ)^2*(N+1)) ≤ _
+  have decomp : (3/(1-q)+(L:ℝ)/8)*q^(N+1)/((l:ℝ)^2*(N+1)) =
+      3*q^(N+1)/((l:ℝ)^2*(N+1)*(1-q))+(L:ℝ)*(q^(N+1)/((l:ℝ)^2*(N+1)))/8 := by simp only [div_eq_mul_inv,mul_inv_rev]; ring
+  rw [decomp]
+  linarith only [t,err,hhead,low]
+
+theorem positive {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k : ℝ} {l u : ℚ}
+    (hl : 0< l) (hlk : (l:ℝ)≤ k) (hku : k≤(u:ℝ)) (hu : u≤1) (N : ℕ)
+    (hhead : J k ≤ 8*∑ j ∈ Finset.range N, (a (j+1):ℝ)*J (k*(j+1:ℝ)))
+    (test : 3*(1/(1+l))^(N+1)/(l^2*(N+1:ℚ)*(1-1/(1+l))) < 9*(1-u)^21/(8*u)) :
+    0 < ∫ t in Ioi (1:ℝ), (∑' n : ℕ, (a n:ℝ)*Real.exp (-k*n*t))*(Real.log t)^2 := by
+  have h := moment_lower hb hl hlk hku hu N 0 (by simpa using hhead)
+  apply lt_of_lt_of_le _ h
+  apply Rat.cast_pos.mpr
+  simp only [Nat.cast_zero,zero_div,add_zero]
+  apply sub_pos.mpr
+  convert test using 1; simp only [div_eq_mul_inv,mul_inv_rev]; ring
 
 end BSDLogSplineTail

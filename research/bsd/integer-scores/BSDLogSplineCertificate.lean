@@ -11,7 +11,7 @@ theorem node_mono : Monotone node := by
   intro i j h
   apply Real.log_le_log (by positivity); exact_mod_cast Nat.succ_le_succ h
 
-private theorem gap_bounds (n : ℕ) : 1/(n+2:ℝ) ≤ gap n ∧ gap n ≤ 1/(n+1:ℝ) := by
+theorem gap_bounds (n : ℕ) : 1/(n+2:ℝ) ≤ gap n ∧ gap n ≤ 1/(n+1:ℝ) := by
   let x : ℝ := n+1
   have hx : 0< x := by dsimp [x]; positivity
   have hy : 0< x+1 := by linarith
@@ -66,7 +66,7 @@ noncomputable def linear (a : ℕ → ℤ) (N : ℕ) :=
 noncomputable def profile (a : ℕ → ℤ) (N : ℕ) (x : ℝ) :=
   ∑ j ∈ Finset.range N, weight a j*(max 0 (x-node j))^2
 
-private theorem linear_step (a : ℕ → ℤ) (N : ℕ) :
+theorem linear_step (a : ℕ → ℤ) (N : ℕ) :
     linear a (N+1)=linear a N+gap N*mass a (N+1) := by
   unfold linear mass
   rw [Finset.sum_range_succ,Finset.sum_range_succ,mul_add,Finset.mul_sum,add_left_comm]
@@ -77,7 +77,7 @@ private theorem linear_step (a : ℕ → ℤ) (N : ℕ) :
       congr 1; apply Finset.sum_congr rfl; intro j _; ring
     _ = _ := by rw [Finset.sum_add_distrib]; ring
 
-private theorem floor_le (a b : ℤ) (hb : 0< b) : ((a/b:ℤ):ℝ) ≤ (a:ℝ)/b := by
+theorem floor_le (a b : ℤ) (hb : 0< b) : ((a/b:ℤ):ℝ) ≤ (a:ℝ)/b := by
   apply (le_div_iff₀ (by exact_mod_cast hb)).mpr
   exact_mod_cast Int.ediv_mul_le a hb.ne'
 
@@ -111,7 +111,7 @@ private theorem estimates (P : ℕ) (a : ℕ → ℤ) (N : ℕ) :
     rw [Int.cast_add,linear_step]
     linarith only [hv,show gap j*((P:ℝ)*mass a (j+1))=(P:ℝ)*(gap j*mass a (j+1)) by ring]
 
-private theorem expand (a : ℕ → ℤ) (N : ℕ) {x : ℝ} (h : node N ≤ x) :
+theorem expand (a : ℕ → ℤ) (N : ℕ) {x : ℝ} (h : node N ≤ x) :
     profile a N x = profile a N (node N)+2*(x-node N)*linear a N+(x-node N)^2*mass a N := by
   unfold profile linear mass
   simp only [Finset.mul_sum,←Finset.sum_add_distrib]

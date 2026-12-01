@@ -536,7 +536,7 @@
     "BSDMordellRankWitness"
    ],
    "file": "BSDMordellRankFamily.lean",
-   "sha256": "c8f15a86740cdb7d0ecff39670ba3fae6d3ed3fc79918f5d705ae15f3976e25c"
+   "sha256": "66e1d6d3bbed025eef47ec66401df5505c62783a6c42d9fdb143f3c500e3d9cc"
   },
   {
    "name": "BSDMordellRankTwoTwists",
@@ -6244,7 +6244,7 @@
    "imports": [
     "BSDSecondIntegral"
    ],
-   "sha256": "339b0a036c0666192c0360ec0ff61b4a72d4846bc21ab45eaa063ef88567ab61"
+   "sha256": "4f92f9873450e3e339a7f3018144f88b878b1f13c79a277b087dad82968489a4"
   },
   {
    "name": "BSDLogSplineMoment",
@@ -6252,7 +6252,7 @@
    "imports": [
     "BSDLogSplineCertificate"
    ],
-   "sha256": "7a545909796db73c0a7eca4210612cc4d3bf55bc53b89ccf965da26aca24d988"
+   "sha256": "8d2fb2a0e8416454e34f72033fdc00a80661fb40eb1c57fffeae5dac71b6fa29"
   },
   {
    "name": "BSDLogSplineTail",
@@ -6260,7 +6260,7 @@
    "imports": [
     "BSDLogSplineMoment"
    ],
-   "sha256": "0277f0c44a0fee7d38d669a5097dc1e8974cb39efd2f54f59ee216b19c970731"
+   "sha256": "e4275f1ef46cdba8fbedecf5be7d56b1ebd9b9ffc4fc4186732b6748ba62bc64"
   },
   {
    "name": "BSDFermatCoefficientTable",
@@ -6298,7 +6298,7 @@
     "BSDLogSplineTail",
     "BSDFermatSecondOrderTest"
    ],
-   "sha256": "82f10f1c6b9ab9aa29910bf2fac8294092260690cad3376108df27339f8c3110"
+   "sha256": "c212ec51d1cec6dc06ea9dda66277978cb81c652465200ee5a87046adb95b52f"
   },
   {
    "name": "BSDFermatSplineControl",
@@ -6309,6 +6309,91 @@
     "BSDFermatPairBSD"
    ],
    "sha256": "be019c2de94a734033d337960d9549af4fc8887769facea0b472c0ed1034626d"
+  },
+  {
+   "name": "BSDQuadraticSpline",
+   "file": "BSDQuadraticSpline.lean",
+   "imports": [
+    "BSDLogSplineCertificate"
+   ],
+   "sha256": "cf7fa1a717a3ac1ffd98334920f55b10361953719b1b0c202e6f733b4d0cfcf1"
+  },
+  {
+   "name": "BSDQuadraticSplineCost",
+   "file": "BSDQuadraticSplineCost.lean",
+   "imports": [
+    "BSDQuadraticSpline",
+    "BSDLogSplineMoment"
+   ],
+   "sha256": "5eef20b42c2c837266f0941a12a70595d4295af1d5c99dc2cd32ef87816ba198"
+  },
+  {
+   "name": "BSDQuadraticSplineMoment",
+   "file": "BSDQuadraticSplineMoment.lean",
+   "imports": [
+    "BSDQuadraticSpline",
+    "BSDLogSplineMoment"
+   ],
+   "sha256": "d1c4f0475172ca2a6843c52061050b18b07428d310e3dd42bf9b5f3ab3f46fc9"
+  },
+  {
+   "name": "BSDFermatQuadraticCriterion",
+   "file": "BSDFermatQuadraticCriterion.lean",
+   "imports": [
+    "BSDQuadraticSplineMoment",
+    "BSDQuadraticSplineCost",
+    "BSDFermatMomentCutoff"
+   ],
+   "sha256": "060615c8916a4436168d2850fe61708a74ab8fea37e1cb8694c9cc97595228cd"
+  },
+  {
+   "name": "BSDFermatQuadraticPrefixes",
+   "file": "BSDFermatQuadraticPrefixes.lean",
+   "imports": [
+    "BSDQuadraticSpline",
+    "BSDLogSplineMoment",
+    "BSDFermatCoefficientTable"
+   ],
+   "sha256": "2c932e2e865d6b57719e26696357de40378727cdb947c892fd64d1a69a14b514"
+  },
+  {
+   "name": "BSDFermat457Arithmetic",
+   "file": "BSDFermat457Arithmetic.lean",
+   "imports": [
+    "BSDFermatRankDivisibility",
+    "BSDMordellRankWitness"
+   ],
+   "sha256": "c5c9a1bf745eca4e1af29679b8694fa1b5cce354791de81b3b29cd54f2868284"
+  },
+  {
+   "name": "BSDFermatQuadraticExamples",
+   "file": "BSDFermatQuadraticExamples.lean",
+   "imports": [
+    "BSDFermat457Arithmetic",
+    "BSDFermatQuadraticPrefixes",
+    "BSDFermatQuadraticCriterion",
+    "BSDFermatSplineControl"
+   ],
+   "sha256": "88d35579cc9ce4454ff0a2f2231de3143cab6583a82ba5ba0a116afd59120a8f"
+  },
+  {
+   "name": "BSDFermatPolynomialTwists",
+   "file": "BSDFermatPolynomialTwists.lean",
+   "imports": [
+    "BSDFermatTwistParity",
+    "BSDMordellRankFamily"
+   ],
+   "sha256": "51fc7f32eb6661bda85c1b685a84fb1118e94b9f9cb04d3d63123125fbc71bf4"
+  },
+  {
+   "name": "BSDFermatUnboundedTwists",
+   "file": "BSDFermatUnboundedTwists.lean",
+   "imports": [
+    "BSDFermatPolynomialTwists",
+    "BSDFermatQuadraticCriterion",
+    "BSDFermatRankDivisibility"
+   ],
+   "sha256": "b78544b39d7df9fa18b271da1bf2d6397800d2853778db78cd34f3869fcb457b"
   }
  ],
  "audit": [
@@ -7286,7 +7371,44 @@
   "BSDFermatMomentCutoff.second_positive",
   "BSDFermatMomentCutoff.weakBSD",
   "BSDFermatSplineControl.fails_109",
-  "BSDFermatSplineControl.rank_two_control"
+  "BSDFermatSplineControl.rank_two_control",
+  "BSDMordellRankFamily.factor",
+  "BSDMordellRankFamily.nonsquare",
+  "BSDLogSplineCertificate.gap_bounds",
+  "BSDLogSplineCertificate.linear_step",
+  "BSDLogSplineCertificate.floor_le",
+  "BSDLogSplineCertificate.expand",
+  "BSDLogSplineMoment.profile_integrable",
+  "BSDLogSplineMoment.profile_integral",
+  "BSDLogSplineTail.moment_lower",
+  "BSDFermatMomentCutoff.geometric_decay",
+  "BSDQuadraticSpline.before",
+  "BSDQuadraticSpline.beyond",
+  "BSDQuadraticSplineCost.endpoint",
+  "BSDQuadraticSplineMoment.finite_lower",
+  "BSDQuadraticSplineMoment.prefix_bound",
+  "BSDFermatQuadraticCriterion.lower",
+  "BSDFermatQuadraticCriterion.margin_pos",
+  "BSDFermatQuadraticCriterion.second_positive",
+  "BSDFermatQuadraticCriterion.weakBSD",
+  "BSDFermatQuadraticPrefixes.twist109",
+  "BSDFermatQuadraticPrefixes.twist457",
+  "BSDFermat457Arithmetic.rank_two",
+  "BSDFermat457Arithmetic.central",
+  "BSDFermatQuadraticExamples.lower_109",
+  "BSDFermatQuadraticExamples.separates_109",
+  "BSDFermatQuadraticExamples.lower_457",
+  "BSDFermatQuadraticExamples.weakBSD_457",
+  "BSDFermatQuadraticExamples.partner_457",
+  "BSDFermatPolynomialTwists.F_pos",
+  "BSDFermatPolynomialTwists.rank_ge_two",
+  "BSDFermatPolynomialTwists.valuation",
+  "BSDFermatUnboundedTwists.of_prime",
+  "BSDFermatUnboundedTwists.unbounded",
+  "BSDFermatUnboundedTwists.seed",
+  "BSDFermatUnboundedTwists.weakBSD",
+  "BSDFermatPolynomialTwists.cofactor_residues",
+  "BSDFermatUnboundedTwists.unbounded_even_order"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7349,6 +7471,8 @@
   "BSDFermatMinus643",
   "BSDFermat643BSD",
   "BSDFermatMomentCutoff",
-  "BSDFermatSplineControl"
+  "BSDFermatSplineControl",
+  "BSDFermatQuadraticExamples",
+  "BSDFermatUnboundedTwists"
  ]
 }

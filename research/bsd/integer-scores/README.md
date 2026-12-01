@@ -1100,3 +1100,41 @@ The formal proof uses a separate enclosure from the earlier 159-rectangle Python
 For squarefree twists with d = |D| ≥ 84, the family theorem supplies a sufficient truncation length. As soon as N + 1 ≥ d·(6 + ⌊log₂ d⌋), the tail is small enough for any prefix that passes both signed integer checks. The exact scale can permit a shorter prefix, as it does for −643. The theorem proves weak BSD under the rank, sign, central cancellation and successful finite-check hypotheses stated in the file. [Uniform cutoff and weak BSD criterion](BSDFermatMomentCutoff.lean)
 
 The twist by 109 has verified rank and order two, yet at precision 2²⁰ the running-sum check fails by coefficient 786 and stays failed for every longer prefix. This identifies a limit of the present sign condition. A prospective improvement is to bound the signed quadratic sum itself on each interval, allowing its derivative to change sign. [Rank-two control](BSDFermatSplineControl.lean)
+
+### An unbounded family of Fermat quadratic twists
+
+For every bound H there is a positive squarefree d > H with d ≡ 1 mod 12 for which
+the rational points on y² = x³ + 16d³ have rank at least two.
+`BSDFermatUnboundedTwists.of_prime` constructs such a d divisible by a prescribed
+prime p > 2 satisfying p ≡ 1 mod 4368. Set s = 12p − 1 and
+F = (s³ + 243p³)³ − 2·243³p⁹. The parameter d is the squarefree part of 2pF.
+Explicit points on the twist and its three-isogenous companion give independent
+descent contributions. The valuation of 2pF at p is one. Consequently the
+parameters include infinitely many different positive squarefree integers. The
+corresponding Hasse–Weil L-functions have entire continuations of finite even order.
+For q dividing F away from 3p there are residues z and w with z³ = 2 and
+w³ = 9(z − 1) mod q. At the base v = 1 the squarefree parameter 1935424705
+has five prime factors admitting a cube root of two. The resulting upper
+bound of ten leaves its exact rank open in the Lean certificate. PARI/GP
+two-descent with both polynomial points gives lower and upper rank two, with
+Cassels pairing rank two. Run `gp -q -f check-bsd-fermat-family.gp` to
+reproduce the computation. This gives a target for a formal upper bound.
+
+### A quadratic prefix certificate for the second derivative
+
+`BSDFermatQuadraticCriterion.second_positive` bounds the second logarithmic moment
+by checking the integrated quadratic profile on intervals between logarithms
+of consecutive coefficient indices. For d ≥ 84 and N + 1 ≥ d(6 + ⌊log₂ d⌋)
+the growth bound on Fourier coefficients alone absorbs both the omitted tail
+and any negative terminal slopes. The interval inequalities still require
+verification. `BSDFermatUnboundedTwists.weakBSD` combines the test with
+explicit arithmetic hypotheses on the polynomial family. Unconditional weak BSD
+for infinitely many members of this family remains open here.
+
+At d = 109 the new test gives a second logarithmic moment greater than 41 even
+though the earlier first-order check fails at the same cutoff of 1307 terms.
+At d = 457 it gives a lower bound greater than 68 using 2100 terms. The exact
+central cusp sum and rational three-descent then prove weak BSD at rank two
+for y² = x³ + 1527103888 and its companion y² = x³ − 41231804976.
+The numerical bounds refer to the second logarithmic moment in
+`BSDFermatSecondOrderTest.second`.

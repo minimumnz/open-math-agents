@@ -37,22 +37,33 @@ private theorem shape_integral (k : ℝ) {b : ℝ} (hb : 1≤ b) :
   simp only [val,smul_eq_mul,mul_one] at eq
   exact eq.symm
 
-theorem finite_nonneg {P : ℕ} (hp : 0<P) (a : ℕ → ℤ) (N : ℕ) (h : (run P a N).valid)
-    (hs : 0≤(run P a N).slope) {k : ℝ} (hk : 0<k) :
-    0 ≤ ∑ j ∈ Finset.range N, (a j:ℝ)*J (k*(j+1:ℝ)) := by
+theorem profile_integrable (a : ℕ → ℤ) (N : ℕ) {k : ℝ} (hk : 0<k) :
+    IntegrableOn (fun t : ℝ ↦ Real.exp (-k*t)*profile a N (Real.log t)) (Ioi 1) := by
+  have eq (t : ℝ) : Real.exp (-k*t)*profile a N (Real.log t) =
+      ∑ j ∈ Finset.range N, weight a j*shape k (j+1) t := by
+    rw [profile,Finset.mul_sum]; apply Finset.sum_congr rfl; intro j _; dsimp [shape,node]; ring
+  simp only [eq]
+  exact integrable_finsetSum _ fun j _ ↦ (integrable_shape hk (by linarith [Nat.cast_nonneg (α:=ℝ) j])).const_mul _
+
+theorem profile_integral (a : ℕ → ℤ) (N : ℕ) {k : ℝ} (hk : 0<k) :
+    (∫ t in Ioi (1:ℝ), Real.exp (-k*t)*profile a N (Real.log t)) =
+      ∑ j ∈ Finset.range N, (a j:ℝ)*J (k*(j+1:ℝ)) := by
   let f (j : ℕ) (t : ℝ) := weight a j*shape k (j+1) t
   have hint (j : ℕ) : IntegrableOn (f j) (Ioi 1) :=
     (integrable_shape hk (by linarith [Nat.cast_nonneg (α:=ℝ) j] : (1:ℝ)≤ (j:ℝ)+1)).const_mul _
   have hv (t : ℝ) : ∑ j ∈ Finset.range N, f j t = Real.exp (-k*t)*profile a N (Real.log t) := by
     rw [profile,Finset.mul_sum]; apply Finset.sum_congr rfl; intro j _; dsimp [f,shape,node]; ring
-  have z : 0 ≤ ∫ t in Ioi (1:ℝ), ∑ j ∈ Finset.range N, f j t := integral_nonneg fun t ↦ by
-    rw [hv]; exact mul_nonneg (Real.exp_pos _).le (nonnegative hp a N h hs _)
-  rw [integral_finsetSum _ (fun j _ ↦ hint j)] at z
-  apply le_trans z (le_of_eq _)
+  simp_rw [← hv,integral_finsetSum _ (fun j _ ↦ hint j)]
   apply Finset.sum_congr rfl; intro j _
   dsimp only [f]
   rw [integral_const_mul,shape_integral k (by linarith [Nat.cast_nonneg (α:=ℝ) j]),weight]
   field_simp
+
+theorem finite_nonneg {P : ℕ} (hp : 0<P) (a : ℕ → ℤ) (N : ℕ) (h : (run P a N).valid)
+    (hs : 0≤(run P a N).slope) {k : ℝ} (hk : 0<k) :
+    0 ≤ ∑ j ∈ Finset.range N, (a j:ℝ)*J (k*(j+1:ℝ)) := by
+  rw [←profile_integral a N hk]
+  exact integral_nonneg fun t ↦ mul_nonneg (Real.exp_pos _).le (nonnegative hp a N h hs _)
 
 def adjusted (a : ℕ → ℤ) (j : ℕ) := 8*a (j+1) - if j=0 then 1 else 0
 
