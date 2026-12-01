@@ -26,7 +26,7 @@ Each group in B can meet at most one group in A, since distinct A groups are adj
 
 Order the groups within each color by nonincreasing size, breaking ties once. Call the first group the favorite. Keep the group sizes fixed and optimize the arrows. Among maxima choose an arrow map with the most sources pointing to their favorite. An arrow can be redirected to its favorite unless the favorite has a two-step directed path back to its source. Such a redirection either gains edges or improves the tie-break. A favorite has at most one two-step endpoint. Hence in each class at most one source fails to choose the favorite of its target class. [Lean proof of favorite optimization and uniqueness](./FavoriteArrows.lean)
 
-All incoming arrows to a class therefore choose its favorite or one other group, called the alternative. The exceptional source itself has an incoming arrow, since it ends a two-step path. Thus it is either a favorite or an alternative. Groups outside those two receive no arrows and all choose the favorite. Splitting each such group into singletons retains cross-edges and adds all the intra-class edges between its members. This creates no forbidden triangle: the original group has no neighbors in its successor color. We may thus take every remaining group to be a singleton.
+All incoming arrows to a class therefore choose its favorite or one other group, called the alternative. The exceptional source itself has an incoming arrow, since it ends a two-step path. Thus it is either a favorite or an alternative. Lean verifies that the other groups have no incoming arrows, that missing alternatives can use dummy labels, and that the resulting actions are dominated by a rotation of one of the four patterns. [Compression proof](./ArrowPatterns.lean) Groups outside those two receive no arrows and all choose the favorite. Splitting each such group into singletons retains cross-edges and adds all the intra-class edges between its members. This creates no forbidden triangle: the original group has no neighbors in its successor color. We may thus take every remaining group to be a singleton.
 
 Label favorites 0 and alternatives 1, using a dummy of weight zero when there is no alternative. An untargeted dummy can point to the favorite. In the following table each column gives the targets of sources 0 and 1 in a class, in that order. A dash means no target. The three classes follow the direction of the arrows.
 
@@ -57,20 +57,6 @@ The four patterns give the following identities.
 
    This is nonnegative for k ≥ 2. For k=1 the entire core is one triple, so the link on its three vertices has at most two edges.
 
-This proves the sharp bound. Lean checks the four integer inequalities. Lean also checks the passage to weighted groups and the uniqueness of predecessor neighbors. Lean verifies that an optimal arrow assignment has at most one exceptional source per class. The remaining passage from that assignment to the five allowed local actions, including the singleton splitting argument, is written above.
+For the formal weighted bound it suffices to leave the remaining groups intact. Their additional within-group missing pairs can only lower the edge count. Lean verifies the exact loss of cross-edges in each colour and applies the four inequalities to every triangle-free partial arrow assignment. The result is twice the weighted edge count at most 5k²−k for k ≥ 2. [Pattern inequalities](./PatternBound.lean) · [Weighted bound for every assignment](./WeightedArrows.lean)
 
-## Consequence on 3k vertices
-
-Start with cyclic classes of sizes k−1,k,k, naming the deficient class A. Any admissible link on these old vertices can be extended to a link on a balanced old core by adding one A vertex adjacent only to every vertex of its successor B. This adds k link edges. Every link triangle through that added vertex uses two B vertices and one A vertex, which is an allowed triangle. Hence the original link had at most B(k)−k edges. Assigning the new hypergraph vertex to A attains this bound.
-
-Now fix any balanced cyclic family C on 3k vertices, any tetrahedron-free family H, and any vertex x. Suppose every edge of H outside C contains x. Put M equal to the set of missing cyclic triples avoiding x. In the link of x, any triangle supported on an old cyclic triple must belong to M, by tetrahedron-freeness of H. Remove one link edge from each such triangle, taking the union of the removed edges. This costs at most |M| edges and makes the link admissible relative to the complete cyclic core on the other 3k−1 vertices. The preceding bound gives at most B(k)−k+|M| triples through x. The number avoiding x has fallen by exactly |M| from the cyclic count. Therefore |H| ≤ |C|.
-
-More generally, remove the edges of H outside C that avoid x and apply the preceding argument. For every x,
-
-    |C ∖ H| ≥ number of edges in H ∖ C containing x.
-
-Thus any strict improvement requires new triples with no common vertex. This result allows arbitrary deletions from C. The same missing-triple argument applies when the old core has three classes of size k and the total order is 3k+1.
-
-## Checking
-
-From the pinned formal-conjectures environment run `lake env lean /path/to/CyclicLinkBound.lean`. The finite-pattern theorem uses propext; the four arithmetic theorems report at most propext, Classical.choice, and Quot.sound.
+The graph symmetrization, its weighted quotient, and the weighted arrow bound have Lean proofs. The conversion of the quotient into a partial arrow map with the matching internal and cross-edge totals still needs to be joined to those proofs in Lean.
