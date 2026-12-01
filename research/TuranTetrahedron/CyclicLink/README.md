@@ -14,9 +14,11 @@ The new triples correspond to edges in a graph L on the old vertices. Its triang
 
 ## Symmetrization within each color
 
-Choose an admissible L with the maximum number of edges. Two nonadjacent vertices of the same color have equal degree: replacing all neighbors of the lower-degree vertex by the neighbors of the higher-degree vertex would increase the edge count. This replacement keeps the two vertices nonadjacent. Any new triangle would correspond, by exchanging the two vertices, to an old triangle of the same color pattern.
+Among admissible graphs with the most edges, choose one maximizing the sum of squared vertex degrees. For nonadjacent vertices s and t of the same colour, either can take the other's neighbors while preserving admissibility. The old and new triangles have the same colour patterns under the map sending the copy to its original. The two vertices must therefore have equal degree.
 
-Within a color, group vertices with identical open neighborhoods. These groups are independent. Between two groups adjacency is uniform. If distinct groups of the same color are nonadjacent, replace the neighborhood of every vertex of one group by the neighborhood of a representative of the other. By degree equality the total number of edges is preserved. The groups merge, and no other group splits because its members see each of the two groups uniformly. Repeating across the colors terminates. Within each class the resulting graph is complete multipartite, with all adjacency between groups uniform.
+For any vertex v write d for its degree and δ for the adjacency indicator of vs minus that of vt. Copying s onto t changes the degree of v to d+δ. Copying in the opposite direction changes it to d−δ. These formulas also hold at s and t because their degrees agree and they are nonadjacent. Both copies attain the original edge maximum, so neither can increase the sum of squared degrees. Adding the two comparisons and using (d+δ)²+(d−δ)²=2d²+2δ² forces δ=0 at every vertex. Thus s and t have identical neighborhoods globally.
+
+Group vertices of the same colour with identical neighborhoods. Each group is independent, distinct groups inside a colour are completely joined, and adjacency between any two groups is uniform. Every adjacent pair of groups contributes exactly the product of their sizes to the edge count. [Lean verification of symmetrization and the weighted quotient](./ColoredSymmetrization.lean)
 
 Each group in B can meet at most one group in A, since distinct A groups are adjacent. Draw an arrow from the B group to that A group when they meet. Thus each group chooses at most one target in the preceding color, and a rainbow triangle is exactly a directed three-cycle. Conversely any such triangle-free set of choices, with all intra-class edges between distinct groups, gives an admissible link.
 
@@ -55,7 +57,7 @@ The four patterns give the following identities.
 
    This is nonnegative for k ≥ 2. For k=1 the entire core is one triple, so the link on its three vertices has at most two edges.
 
-This proves the sharp bound. Lean checks the four integer inequalities. The symmetrization and the reduction from colored graphs to the finite patterns are proved above.
+This proves the sharp bound. Lean checks the four integer inequalities. Lean also checks the passage to weighted groups and the uniqueness of predecessor neighbors. The optimization of arrows down to the candidate finite patterns is a written argument.
 
 ## Consequence on 3k vertices
 
