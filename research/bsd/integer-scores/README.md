@@ -1170,3 +1170,52 @@ curve coefficients were independently cross-checked against PARI/GP's ellan.
 This analytic diagnostic is separate from the Lean rank proofs. It suggests
 estimating the signed contributions of intervals to the second derivative.
 The order of vanishing for this twist remains to be certified.
+
+### Signed estimates for the second derivative
+
+The unadjusted quadratic profile can turn negative while its integral
+against the exponential kernel stays positive. The new criterion bounds
+the profile by zero on the initial intervals, by one on the middle
+intervals, and by minus one on the remaining intervals. The two breakpoints
+are A+1 and B+1 in the variable of integration. Integrating these bounds
+gives an explicit difference of two exponentials. The last knot contributes
+an additional error from its two derivatives. The omitted Fourier tail is
+bounded geometrically. At the stated conductor cutoff this proves
+k times the second logarithmic moment is at least 1/8, with
+k = 2π/(√27 d). When the central symbol vanishes, the actual second
+derivative of the entire Hasse–Weil continuation is twice this scaled
+moment and is therefore at least 1/4. The proof also gives the leading
+derivative at arbitrary finite order for a signed Mellin model.
+[Derivative normalization](BSDSignedLeadingDerivative.lean) · [Signed integral](BSDSignedSplineMoment.lean) ·
+[Uniform quantitative criterion](BSDFermatSignedCriterion.lean)
+
+For y² = x³ + 16d³ at d = 229, Lean checks the entire weak BSD statement.
+Independent three-isogeny descent witnesses and the two-descent upper bound
+give rational rank two. The exact central symbol and a 2977-term signed
+moment certificate give analytic rank two. [Lean proofs](BSDFermatSignedExamples.lean)
+
+At d = 10569109 the previously checked rational rank is two. Lean proves
+weak BSD from three explicit integer checks at N = 310000000. An external
+C++ run verifies all three. The minimum signed profile numerators are 0,
+1183253615353, and −354444970780 on the three ranges, with denominator
+1099511627776. The weighted integral therefore retains a positive margin.
+The normalized Horner sum lies in [−136637312, 136433312] divided by
+4503599627370496. Its initial enclosure includes the entire infinite tail.
+This interval lies inside the gap for the central modular symbol. An
+independent integer computation of the two coordinates of the Eisenstein
+symbol returns (0,0). The program additionally checks all Fourier coefficients
+up to N using prime trace identities and the Euler recurrences.
+
+The finite arithmetic at d = 10569109 is reproducible outside Lean. The
+published Lean theorem for that twist has the three finite checks as
+hypotheses. The theorem at 229 has no such hypotheses. To reproduce the
+large calculation in roughly 1.25 GB of working memory, run
+
+```sh
+g++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all check-bsd-fermat-signed.cpp -o /tmp/check-bsd-fermat-signed
+/tmp/check-bsd-fermat-signed
+```
+
+[Integer verifier](check-bsd-fermat-signed.cpp) ·
+[Central-value enclosure](BSDFermatCentralEnclosure.lean) ·
+[Exact finite checks for both curves](BSDFermatSignedExamples.lean)

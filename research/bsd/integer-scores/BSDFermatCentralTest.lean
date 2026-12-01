@@ -35,7 +35,7 @@ theorem nonneg (d : ℕ) : 0 ≤ score d := by
   · exact_mod_cast (norm_eq (symbol d 0)) ▸ sq_nonneg ‖embed (symbol d 0)‖
   · rfl
 
-private theorem even_identity {d : ℕ} (hs : Squarefree d) (ha : Away d) (h3 : d%3=1) :
+theorem even_identity {d : ℕ} (hs : Squarefree d) (ha : Away d) (h3 : d%3=1) :
     (ω:ℂ)*embed (symbol d 0) = gaussFactor d.primeFactorsList*
       ((leadB_omega (fun n ↦ (c d n:ℝ)) (scale d):ℝ):ℂ) := by
   have ho : Odd d := Nat.odd_iff.mpr (BSDMordellPrior.OMAF36.leadF2_mod ha).1

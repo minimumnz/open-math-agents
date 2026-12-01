@@ -5,9 +5,9 @@ import BSDLogSplineMoment
 namespace BSDQuadraticSplineMoment
 open BSDLogSplineCertificate BSDLogSplineMoment BSDSecondIntegral MeasureTheory Set
 
-private noncomputable def ramp (k M t : ℝ) := Real.exp (-k*t)*max 0 (t/M-1)
+noncomputable def ramp (k M t : ℝ) := Real.exp (-k*t)*max 0 (t/M-1)
 
-private theorem integrable_ramp {k M : ℝ} (hk : 0<k) (hm : 1≤M) :
+theorem integrable_ramp {k M : ℝ} (hk : 0<k) (hm : 1≤M) :
     IntegrableOn (ramp k M) (Ioi 1) := by
   apply (OMACM2.cm2Ia_integrableOn_major hk).mono' (by unfold ramp; fun_prop)
   rw [ae_restrict_iff' measurableSet_Ioi]; filter_upwards with t ht
@@ -16,7 +16,7 @@ private theorem integrable_ramp {k M : ℝ} (hk : 0<k) (hm : 1≤M) :
   apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
   exact max_le (sub_nonneg.mpr t1) (sub_le_sub_right (div_le_self (by linarith) hm) _)
 
-private theorem ramp_integral {k M : ℝ} (hk : 0<k) (hm : 1≤M) :
+theorem ramp_integral {k M : ℝ} (hk : 0<k) (hm : 1≤M) :
     (∫ t in Ioi (1:ℝ), ramp k M t) = Real.exp (-(k*M))/(M*k^2) := by
   have mp : 0<M := by linarith
   let g := fun t : ℝ ↦ Real.exp (-k*t)*(t/M-1)

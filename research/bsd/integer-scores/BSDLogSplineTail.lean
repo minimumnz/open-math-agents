@@ -5,7 +5,7 @@ second logarithmic moment. -/
 namespace BSDLogSplineTail
 open BSDSecondIntegral MeasureTheory Set
 
-private theorem tail {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k l q : ℝ} (hl : 0< l)
+theorem tail {a : ℕ → ℤ} (hb : ∀ n, |(a n:ℝ)|≤3*n) {k l q : ℝ} (hl : 0< l)
     (hlk : l≤ k) (hq : Real.exp (-k)≤ q) (hq1 : q<1) {M : ℕ} (hm : 0< M) :
     -(3*q^M/(l^2*M*(1-q))) ≤ ∑' j : ℕ, (a (j+M):ℝ)*J (k*((j+M:ℕ):ℝ)) := by
   have hk := hl.trans_le hlk

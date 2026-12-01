@@ -4795,7 +4795,7 @@
     "BSDFermatMinus31Order",
     "BSDCentralMagnitude"
    ],
-   "sha256": "585916e02022ce38838d469295bcdc66354c50234a6c17f89f9f9eca32da0c5a"
+   "sha256": "4a8f8b00507be8a2a1ca7790287eaf8056d749449b259c39acec5e2ba756d7c2"
   },
   {
    "name": "BSDFermatCuspModThree",
@@ -6260,7 +6260,7 @@
    "imports": [
     "BSDLogSplineMoment"
    ],
-   "sha256": "e4275f1ef46cdba8fbedecf5be7d56b1ebd9b9ffc4fc4186732b6748ba62bc64"
+   "sha256": "c129ce06905e685b3a5e4961609c7ceeab9afe61615c312ab7f5fdf7d20aa1e0"
   },
   {
    "name": "BSDFermatCoefficientTable",
@@ -6316,7 +6316,7 @@
    "imports": [
     "BSDLogSplineCertificate"
    ],
-   "sha256": "cf7fa1a717a3ac1ffd98334920f55b10361953719b1b0c202e6f733b4d0cfcf1"
+   "sha256": "7151c76821de8386a64af24cd58b66fa6f46fb31b3c5a6b2e56ffefe6748318d"
   },
   {
    "name": "BSDQuadraticSplineCost",
@@ -6334,7 +6334,7 @@
     "BSDQuadraticSpline",
     "BSDLogSplineMoment"
    ],
-   "sha256": "d1c4f0475172ca2a6843c52061050b18b07428d310e3dd42bf9b5f3ab3f46fc9"
+   "sha256": "c51bd5cbcad8b291da7733cdac02a295973cef067d63e9e1224d882ace083337"
   },
   {
    "name": "BSDFermatQuadraticCriterion",
@@ -6457,6 +6457,70 @@
     "BSDFermatUnboundedTwists"
    ],
    "sha256": "d7a6084bd0093f8cb739beebd98cce37756c1d6efe5ff5932174b3b89bb3da5d"
+  },
+  {
+   "name": "BSDFixedHorner",
+   "file": "BSDFixedHorner.lean",
+   "imports": [
+    "BSDCentralCertificate",
+    "BSDLogSplineCertificate"
+   ],
+   "sha256": "fdf407681aaaa7349cdaeb484af29174b7226a1eb7f36c8f47818045cda2c3eb"
+  },
+  {
+   "name": "BSDFermatCentralEnclosure",
+   "file": "BSDFermatCentralEnclosure.lean",
+   "imports": [
+    "BSDFixedHorner",
+    "BSDFermatCentralTest"
+   ],
+   "sha256": "c886625fcb12a9e7806bade2c15a2afb73272a7c68c5126473942e824c11cc5b"
+  },
+  {
+   "name": "BSDSignedSplineMoment",
+   "file": "BSDSignedSplineMoment.lean",
+   "imports": [
+    "BSDQuadraticSplineMoment",
+    "BSDLogSplineTail"
+   ],
+   "sha256": "f33f9c7b4e4564f1ed30c6ab2e72fe2351c542319cbd1cac843d18590c75dc02"
+  },
+  {
+   "name": "BSDSignedSplineScan",
+   "file": "BSDSignedSplineScan.lean",
+   "imports": [
+    "BSDSignedSplineMoment"
+   ],
+   "sha256": "59c6748f1c4eaab9eee8d16337f36e3f9b0280d89595a620434c5766f72888f3"
+  },
+  {
+   "name": "BSDFermatSignedCriterion",
+   "file": "BSDFermatSignedCriterion.lean",
+   "imports": [
+    "BSDSignedSplineMoment",
+    "BSDFermatQuadraticCriterion"
+   ],
+   "sha256": "1fa8bdfab10b17def089cbf805ae5c2132a0639a083fa9c79a036664840fbd8c"
+  },
+  {
+   "name": "BSDFermatSignedExamples",
+   "file": "BSDFermatSignedExamples.lean",
+   "imports": [
+    "BSDFermatSignedCriterion",
+    "BSDSignedSplineScan",
+    "BSDFermatCentralEnclosure",
+    "BSDFermatCoefficientTable",
+    "BSDFermatSieveExamples"
+   ],
+   "sha256": "09ac02efac8a28b4847ac5cb463989c909402f3fb81991994a3072dff1888db2"
+  },
+  {
+   "name": "BSDSignedLeadingDerivative",
+   "file": "BSDSignedLeadingDerivative.lean",
+   "imports": [
+    "BSDFermatSignedCriterion"
+   ],
+   "sha256": "00d2345f6a3d689cdb4898cb5f4f1694ca72162bc79aabfef94e578275ea6c49"
   }
  ],
  "audit": [
@@ -7497,7 +7561,29 @@
   "BSDFermatSieveExamples.sixteen_rows",
   "BSDFermatSieveExamples.upper_five",
   "BSDFermatSieveExamples.rank_five",
-  "BSDFermatSieveExamples.seed_upper"
+  "BSDFermatSieveExamples.seed_upper",
+  "BSDQuadraticSpline.interval_bound",
+  "BSDQuadraticSpline.earlier",
+  "BSDQuadraticSpline.beyond_floor",
+  "BSDQuadraticSplineMoment.integrable_ramp",
+  "BSDQuadraticSplineMoment.ramp_integral",
+  "BSDLogSplineTail.tail",
+  "BSDFermatCentralTest.even_identity",
+  "BSDFixedHorner.congr",
+  "BSDFixedHorner.compare",
+  "BSDFixedHorner.lower",
+  "BSDFermatCentralEnclosure.period_lower",
+  "BSDFermatCentralEnclosure.score_zero",
+  "BSDSignedSplineMoment.prefix_lower",
+  "BSDSignedSplineScan.correct",
+  "BSDSignedSplineScan.congr",
+  "BSDSignedSplineScan.accepted",
+  "BSDFermatSignedCriterion.positive_margin",
+  "BSDFermatSignedExamples.table_correct",
+  "BSDFermatSignedExamples.weakBSD_229",
+  "BSDFermatSignedExamples.weakBSD_of_control_checks",
+  "BSDSignedLeadingDerivative.canonical",
+  "BSDSignedLeadingDerivative.fermat"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7563,6 +7649,8 @@
   "BSDFermatSplineControl",
   "BSDFermatQuadraticExamples",
   "BSDFermatUnboundedTwists",
-  "BSDFermatSieveExamples"
+  "BSDFermatSieveExamples",
+  "BSDFermatSignedExamples",
+  "BSDSignedLeadingDerivative"
  ]
 }
