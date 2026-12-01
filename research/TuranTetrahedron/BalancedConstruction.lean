@@ -328,14 +328,14 @@ private theorem block_actual {n : ℕ} (c : Fin n → Fin 3) {t : Finset (Fin n)
   rw [←same,pattern_map,col]
   exact works q hq
 
-theorem forced_deletions {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
+theorem forced_pair_neighbors {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
     (h : Valid univ F) {t : Finset (Fin n)} (ht : t∈F) (outside : t∉cyclicFamily c) :
-    ∃ j : Fin 3, (profile c univ j).card ≤ (cyclicFamily c \ F).card := by
+    ∃ j : Fin 3, (profile c univ j).card ≤ ((cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)).card := by
   have size := (h.1 t ht).2
   have bad : ¬pattern c t := fun ok => outside (mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _,size⟩,ok⟩)
   obtain ⟨j,absent,works⟩ := block_actual c size bad
   let P := profile c univ j
-  let D := cyclicFamily c \ F
+  let D := (cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)
   have witness (x : P) : ∃ q∈D, x.val∈q ∧ q⊆insert x.val t := by
     have col := (mem_filter.mp x.property).2
     have xt : x.val∉t := fun hx => absent _ hx col
@@ -352,7 +352,8 @@ theorem forced_deletions {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fi
       by rw [card_erase_of_mem xq,qs]⟩
     have good := works x.val col _ pair
     rw [insert_erase xq] at good
-    exact ⟨q,mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _,qs⟩,good⟩,out⟩,xq,sub⟩
+    refine ⟨q,mem_filter.mpr ⟨mem_sdiff.mpr ⟨mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _,qs⟩,good⟩,out⟩,?_⟩,xq,sub⟩
+    exact ⟨q.erase x.val,mem_filter.mpr ⟨mem_powersetCard.mpr ⟨erase_subset _ _,(mem_powersetCard.mp pair).2⟩,(mem_powersetCard.mp pair).1⟩⟩
   classical
   choose f memF contains within using witness
   let g : P → D := fun x => ⟨f x,memF x⟩
@@ -362,6 +363,12 @@ theorem forced_deletions {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fi
     have inY := within y (same ▸ contains x)
     exact (mem_insert.mp inY).resolve_right (fun hx => absent x.val hx (mem_filter.mp x.property).2)
   exact ⟨j,by change P.card ≤ D.card; simpa only [Fintype.card_coe] using Fintype.card_le_of_injective g inj⟩
+theorem forced_deletions {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
+    (h : Valid univ F) {t : Finset (Fin n)} (ht : t∈F) (outside : t∉cyclicFamily c) :
+    ∃ j : Fin 3, (profile c univ j).card ≤ (cyclicFamily c \ F).card := by
+  obtain ⟨j,lower⟩ := forced_pair_neighbors c h ht outside
+  exact ⟨j,lower.trans (card_le_card (filter_subset _ _))⟩
+
 /-- A counterexample would have to differ by at least 2k+1 triples from
 every balanced cyclic construction on 3k vertices. -/
 theorem distance_of_counterexample {k : ℕ} (hk : 2 ≤ k) (c : Fin (3*k) → Fin 3)
