@@ -6604,7 +6604,7 @@
    "imports": [
     "BSDFermatMovingFactors"
    ],
-   "sha256": "e3de910a743f8dc2eea628a0093321a850df2cf4fbbc6085365493830f7ca5e8"
+   "sha256": "e5bababf0d6d5dcb3c2491203e87adb40ae3c166fdb7c89895cfb51704634bce"
   },
   {
    "name": "BSDFermatMovingRank",
@@ -6648,6 +6648,72 @@
     "BSDFermatMovingNonresidue"
    ],
    "sha256": "3ca5ba5c809a35734bf1b4d44080e875b2e1ea6de2b11a8e70a99cfed3de29b9"
+  },
+  {
+   "name": "BSDFermatGenericCover",
+   "file": "BSDFermatGenericCover.lean",
+   "imports": [
+    "BSDFermatShiftedPencil"
+   ],
+   "sha256": "b514e0ad0a532509c85c9e1cb41f1c326ec7fcdcfe8d1a17ca5247792db5aded"
+  },
+  {
+   "name": "BSDFermatCoverCounts",
+   "file": "BSDFermatCoverCounts.lean",
+   "imports": [
+    "BSDFermatGenericCover"
+   ],
+   "sha256": "54a1774cee87e5658b0066f8ea94c5594d0701b21ce773058afe13d8b47a9d4a"
+  },
+  {
+   "name": "BSDFermatCoverFrobenius",
+   "file": "BSDFermatCoverFrobenius.lean",
+   "imports": [
+    "BSDFermatGenericCover"
+   ],
+   "sha256": "7aae021dc8ec286a48017e99c0cee1de3d1063907716a31d177ce7bd8eb026f3"
+  },
+  {
+   "name": "BSDFermatSeparatedCoordinates",
+   "file": "BSDFermatSeparatedCoordinates.lean",
+   "imports": [
+    "BSDFermatLocalRankCertificates"
+   ],
+   "sha256": "e3fd3da551b4780eb26c59cebe4f222114acbaeaf8fda5329cbe40e969cc3ce2"
+  },
+  {
+   "name": "BSDFermatRankJump",
+   "file": "BSDFermatRankJump.lean",
+   "imports": [
+    "BSDFermatGenericCover",
+    "BSDFermatSeparatedCoordinates"
+   ],
+   "sha256": "fe41767fd3a141591b5b31e6e776e4e300d5130a0ae3f4ea3347aa8eca1872df"
+  },
+  {
+   "name": "BSDFermatRankFiveJump",
+   "file": "BSDFermatRankFiveJump.lean",
+   "imports": [
+    "BSDFermatGenericCover",
+    "BSDFermatSeparatedCoordinates"
+   ],
+   "sha256": "6f225582423f1f104fce0324db5213e8a8c54f37d875a84c6fb4d7cab2422e3d"
+  },
+  {
+   "name": "BSDFermatFourthOrderTest",
+   "file": "BSDFermatFourthOrderTest.lean",
+   "imports": [
+    "BSDFermatRankJump"
+   ],
+   "sha256": "c324699d31116f376ca79c6903801f6cd2ca5f0bea6a9b6cfb7d052199f1876c"
+  },
+  {
+   "name": "BSDFermatOddPencil",
+   "file": "BSDFermatOddPencil.lean",
+   "imports": [
+    "BSDFermatShiftedPencil"
+   ],
+   "sha256": "f37b4e50a0a9fb1f1a2ef283b592cfd2f0b9081a2eecf78be98fa7d1872a2702"
   }
  ],
  "audit": [
@@ -7760,7 +7826,39 @@
   "BSDFermatMovingCharacters.classes",
   "BSDFermatMovingNonresidue.three_times",
   "BSDFermatMovingNonresidue.unit_at_root",
-  "BSDFermatMovingExclusion.excluded"
+  "BSDFermatMovingExclusion.excluded",
+  "BSDFermatGenericCover.homogeneous",
+  "BSDFermatGenericCover.common_parameter",
+  "BSDFermatGenericCover.same_specializations",
+  "BSDFermatGenericCover.normalized_parameter",
+  "BSDFermatGenericCover.nonsingular",
+  "BSDFermatGenericCover.maps",
+  "BSDFermatGenericCover.rotation",
+  "BSDFermatGenericCover.differential_numerators",
+  "BSDFermatGenericCover.independent_differentials",
+  "BSDFermatCoverCounts.count_eq",
+  "BSDFermatCoverCounts.inert_count",
+  "BSDFermatCoverCounts.base",
+  "BSDFermatCoverCounts.quadratic",
+  "BSDFermatCoverFrobenius.reconstruct",
+  "BSDFermatCoverFrobenius.reconstruct_from_quotients",
+  "BSDFermatCoverFrobenius.trace_mod",
+  "BSDFermatCoverFrobenius.trace_unit",
+  "BSDFermatCoverFrobenius.power_sum",
+  "BSDFermatCoverFrobenius.separate_powers",
+  "BSDFermatCoverFrobenius.odd_order",
+  "BSDFermatCoverFrobenius.even_order",
+  "BSDFermatSeparatedCoordinates.lower",
+  "BSDFermatRankJump.specialization",
+  "BSDFermatRankJump.rank",
+  "BSDFermatRankFiveJump.specialization",
+  "BSDFermatRankFiveJump.lower_five",
+  "BSDFermatFourthOrderTest.order_four_iff",
+  "BSDFermatFourthOrderTest.jump",
+  "BSDFermatShiftedPencil.of_prime_residue",
+  "BSDFermatOddPencil.of_prime",
+  "BSDFermatOddPencil.unbounded",
+  "BSDFermatOddPencil.odd_order_ge_three"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7833,6 +7931,11 @@
   "BSDFermatIndependentTwists",
   "BSDFermatPolynomialSupport",
   "BSDFermatMovingExamples",
-  "BSDFermatMovingExclusion"
+  "BSDFermatMovingExclusion",
+  "BSDFermatCoverCounts",
+  "BSDFermatCoverFrobenius",
+  "BSDFermatRankFiveJump",
+  "BSDFermatFourthOrderTest",
+  "BSDFermatOddPencil"
  ]
 }

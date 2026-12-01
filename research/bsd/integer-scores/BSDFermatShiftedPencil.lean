@@ -63,34 +63,39 @@ theorem lower {v d n : ℕ} (hv : 0<v) (hn : 0<n) (h : v ≡ 1 [MOD 301])
 
 /-- Each fresh prime in the progression survives squarefree normalization,
 because the constant term of f is a power of seven. -/
-theorem of_prime {p : ℕ} (hp : p.Prime) (gt : 7<p) (cong : p ≡ 1 [MOD 3612]) :
-    ∃ d n : ℕ, p∣d ∧ Squarefree d ∧ d%12=1 ∧
+theorem of_prime_residue {p r : ℕ} (hp : p.Prime) (gt : 7<p)
+    (h301 : p ≡ 1 [MOD 301]) (hr : r=1 ∨ r=5) (h12 : p ≡ r [MOD 12]) :
+    ∃ d n : ℕ, p∣d ∧ Squarefree d ∧ d%12=r ∧
       D (p:ℤ)=(n:ℤ)^2*d ∧ 2≤Module.finrank ℤ (E (d:ℤ)).Point := by
   let : Fact p.Prime := ⟨hp⟩
-  have h12 := cong.of_dvd (by decide : 12∣3612)
-  have h301 := cong.of_dvd (by decide : 301∣3612)
   have pos := positive (show (0:ℤ)<p by exact_mod_cast hp.pos)
   have dp : 0<D (p:ℤ) := by unfold D; exact mul_pos (by exact_mod_cast (show 0<2*p by have := hp.pos; omega)) pos
-  have modD : ((D (p:ℤ):ℤ):ZMod 48)=4 := by
-    have h : ((p:ZMod 48).val)%12=1 := by
+  have modD : ((D (p:ℤ):ℤ):ZMod 48)=((4*(r:ℤ):ℤ):ZMod 48) := by
+    have h : ((p:ZMod 48).val)%12=r := by
       rw [ZMod.val_natCast,Nat.mod_mod_of_dvd p (by decide : 12∣48)]
-      exact h12
-    have check : ∀ z : ZMod 48, z.val%12=1 → D z=4 := by decide
-    unfold D f s
+      rcases hr with rfl|rfl <;> exact h12
+    have check : ∀ z : ZMod 48, ∀ m : Fin 12, (m.val=1 ∨ m.val=5) →
+        z.val%12=m.val → D z=4*m.val := by decide
+    have hcheck := check p ⟨r,by omega⟩ hr h
+    unfold D f s at hcheck ⊢
     push_cast
-    linear_combination (norm := (unfold D f s; ring)) check p h
-  have rem := (ZMod.intCast_eq_intCast_iff' (D (p:ℤ)) 4 48).mp modD
+    exact hcheck
+  have rem := (ZMod.intCast_eq_intCast_iff' (D (p:ℤ)) (4*r) 48).mp modD
   let a := (D (p:ℤ)/4).toNat
   have ha : (a:ℤ)=D (p:ℤ)/4 := Int.toNat_of_nonneg (by omega)
-  have eq : D (p:ℤ)=4*(a:ℤ) := by omega
-  have am : a%12=1 := by omega
+  have eq : D (p:ℤ)=4*(a:ℤ) := by rcases hr with rfl|rfl <;> omega
+  have am : a%12=r := by rcases hr with rfl|rfl <;> omega
   obtain ⟨d,k,hk,sf⟩ := Nat.sq_mul_squarefree a
-  have hm : (k:ZMod 12)^2*d=1 := by
+  have hm : (k:ZMod 12)^2*d=r := by
     have z := congrArg (fun x : ℕ ↦ (x:ZMod 12)) hk
     push_cast at z
-    exact z.trans (by simpa using (ZMod.natCast_eq_natCast_iff' a 1 12).mpr am)
-  have dm : d%12=1 := (ZMod.natCast_eq_natCast_iff' d 1 12).mp (by
-    simpa using (by decide : ∀ x y : ZMod 12, x^2*y=1 → y=1) _ _ hm)
+    exact z.trans ((ZMod.natCast_eq_natCast_iff' a r 12).mpr (by rcases hr with rfl|rfl <;> exact am))
+  have dm : d%12=r := by
+    have go (m : Fin 12) : m.val=1 ∨ m.val=5 →
+        ∀ x y : ZMod 12, x^2*y=m.val → y=m.val :=
+      (by decide : ∀ q : Fin 12, q.val=1 ∨ q.val=5 → ∀ x y : ZMod 12, x^2*y=q.val → y=q.val) m
+    have z := (ZMod.natCast_eq_natCast_iff' d r 12).mp (go ⟨r,by omega⟩ hr k d hm)
+    rcases hr with rfl|rfl <;> exact z
   have kp : k≠0 := by
     intro zero
     have az : a=0 := by rw [←hk,zero]; simp
@@ -121,6 +126,12 @@ theorem of_prime {p : ℕ} (hp : p.Prime) (gt : 7<p) (cong : p ≡ 1 [MOD 3612])
     rw [z] at val
     omega
   exact ⟨d,2*k,pd,sf,dm,eql,lower hp.pos (by positivity) h301 eql⟩
+
+theorem of_prime {p : ℕ} (hp : p.Prime) (gt : 7<p) (cong : p ≡ 1 [MOD 3612]) :
+    ∃ d n : ℕ, p∣d ∧ Squarefree d ∧ d%12=1 ∧
+      D (p:ℤ)=(n:ℤ)^2*d ∧ 2≤Module.finrank ℤ (E (d:ℤ)).Point :=
+  of_prime_residue hp gt (cong.of_dvd (by decide : 301∣3612)) (Or.inl rfl)
+    (cong.of_dvd (by decide : 12∣3612))
 
 theorem unbounded (H : ℕ) : ∃ p d n : ℕ, H<d ∧ Squarefree d ∧ d%12=1 ∧
     p.Prime ∧ p ≡ 1 [MOD 3612] ∧ D (p:ℤ)=(n:ℤ)^2*d ∧ 2≤Module.finrank ℤ (E (d:ℤ)).Point := by

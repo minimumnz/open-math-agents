@@ -1340,3 +1340,131 @@ prime pairs and exact rank two on an unbounded set remain open.
 [Quadratic characters](BSDFermatMovingCharacters.lean) ·
 [Reciprocity obstruction](BSDFermatMovingExclusion.lean) ·
 [Reproduce the survey with PARI/GP](check-bsd-fermat-moving.gp)
+
+### The generic rank, two jumps, and a central zero cluster
+
+Both pencils are parametrizations of the twist of E₀: y² = x³ + 16 by
+g(t) = 6((3t³+1)³−2). For s = 12v−a, put t = s/(9v). Then
+2v((s³+243v³)³−2·243³v⁹) = (2187v⁵)² g(t), and v = a/(12−9t).
+In particular D₇(7v) = 7¹⁰D₁(v). The two earlier integral progressions
+sample different rational parameters of this same generic curve.
+
+The generic Mordell–Weil rank is **2 over ℚ(t)** and **4 over ℚ̄(t)**.
+Here is a classical argument using the kernel-checked polynomial identities
+and small-field counts. The smooth double cover C: w²=g(t) has genus four
+and rational infinity. It maps to E₀ by
+(x,y) = (2(3t³−1)/(3t²), 2w/(9t³)), and to E₁: y²=x³−432 by
+(x,y) = (6(3t³+1),6w). Both maps extend over C, send infinity to infinity
+and have degree three, as follows from their x-coordinates. Their pullbacks
+of dx/(2y), multiplied by 2w/dt, are 9t³+6 and 9t². They are linearly
+independent, including after composing the second map with the three-isogeny
+E₁ → E₀. Thus Jac(C) has E₀² as a rational isogeny factor.
+
+At five, E₀ has trace zero. C has 6 and 42 points over the fields of 5
+and 25 elements. The reciprocal quartic remaining after the two elliptic
+factors is X⁴+aX³+bX²+5aX+25. The two counts force a=0 and b=−2.
+The full Frobenius polynomial is (X²+5)²(X⁴−2X²+25). Independent enumeration
+over degrees one to four gives [6,42,126,618]. No root β of the residual
+quartic can become an elliptic eigenvalue after taking any positive power.
+In fact β² and 2−β² have product 25. Their nth power sum is 2ⁿ modulo
+five for n≥1, while equality with a corresponding power of a root of
+X²+5 would make this sum 2(−5)ⁿ. Consequently the residual surface has
+no E₀ factor even geometrically. Any such factor in characteristic zero
+would specialize at a prime over five after a finite field-of-definition
+extension, by good reduction and functoriality of the ℓ-adic Tate module
+for ℓ≠5. The characteristic-zero multiplicity is therefore exactly two.
+The rank follows from the twist correspondence with Hom(Jac(C),E₀)
+and the respective endomorphism ranks one and two.
+[Maps and differentials](BSDFermatGenericCover.lean) ·
+[Point counts](BSDFermatCoverCounts.lean) ·
+[Frobenius calculations](BSDFermatCoverFrobenius.lean) ·
+[Rubin–Silverberg, Remark 2.12](https://arxiv.org/abs/math/0010056) ·
+[Milne, Abelian Varieties](https://www.jmilne.org/math/CourseNotes/AV.pdf).
+
+There is also an integral conclusion over ℚ(t). Write P for the first
+map and Q for the second followed by the three-isogeny. Based maps have
+the quadratic degree pairing from the symmetric divisor of the origin.
+Rotation t ↦ ζ₃t leaves Q fixed and acts on P by complex multiplication
+by ζ₃, so the two are orthogonal. In particular deg(aP+bQ)=3a²+9b².
+Each is primitive on its own rational line. A nontrivial division of Q
+could only be by three, which would produce a degree-one map from a
+genus-four curve to an elliptic curve. The degree of P rules out any
+division. For any based rational map R=aP+bQ with rational coefficients,
+the sum over the three rotations is 3bQ, defined over ℚ. The complementary
+sum 3R−3bQ is 3aP. Primitivity gives 3R=mP+nQ for integers m,n.
+The degree formula modulo nine forces 3 to divide m, and primitivity of
+Q then forces 3 to divide n. Every torsion section is constant on C and
+anti-invariant, hence a rational 2-torsion point of E₀. There is no such
+nonidentity point. P,Q therefore generate the rational generic group.
+These Jacobian, degree and specialization arguments are outside Lean.
+
+At the good reduction over 𝔽₅(t), the L-polynomial is
+(1−25T²)⁴(1+10T²+625T⁴)². To see this, for every extension field
+sum the Frobenius traces of the twists at t. The sum equals
+a(E₀)·Σₜχ(g(t)) = −a(E₀)·Tr(Frob | H¹(C)), with the traces taken over
+that extension. The ramified branch fibers, including infinity, have
+zero local trace. Taking the exponential generating series with
+coefficients divided by the extension degree gives det(1−T Frob | H¹(E₀)⊗H¹(C)).
+Over 𝔽_{5ⁿ}(t) the central order is exactly four for odd n and eight for
+even n. The elliptic eigenvalues are opposites whose squares equal −5.
+The quartic contributes no central zero over any extension, by the
+power-sum calculation above and stability of both factors under α ↦ 5/α.
+The surface is dominated by E₀×C via the quadratic twist map, so
+function-field BSD applies here. The central order of a rational specialization requires a separate comparison.
+[Exact polynomial and central multiplicities](BSDFermatCoverFrobenius.lean) ·
+[PARI/GP checks](check-bsd-fermat-pencil.gp) ·
+[Ulmer, Elliptic curves over function fields, Lecture 3](https://arxiv.org/abs/1101.1939).
+
+**An unbounded family with analytic order at least three.** Take primes
+p≡1205 (mod 3612) on s=12p−7. This congruence preserves both
+point-independence tests. The normalized positive squarefree twist d
+satisfies d≡5 (mod 12), since D(p)≡20 (mod 48). The new prime p divides d
+with multiplicity one, giving unbounded twists. Lean proves that the
+rational rank is at least two and that the analytic order is finite and odd
+on each such twist. The classical analytic-rank-one theorem of
+Gross–Zagier and Kolyvagin excludes a simple zero because the rational
+rank is at least two. Thus the analytic order is at least three on this
+unbounded family over ℚ. In Lean the last deduction takes the rank-one
+implication as an explicit hypothesis. Equality of the two ranks for this
+family remains open here.
+[Opposite-sign progression](BSDFermatOddPencil.lean) ·
+[Wiles’s account of the rank-one theorem, pp. 3–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf).
+
+**A rank-four specialization over ℚ.** At t=13/18 we have
+g(t)=(109/34992)²·4740013, and 4740013=1423·3331 is positive, squarefree
+and 1 modulo 12. Lean proves rational rank exactly four. Sixteen rational
+points are distinguished modulo doubling by pairwise halving-quartic
+obstructions at 5, 11, 17 and 23. The two split primes give the matching
+upper bound. At t=−3/4, the squarefree twist is −3175206. The same Lean
+method proves rank at least five with 32 distinct classes. An independent
+PARI two-descent gives the interval [5,5] and five independent points.
+These parameters belong to the common rational pencil. Neither is in
+the earlier prime-parameter progression.
+[Generic halving certificate](BSDFermatSeparatedCoordinates.lean) ·
+[Rank four](BSDFermatRankJump.lean) · [Rank at least five](BSDFermatRankFiveJump.lean).
+
+For d=4740013 put k=2π/(√27 d) and Mⱼ=∫₁^∞ θ(t)log(t)ʲ dt with the
+actual twisted Fourier coefficients. An external directed computation
+gives |kM₀|<4.3·10⁻¹³, |kM₂|<2.0·10⁻¹¹ and 11694<kM₄<11695.
+Since L(1)=2kM₀, the integer central score and its period gap prove
+L(1)=0 exactly. The sign is even and the fourth completed derivative
+is nonzero. Hence the analytic order is **two or four**. Weak BSD for
+this rational curve is equivalent to the exact equality M₂=0.
+The enclosure of M₂ contains zero.
+
+The checker uses the real-line trapezoidal rule on the even analytic
+function k exp(z)θ(exp(z))zʲ. The line integral of its absolute value
+on either strip boundary |Im z|=1 is bounded by
+(24/k)∫₀^∞ e⁻ˣ(x+1)ʲ dx. The mesh is 1/8, Fourier polynomials are bounded
+by signed integer Horner arithmetic, and the program includes both
+Fourier and grid tails. On either circle of radius 2·10⁻⁷ or 1/200 around
+s=1, the quartic Taylor term of kΛ(s)/2 strictly dominates the remaining
+terms. Indeed each Taylor coefficient is at most 3/k in absolute value,
+and the constant term vanishes exactly. Rouché gives four zeros counting
+multiplicity inside the smaller disk and none in the intervening annulus.
+Lean proves the rank and the general fourth-order criterion. The numerical
+enclosures and deductions using them are external to the Lean kernel.
+[Lean fourth-order criterion](BSDFermatFourthOrderTest.lean) ·
+[Reproduce the enclosures](check-bsd-fermat-jump.py) ·
+[Integer evaluator](check-bsd-fermat-jump.cpp) ·
+[Trefethen–Weideman, Theorem 5.1](https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf).
