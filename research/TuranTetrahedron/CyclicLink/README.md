@@ -6,6 +6,8 @@ Let C be the cyclic triple system with three classes of size k. Its triples are 
 
 new triples in a tetrahedron-free system. This bound is attained by placing the new vertex in one of the three cyclic classes. On 3k vertices a consequence is that a balanced cyclic construction cannot be improved by additions all incident to one vertex, even if arbitrarily many original triples are removed. The unrestricted Turán problem remains open.
 
+The [all-orders extension](./AllOrders.md) gives the sharp link size for the other two balanced class profiles and proves the single-vertex inequality at every order.
+
 ## The link graph
 
 The new triples correspond to edges in a graph L on the old vertices. Its triangles must avoid all triples of C. In particular L has no rainbow triangle. For each old color A with successor B, two adjacent A vertices cannot have a common neighbor in B. These two conditions suffice because they cover exactly the triples of C. Placing the new vertex in class A gives k² rainbow triples, k² triples with another A vertex and a B vertex, and k(k−1)/2 triples with two vertices of the predecessor class.
