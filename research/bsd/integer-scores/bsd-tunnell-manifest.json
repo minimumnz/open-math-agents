@@ -6714,6 +6714,51 @@
     "BSDFermatShiftedPencil"
    ],
    "sha256": "f37b4e50a0a9fb1f1a2ef283b592cfd2f0b9081a2eecf78be98fa7d1872a2702"
+  },
+  {
+   "name": "BSDFermat473Rank",
+   "file": "BSDFermat473Rank.lean",
+   "imports": [
+    "BSDFermatGenericCover",
+    "BSDFermatSeparatedCoordinates"
+   ],
+   "sha256": "4bfe16fe3eaffb04e13af06e1b86d5bbee404a1b526fd85152e12d9d3eb0fca7"
+  },
+  {
+   "name": "BSDFermat473Tail",
+   "file": "BSDFermat473Tail.lean",
+   "imports": [
+    "BSDMomentBlocks",
+    "BSDFermatSignedExamples"
+   ],
+   "sha256": "02326e3cb5e286d61a235423b8015e5df41dc24ce6db1f690ec940cb06aab512"
+  },
+  {
+   "name": "BSDFermatCubicCriterion",
+   "file": "BSDFermatCubicCriterion.lean",
+   "imports": [
+    "BSDCubicMellinKernel",
+    "BSDFermatSecondOrderTest"
+   ],
+   "sha256": "6ea0f92f7f61977d1712797d9d1921013dd4e8bb54abf33eb73115b6f2390bca"
+  },
+  {
+   "name": "BSDFermat473BSD",
+   "file": "BSDFermat473BSD.lean",
+   "imports": [
+    "BSDFermat473Rank",
+    "BSDFermat473Tail",
+    "BSDFermatCubicCriterion",
+    "BSDFermatTwoMoments",
+    "BSDMordellCompanions"
+   ],
+   "sha256": "bb7f978d020a853c59b859d2af86212eb5b700f28d9cb9a11b95a899e196482f"
+  },
+  {
+   "name": "BSDFermatCyclotomicLayers",
+   "file": "BSDFermatCyclotomicLayers.lean",
+   "imports": [],
+   "sha256": "e3796e661060fedf3af5a9ece6f8441fb5b0ad14344b9c88a299ef6a48e09d94"
   }
  ],
  "audit": [
@@ -7858,7 +7903,23 @@
   "BSDFermatShiftedPencil.of_prime_residue",
   "BSDFermatOddPencil.of_prime",
   "BSDFermatOddPencil.unbounded",
-  "BSDFermatOddPencil.odd_order_ge_three"
+  "BSDFermatOddPencil.odd_order_ge_three",
+  "BSDFermat473Rank.specialization",
+  "BSDFermat473Rank.rank",
+  "BSDFermat473Tail.upper",
+  "BSDFermatCubicCriterion.positive_of_check",
+  "BSDFermatCubicCriterion.order_one_or_three",
+  "BSDFermatCubicCriterion.weakBSD_of_rank_one",
+  "BSDFermat473BSD.cubic_positive",
+  "BSDFermat473BSD.order_cases",
+  "BSDFermat473BSD.higher_rank",
+  "BSDFermat473BSD.weakBSD_pair",
+  "BSDFermatCyclotomicLayers.seven_values",
+  "BSDFermatCyclotomicLayers.thirteen_values",
+  "BSDFermatCyclotomicLayers.coeff_layer",
+  "BSDFermatCyclotomicLayers.lift_coeff",
+  "BSDFermatCyclotomicLayers.four_bound",
+  "BSDFermatCyclotomicLayers.unit_after_four"
  ],
  "audit_imports": [
   "BSDTunnellConclusion",
@@ -7936,6 +7997,8 @@
   "BSDFermatCoverFrobenius",
   "BSDFermatRankFiveJump",
   "BSDFermatFourthOrderTest",
-  "BSDFermatOddPencil"
+  "BSDFermatOddPencil",
+  "BSDFermat473BSD",
+  "BSDFermatCyclotomicLayers"
  ]
 }

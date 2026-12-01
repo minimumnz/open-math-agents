@@ -1468,3 +1468,121 @@ enclosures and deductions using them are external to the Lean kernel.
 [Reproduce the enclosures](check-bsd-fermat-jump.py) ·
 [Integer evaluator](check-bsd-fermat-jump.cpp) ·
 [Trefethen–Weideman, Theorem 5.1](https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf).
+
+### A rank-three specialization and two cyclotomic towers at rank four
+
+**The specialization at t = −1/3.** The covering polynomial has value
+(2/27)²(−1419). The twist with parameter −1419 is three-isogenous to the
+twist with parameter 473. On the latter, y² = x³ + 16·473³, three rational
+points have coordinates (−7568/9, 894916/27), (−688, 36980), and
+(−88, 41140). Eight classes modulo doubling, distinguished using reductions
+at 5, 17, and 31, give the lower bound three. The matching two-descent
+upper bound gives rational rank exactly three. [Lean rank proof](BSDFermat473Rank.lean).
+
+The sign is negative. Write k = 2π/(473√27) and q = exp(−k).
+A rational enclosure using 64 blocks of 32 Fourier coefficients bounds
+the sum of the negative terms in the cubic Mellin estimate by
+22,885,517/100,000,000. The positive first term exceeds 23/100, using
+1/392 ≤ k ≤ 1/389. This proves strict positivity of the cubic logarithmic
+moment. Lean proves that every continuation has order one or three.
+The classical analytic-rank-one theorem would force rational rank one
+in the first case. Consequently both three-isogenous curves satisfy weak
+BSD with rank three. The restriction of the classical theorem to the
+single curve with parameter 473 is an explicit hypothesis of the Lean
+conclusion. The higher-rank branch is unconditional in Lean.
+[Signed coefficient bound](BSDFermat473Tail.lean) ·
+[General cubic test](BSDFermatCubicCriterion.lean) ·
+[Two curves](BSDFermat473BSD.lean) ·
+[Wiles on the rank-one theorem, pp. 3–4](https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf).
+
+**Two p-adic orders for the rational rank-four curve.** Keep d = 4740013
+and E given by y² = x³ + 16d³. At p = 7, 13 the Frobenius traces are
+1 and −5 respectively. Both primes are good ordinary. Let F(T) be the
+ordinary cyclotomic p-adic L-series on the trivial tame component,
+using 1+p as generator. The following normalization defines an integral
+measure and changes the usual L-series by a nonzero scalar.
+
+Let V(r) be the conductor-27 complex cusp value divided by its nonzero
+value at zero. For a rational cusp r set
+S(r) = Σ χ_d(k) Re V(r+k/d), summing over k modulo d. The additive
+Gauss-sum identity gives the plus modular symbol of the twist up to a
+single nonzero scalar. It follows first in the upper half-plane by
+expanding the primitive into its Fourier series, then at the cusp by
+taking the vertical limit. All 2 Re V(r) are integers, so S(r) is
+p-integral at both odd primes. The ordinary root α is a unit. The measure
+of a+pⁿℤ_p on the units is
+α⁻ⁿ S(a/pⁿ) − α⁻ⁿ⁻¹ S(a/pⁿ⁻¹). [Ordinary measure formula, §3](https://wstein.org/papers/mcom2649-iwasawa-alg.pdf).
+
+Project to the first cyclotomic layer, of order p. Bin a modulo p² by
+the unique j modulo p for which a/(1+p)ʲ is a Teichmüller unit. Each bin
+contains one lift of each nonzero residue modulo p. The common contribution
+Σ S(b/p) is exactly zero at both primes. Write B_j for the sums
+of S(a/p²) in these bins. Up to the unit α⁻² the projected measure is
+Σ B_j (1+T)ʲ. In the residue field the projection ideal is (Tᵖ).
+Thus all coefficients through degree four are those of this polynomial
+up to the same unit.
+
+| p | Σ S(b/p) | Coefficients of degrees 0 through 4, before the unit α⁻² |
+|---|---:|---|
+| 7 | 0 | 0, 0, 0, 0, 5 modulo 7 |
+| 13 | 0 | 0, 0, 0, 0, 7 modulo 13 |
+
+Both algorithms sum the complete first layer. The first uses the
+conductor-27 translation and inversion formulas and groups directly by
+a common numerator. The second uses ordinary continued fractions,
+the 36 Manin symbols of Γ₀(27), and separate loops over a and the twist
+character. PARI independently regenerates the Manin symbols and evaluates
+two smaller complete controls. Lean verifies the binomial transforms of the
+two resulting integer vectors and the general coefficient-lifting and
+unit-factor arguments. Identifying these vectors with the modular-symbol
+sums and applying the following published theorems are external to Lean.
+[Two evaluators](check-bsd-fermat-cyclotomic.cpp) ·
+[Lean layer calculations](BSDFermatCyclotomicLayers.lean).
+
+Kato’s Theorem 18.4 bounds the corank of the p-primary Selmer group by
+the ordinary p-adic order for good reduction. The rational rank gives a
+lower bound four on this corank by Kummer theory. The unit fourth
+coefficient gives an upper bound four on the order. Thus both coranks
+and both p-adic orders equal four, and the 7-primary and 13-primary parts
+of the Tate–Shafarevich group over ℚ are finite.
+
+In this integral normalization F(T) = T⁴ U(T) with U a unit. For every
+nontrivial finite-order character of either cyclotomic ℤ_p-extension,
+the evaluation point ζ−1 is nonzero with |ζ−1|_p < 1. The series is
+nonzero there. Ordinary interpolation therefore gives a nonzero complex
+central value for every such character twist. Kato’s Corollary 14.3(2)
+makes each corresponding nontrivial character component of the points
+finite. Tensoring with ℚ and decomposing the finite abelian Galois
+action shows that E has rational-point rank four over every finite layer
+of each tower. Artin factorization leaves the complex central order over
+every such layer equal to the unresolved rational central order, two or
+four. [Kato, Corollary 14.3 and Theorem 18.4](https://www.numdam.org/item/AST_2004__295__117_0/).
+
+As an independent arithmetic check, reductions at 41, 79, 83, 163
+give a matrix of determinant 1 modulo 7 on the four exhibited points.
+Reductions at 43, 97, 103, 139 give determinant 12 modulo 13. Each row
+projects to the subgroup of order p by multiplication by #E(𝔽_ℓ)/p.
+The four points generate a subgroup of index prime to both 7 and 13 in
+the free rational group. The ordinary cyclotomic height determinants
+on these four points are 5·7² modulo 7³ and 5·13⁴ modulo 13⁵.
+The calculation checks both a directly computed regulator and the
+determinant of the ordinary height matrix. [Saturation and height checks](check-bsd-fermat-heights.gp) ·
+[PARI normalization](https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html#ellpadicregulator).
+
+For reproduction, run the following from this directory.
+
+```sh
+g++ -O3 -std=c++17 -fopenmp check-bsd-fermat-cyclotomic.cpp -o /tmp/bsd-fermat-cyclotomic
+OMP_NUM_THREADS=4 /tmp/bsd-fermat-cyclotomic
+gp -q check-bsd-fermat-heights.gp
+```
+
+**What the complex rank-four case still needs.** The outstanding equality
+is M₂ = 0. For comparison, E has complex multiplication by ℚ(√−3),
+and 13 splits there. For every admissible auxiliary triple in Castella’s
+Theorem B, its generalized Kato class at 13 must vanish. A nonzero
+class would force Selmer dimension two, contradicting the rational rank
+four. To use this route to settle the complex order, one would still
+need to prove that complex order two forces a nonzero class for some
+admissible triple on E. The exact p-adic computations above settle the
+cyclotomic orders without supplying that implication. [Castella, Theorem B](https://arxiv.org/abs/2204.09608).
