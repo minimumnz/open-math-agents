@@ -21,3 +21,15 @@ python3 kostochka_links.py 6 /path/to/cadical
 ```
 
 All four masks for k=4 and all eight for k=5 returned UNSAT. Thus every one of these fifteen-vertex families has sharp one-vertex extension size 60, giving 335 total triples. The larger inputs can also be checked individually with `--masks`.
+
+## Eighteen-vertex families with a dense fifteen-vertex core
+
+Suppose the seventeen-vertex maximum is 405. Every 486-edge family on eighteen vertices is 81-regular, since its eighteen single-vertex deletions average 405 and each has at most 405 triples. Consider such a family with a fifteen-vertex core containing 275 triples. Some pair of the three vertices outside the core can be deleted to leave 335 triples, assuming the established sixteen-vertex bound of 335. This follows because the three double-deletion sizes sum to at least 3·405 + 275 − 486 = 1,004. Three deletions of size at most 334 would sum to at most 1,002. The [Lean proof](../DenseEighteen.lean) derives the inequality by comparing the pair codegree of two vertices before and after deleting the third.
+
+The [enumerator](./dense_regular.py) takes the 335-edge sixteen-vertex catalogue from [SeventeenDense](../SeventeenDense/) and keeps the 106 types having a 275-triple deletion. It extends them to 405 triples and verifies a permutation before merging isomorphic intermediates. At the final step a new vertex's link must have degree 81−d at every old vertex of degree d. SAT enforces these exact degrees and excludes the triangles of the old family. Each returned link is checked directly and blocked before the next solution. All models have the same number of edges, so blocking a full present link excludes only that link. The code tests each resulting family against the sixteen balanced Kostochka masks and reports any unclassified family.
+
+```sh
+python3 dense_regular.py ../SeventeenDense/output/16-335-dense.json ../Sixteen337/links /path/to/cadical 17-405-dense275.json.gz
+```
+
+The intermediate catalogue path caches the first stage for this input. Use a fresh path when testing a different input. The bounds above prove coverage of this particular core size. They leave open eighteen-vertex families whose fifteen-vertex subsystems all have fewer than 275 triples.
