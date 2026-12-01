@@ -44,3 +44,5 @@ The direct two-stage extension check accepts either deletion-size stratum. It re
 ```sh
 python3 sparse_chains.py 15-273.json.gz ../Sixteen337/links 219 --workers 3
 ```
+
+The direct check for maximum deletion 219 completed with `done 219 7352 69 0`. Across all 7,352 inputs, 69 labelled minimum-degree extensions reached 335 triples on sixteen vertices. None extended to 406 triples on seventeen vertices. Therefore every 273-triple largest deletion in a hypothetical 335-to-406 chain must itself have a fourteen-vertex deletion with 220 triples. The 16,360-input stratum with maximum 220 still requires a separate check.
