@@ -1,4 +1,6 @@
-# Testing the regular sixteen-vertex case
+# The exact maximum on sixteen vertices is 335
+
+The largest tetrahedron-free family of triples on sixteen vertices has **335** triples. The lower bound is an explicit cyclic construction checked in [Lean](../SixteenConsequences.lean). The upper bound uses external exhaustive enumeration.
 
 The [preceding enumeration](../Sixteen337/) rules out 337 triples. It also shows that any tetrahedron-free family on sixteen vertices with 336 triples has degree 63 at every vertex. The cyclic construction gives 335 triples. This directory tests the remaining regular case.
 
@@ -30,3 +32,16 @@ The extra fourteen-vertex catalogue uses exactly the same maximum-deletion argum
 To repeat the regular case with the independent binary-branching solver, compile `reference_pair.cpp` and use that executable in the same two invocations of `regular.py`. To use the unrestricted reference solver for the earlier catalogue build, pass `--reference` to `fourteen.py` and supply the executable built from `../SixteenBound/verify_links.cpp`.
 
 For k=9 the binary-branching reference solver tested all 34,458 parents of size 219. It found 44,136 possible first links and zero second links. A hypothetical 336-triple family must therefore have a pair of count 10, and deleting that pair must leave one of the 286 extremal fourteen-vertex families. The k=10 computation uses the separate 220-edge catalogue.
+
+For k=10 all 286 parents yielded 87,864 possible first links and zero second links. This finishes the regular case and the upper bound. The two first-link counts are labelled counts with a fixed parent representative. Different links can give isomorphic children.
+
+## Combined search for k=10
+
+The completed k=10 run used a C++ driver that passes each first link directly to the second search. It also uses the known maximum of 174 edges on thirteen vertices. For any three old vertices a,b,c, deleting them from a 336-edge regular system leaves 336 − 3 × 63 + c(a,b) + c(a,c) + c(b,c) − 𝟙[abc is an edge]. Consequently their three final pair counts sum to at most 27 + 𝟙[abc is an edge]. Each pair selected in the second link increases one of those counts by one. The solver enforces this inequality on every old triple. The stand-alone reference solver can check the same case without it. An independent first-stage count also gave 87,864.
+
+```sh
+g++ -std=c++20 -O3 paired_search.cpp -o paired_search
+python3 combined.py ./paired_search ../Sixteen337/output/14-220.json 10
+```
+
+The expected last line is `10 286 87864 0`. By deletion averaging the sixteen-vertex upper bound implies at most 406 edges on seventeen vertices and at most 487 on eighteen. The cyclic examples have 405 and 486 respectively. The Lean file verifies the examples and these implications conditional on the sixteen-vertex upper bound. The all-orders Turán problem remains open.
