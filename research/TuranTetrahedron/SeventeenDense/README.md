@@ -20,3 +20,21 @@ The expected output is
 ```
 
 The columns give the vertex count, target edge count, input parents, labelled qualifying links, and output isomorphism types. The option `--reference` uses the unrestricted binary-branching solver from [SixteenBound](../SixteenBound/) and checks the minimum-degree condition explicitly.
+
+## Fifteen-vertex parents with 273 triples
+
+Every fifteen-vertex family with 273 triples has a largest fourteen-vertex deletion of size 219 or 220 by deletion averaging. Extending all 34,744 parent representatives at those sizes gave 161,849 labelled minimum-degree extensions and 23,712 isomorphism types. Of these, 7,352 have a largest deletion of size 219 and 16,360 have one of size 220. These are the possible fifteen-vertex parents in the unresolved 273-to-335-to-406 calculation.
+
+The [compressed catalogue](./15-273.json.gz) stores each representative as a sorted list of triples labelled from 0 to 14. Run the following independent validity and degree-profile check on it.
+
+```sh
+python3 audit_fifteen.py 15-273.json.gz
+```
+
+The audit checks each of the 23,712 representatives for distinct triples and tetrahedron-freeness. It also counts how many vertices realize its largest deletion. Among the representatives with maximum 219, only two have eleven such vertices. Among those with maximum 220, 10,345 have a unique maximizing deletion. Completeness uses the parent enumeration and its isomorphism test.
+
+To regenerate this catalogue after building both fourteen-vertex inputs, run
+
+```sh
+python3 ../SixteenExact/fourteen.py ../Sixteen337/links ../SixteenExact/14-219.json ../Sixteen337/output/14-220.json 15-273.json --fifteen
+```

@@ -328,9 +328,11 @@ private theorem block_actual {n : ℕ} (c : Fin n → Fin 3) {t : Finset (Fin n)
   rw [←same,pattern_map,col]
   exact works q hq
 
-theorem forced_pair_neighbors {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
+theorem distinct_deletion_witnesses {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
     (h : Valid univ F) {t : Finset (Fin n)} (ht : t∈F) (outside : t∉cyclicFamily c) :
-    ∃ j : Fin 3, (profile c univ j).card ≤ ((cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)).card := by
+    ∃ j : Fin 3, ∃ f : profile c univ j → Finset (Fin n), Function.Injective f ∧
+      ∀ x, f x ∈ ((cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)) ∧
+        x.val ∈ f x ∧ f x ⊆ insert x.val t ∧ x.val ∉ t := by
   have size := (h.1 t ht).2
   have bad : ¬pattern c t := fun ok => outside (mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _,size⟩,ok⟩)
   obtain ⟨j,absent,works⟩ := block_actual c size bad
@@ -356,13 +358,20 @@ theorem forced_pair_neighbors {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finse
     exact ⟨q.erase x.val,mem_filter.mpr ⟨mem_powersetCard.mpr ⟨erase_subset _ _,(mem_powersetCard.mp pair).2⟩,(mem_powersetCard.mp pair).1⟩⟩
   classical
   choose f memF contains within using witness
-  let g : P → D := fun x => ⟨f x,memF x⟩
-  have inj : Function.Injective g := by
-    intro x y eq; apply Subtype.ext
-    have same : f x=f y := congrArg Subtype.val eq
-    have inY := within y (same ▸ contains x)
-    exact (mem_insert.mp inY).resolve_right (fun hx => absent x.val hx (mem_filter.mp x.property).2)
-  exact ⟨j,by change P.card ≤ D.card; simpa only [Fintype.card_coe] using Fintype.card_le_of_injective g inj⟩
+  refine ⟨j,f,?_,fun x => ⟨memF x,contains x,within x,fun hx => absent _ hx (mem_filter.mp x.property).2⟩⟩
+  intro x y eq
+  apply Subtype.ext
+  have inY := within y (eq ▸ contains x)
+  exact (mem_insert.mp inY).resolve_right (fun hx => absent x.val hx (mem_filter.mp x.property).2)
+
+theorem forced_pair_neighbors {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
+    (h : Valid univ F) {t : Finset (Fin n)} (ht : t∈F) (outside : t∉cyclicFamily c) :
+    ∃ j : Fin 3, (profile c univ j).card ≤ ((cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)).card := by
+  obtain ⟨j,f,inj,props⟩ := distinct_deletion_witnesses c h ht outside
+  let D := (cyclicFamily c \ F).filter (fun q => ((q.powersetCard 2).filter (· ⊆ t)).Nonempty)
+  let g : profile c univ j → D := fun x => ⟨f x,(props x).1⟩
+  have ig : Function.Injective g := fun _ _ eq => inj (congrArg Subtype.val eq)
+  exact ⟨j,by simpa only [Fintype.card_coe] using Fintype.card_le_of_injective g ig⟩
 theorem forced_deletions {n : ℕ} (c : Fin n → Fin 3) {F : Finset (Finset (Fin n))}
     (h : Valid univ F) {t : Finset (Fin n)} (ht : t∈F) (outside : t∉cyclicFamily c) :
     ∃ j : Fin 3, (profile c univ j).card ≤ (cyclicFamily c \ F).card := by
