@@ -127,6 +127,21 @@ theorem eighteen_sparse_partners {S : Finset V} {F : Finset (Finset V)}
       constructor <;> rintro ⟨hy,h⟩ <;> refine ⟨hy,?_⟩ <;> have := eq y hy <;> omega
     simpa [same,card_erase_of_mem hx,size,dx] using m
 
+/-- From each fixed vertex of a regular maximum, two more deletions
+can be chosen retaining at least 272 triples. -/
+theorem eighteen_has_272_core {S : Finset V} {F : Finset (Finset V)}
+    (valid : Valid S F) (size : S.card=18) (edges : F.card=486) (up : Bound V 17 405)
+    {x : V} (hx : x∈S) :
+    ∃ y∈S.erase x, ∃ z∈(S.erase x).erase y,
+      272 ≤ (deleteAt (deleteAt (deleteAt F x) y) z).card := by
+  have sx : (S.erase x).card=17 := by rw [card_erase_of_mem hx,size]
+  have dx := eighteen_regular_deletion valid size edges up hx
+  obtain ⟨y,hy,dy⟩ := heavy_vertex (b:=333) (omit_valid valid x) (by rw [sx,dx]; decide)
+  have sy : ((S.erase x).erase y).card=16 := by rw [card_erase_of_mem hy,sx]
+  obtain ⟨z,hz,dz⟩ := heavy_vertex (b:=271) (omit_valid (omit_valid valid x) y) (by rw [sy]; omega)
+  exact ⟨y,hy,z,hz,dz⟩
+
+#print axioms eighteen_has_272_core
 #print axioms eighteen_sparse_partners
 #print axioms eighteen_dense_pair_of_large_core
 #print axioms eighteen_sparse_core_complement

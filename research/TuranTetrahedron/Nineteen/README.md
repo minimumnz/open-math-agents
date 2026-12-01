@@ -1,8 +1,8 @@
-# A conditional nineteen-vertex bound
+# The nineteen-vertex maximum is between 573 and 576
 
-If every tetrahedron-free seventeen-vertex triple system has at most 405 triples, the nineteen-vertex maximum lies between 573 and 576 inclusive. The [Lean proof](../NineteenBound.lean) checks the implication and the 573-triple witness. The premise is being tested in the [seventeen-vertex enumeration](../SeventeenDense/).
+The completed [seventeen-vertex enumeration](../SeventeenDense/) excludes 406 triples. Applied to that result, the [Lean proof](../NineteenBound.lean) gives the nineteen-vertex upper bound of 576 and checks the 573-triple witness.
 
-The premise gives an eighteen-vertex upper bound of 486 by deletion averaging. Suppose a nineteen-vertex family had 577 triples, the largest value permitted by averaging again. Let D(x) be 486 minus the number of triples after deleting x. These nonnegative deficits sum to two. Let E(x,y) be 405 minus the number of triples after deleting distinct x and y. Summing across y gives 15D(x), since each surviving triple of the eighteen-vertex family survives fifteen further deletions.
+The seventeen-vertex result gives an eighteen-vertex upper bound of 486 by deletion averaging. Suppose a nineteen-vertex family had 577 triples, the largest value permitted by averaging again. Let D(x) be 486 minus the number of triples after deleting x. These nonnegative deficits sum to two. Let E(x,y) be 405 minus the number of triples after deleting distinct x and y. Summing across y gives 15D(x), since each surviving triple of the eighteen-vertex family survives fifteen further deletions.
 
 When D(y) is zero, symmetry and the row sum at y force E(x,y) to vanish for every x. For all x,y, inclusion-exclusion on the two deletions gives E(x,y) ≤ 10+D(x)+D(y) ≤ 14. Consequently E(x,y) ≤ 14D(y). Any x with positive deficit then satisfies 15D(x) ≤ 14(2−D(x)), which is impossible. Yet the deficits sum to two. This excludes 577. The cyclic construction attains 573.
 
@@ -70,3 +70,5 @@ python3 pack_regular.py
 ```
 
 Each of the sixteen output lines ends with `excludes 90`.
+
+The partition identity, the zero-internal-edge consequence at 90, and the bound obtained from pair-disjoint forbidden triples are included in the [Lean verification](../PartitionLinks.lean). The explicit finite packings and the final propagation for mask 10 are checked by the linked Python verifier.
