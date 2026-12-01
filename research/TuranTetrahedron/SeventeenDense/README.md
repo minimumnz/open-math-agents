@@ -46,3 +46,38 @@ python3 sparse_chains.py 15-273.json.gz ../Sixteen337/links 219 --workers 3
 ```
 
 The direct check for maximum deletion 219 completed with `done 219 7352 69 0`. Across all 7,352 inputs, 69 labelled minimum-degree extensions reached 335 triples on sixteen vertices. None extended to 406 triples on seventeen vertices. Therefore every 273-triple largest deletion in a hypothetical 335-to-406 chain must itself have a fourteen-vertex deletion with 220 triples. The 16,360-input stratum with maximum 220 still requires a separate check.
+
+## Codegree of the two restored vertices
+
+In a 273 → 335 → 406 chain let S be the old vertices adjacent to the restored pair, s = |S|, and W the other old vertices. The two ordinary link graphs on the 15 old vertices have 133−s edges in total. Within S a pair can be present in at most one graph. All other pairs have capacity two. The number of unused slots under these caps is therefore
+
+    D = 210 − choose(s,2) − (133−s).
+
+In particular s cannot equal 15. For s = 14 the budget is zero. If w is the unique outside vertex, every pair from w to S occurs in both graphs. Any parent triple wab forces ab to be absent from both, contradicting zero slack. Every catalogue parent has minimum degree at least 53, so such a triple exists.
+
+For s = 13 the budget is twelve. For each w in W, let T be those vertices of S joined to w in both graphs. Every vertex in S outside T costs at least one unused slot between w and S. Every parent triple wab with a,b in T costs one unused slot inside S, as ab must be absent from both graphs. Such an inside slot can be counted for at most q = |W| different w. Consequently
+
+    sum over w in W of min over T ⊆ S [q (|S|−|T|) + edges(link_w[T])] ≤ qD.
+
+The [subset calculation](./overlap_screen.cpp) evaluates the left side for all 105 possible two-element sets W for each of the 23,712 catalogue parents. All 2,489,760 choices violate the inequality. To reproduce:
+
+```sh
+c++ -O3 -std=c++20 overlap_screen.cpp -o overlap_screen
+python3 -c 'import gzip,json,sys; rows=json.load(gzip.open("15-273.json.gz","rt")); sys.stdout.writelines("%d %d %d\n"%tuple(t) for row in rows for t in row)' | ./overlap_screen 13 | sort | uniq -c
+```
+
+Expected output: `23712 0 105`. The final columns give surviving sets and tested sets per parent. The recurrence starts with the induced edge count on each subset, then processes each vertex once, allowing it to be removed at cost q. For the lower bound on s, deleting either restored vertex leaves at most 335 triples, so inclusion-exclusion gives s ≥ 406 + 273 − 2·335 = 9. The two restored vertices in a candidate chain must therefore have codegree between 9 and 12 inclusive.
+
+## Independent joint SAT checks
+
+[The SAT encoding](./joint_extension.py) takes a fixed labelled parent and assigns a variable to each possible triple using a restored vertex. A four-set whose old faces are all present gives a clause forbidding all its remaining faces from being present. Unary counters enforce the specified size at each stage and require each restored vertex to have minimum degree when added. The solver checks unsatisfiability internally. Any satisfying assignment is decoded and its sizes, minimum degrees, and four-sets are checked directly. The [small-instance test](./test_joint.py) compares against direct recursive enumeration for all 504 tested size sequences from three to six vertices, of which 53 are feasible.
+
+For example, run these checks with a CaDiCaL build supporting LRAT checking:
+
+```sh
+python3 test_joint.py /path/to/cadical
+python3 joint_extension.py /path/to/cadical 15-273.json.gz 7352 15 335 406
+python3 joint_extension.py /path/to/cadical 14-220.json.gz 0 14 273 335 406
+```
+
+The fifteen-vertex example has a valid 335-triple intermediate and its joint check returns UNSAT. The fourteen-vertex check returned UNSAT on entry 0 of the fourteen-vertex catalogue used here. It excludes all three-stage minimum-degree chains from that labelled parent in one instance. An index range, such as `0:286`, selects multiple parents.
