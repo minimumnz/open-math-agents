@@ -706,3 +706,38 @@ theorem modular_iff_gamma_pair : H1 ↔ AlgebraicIndependent ℚ
 
 #print axioms modular_iff_gamma_pair
 end HexagonalPeriod
+
+/-! Reflection and duplication give an explicit polynomial relation among three periods. -/
+namespace HexagonalPeriod
+open Real MvPolynomial
+open OMA.R_Transcendental_transcendental_gamma_one_div_six_R2
+
+/-- The radical-free equation given by reflection and duplication. -/
+theorem gamma_relation :
+    27 * Real.Gamma (1/3)^12 = 4 * Real.Gamma (1/6)^6 * π^3 := by
+  let r := (2:ℝ)^(2/3:ℝ)
+  have hr : r^3=4 := by
+    dsimp [r]; rw [←Real.rpow_natCast,←Real.rpow_mul (by norm_num)]; norm_num
+  have hr6 : r^6=16 := by calc
+    r^6 = (r^3)^2 := by ring
+    _ = 16 := by rw [hr]; norm_num
+  have hs (x:ℝ) (hx:0≤x) : (√x)^6=x^3 := by
+    rw [show (√x)^6=((√x)^2)^3 by ring, Real.sq_sqrt hx]
+  have h := (eq_div_iff (show √3*r≠0 by dsimp [r]; positivity)).mp gamma_square
+  have e := congrArg (fun x:ℝ => x^6) h
+  simp only [mul_pow, hs 3 (by norm_num), hs π Real.pi_pos.le, hr6] at e
+  linear_combination e / 16
+
+theorem gamma_triple_dependent :
+    ¬ AlgebraicIndependent ℚ ![(π:ℂ), (Real.Gamma (1/3):ℂ), (Real.Gamma (1/6):ℂ)] := by
+  intro h
+  let p : MvPolynomial (Fin 3) ℚ := 27 * X 1 ^ 12 - 4 * X 2 ^ 6 * X 0 ^ 3
+  have hp := h.eq_zero_of_aeval_eq_zero p (by
+    simp [p]
+    apply sub_eq_zero.mpr
+    simpa using congrArg Complex.ofReal gamma_relation)
+  have := congrArg (MvPolynomial.eval (![0,1,0] : Fin 3 → ℚ)) hp
+  norm_num [p] at this
+
+#print axioms gamma_triple_dependent
+end HexagonalPeriod
