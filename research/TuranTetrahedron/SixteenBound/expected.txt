@@ -1,0 +1,3 @@
+14 220 parents 138 links 1619 types 274
+15 275 parents 274 links 20 types 8
+16 338 parents 8 links 0 types 0
