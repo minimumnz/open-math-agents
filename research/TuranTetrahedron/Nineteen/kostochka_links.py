@@ -42,7 +42,7 @@ def parent(k, mask):
     return edges
 
 
-def check(k, mask, solver, improvement):
+def check(k, mask, solver, improvement, smaller=None):
     base = parent(k,mask)
     sat = Formula()
     pairs = {p:sat.fresh() for p in combinations(range(3*k),2)}
@@ -50,6 +50,11 @@ def check(k, mask, solver, improvement):
         sat.clauses.append([-pairs[p] for p in combinations(t,2)])
     target = (5*k*k-k)//2 + improvement
     sat.at_least(list(pairs.values()),target)
+    if smaller is not None:
+        from partition_cuts import certified_partitions, add_cuts
+        models,upper = smaller
+        partitions = certified_partitions(k,base,models)
+        add_cuts(sat,pairs,partitions,k,target,upper)
 
     # A lexicographically maximal solution in an automorphism orbit satisfies
     # each comparison. This orders copies without excluding the whole orbit.
@@ -95,6 +100,19 @@ if __name__=='__main__':
     parser.add_argument('solver')
     parser.add_argument('--masks',type=int,nargs='+')
     parser.add_argument('--improvement',type=int,default=1)
+    parser.add_argument('--partition-cuts',action='store_true',
+                        help='verify all smaller masks and use their bounds on disjoint deletions')
     args=parser.parse_args()
+    smaller=None
+    if args.partition_cuts:
+        j=args.k-1
+        if j<2:
+            parser.error('partition cuts require k at least 3')
+        models=[]
+        for i in range(1 << (j-2)):
+            if check(j,i,args.solver,1)!='UNSAT':
+                raise ValueError(('smaller bound failed',j,i))
+            models.append(parent(j,i))
+        smaller=models,(5*j*j-j)//2
     for mask in args.masks if args.masks is not None else range(1 << (args.k-2)):
-        print(args.k,mask,check(args.k,mask,args.solver,args.improvement),flush=True)
+        print(args.k,mask,check(args.k,mask,args.solver,args.improvement,smaller),flush=True)

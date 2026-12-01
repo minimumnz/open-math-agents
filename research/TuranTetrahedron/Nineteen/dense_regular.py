@@ -1,4 +1,4 @@
-"""Enumerate regular eighteen-vertex extensions above a 275-edge fifteen-vertex core."""
+"""Enumerate regular eighteen-vertex extensions above dense fifteen-vertex cores."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -21,12 +21,12 @@ def degree(n, family):
     return [counts[v] for v in range(n)]
 
 
-def first_stage(rows, solver):
+def first_stage(rows, solver, core_size):
     buckets = defaultdict(list)
     tested = raw = 0
     for row in rows:
         base = frozenset(map(tuple,row))
-        if len(base) != 335 or 335-min(degree(16,base)) != 275:
+        if len(base) != 335 or 335-min(degree(16,base)) != core_size:
             continue
         tested += 1
         for h in extensions(str(solver),16,base,405):
@@ -72,10 +72,12 @@ def main():
     parser.add_argument('links',type=Path)
     parser.add_argument('cadical',type=Path)
     parser.add_argument('intermediates',type=Path)
+    parser.add_argument('--core-size', type=int, choices=(274,275), default=275,
+                        help='size of the largest fifteen-vertex deletion of the sixteen-vertex input')
     args = parser.parse_args()
     if not args.intermediates.exists():
         with (gzip.open(args.catalogue,'rt') if args.catalogue.suffix == '.gz' else args.catalogue.open()) as f:
-            rows = first_stage(json.load(f),args.links.resolve())
+            rows = first_stage(json.load(f),args.links.resolve(),args.core_size)
         temp = args.intermediates.with_suffix('.tmp.gz')
         with gzip.open(temp,'wt') as f:
             json.dump(rows,f,separators=(',',':'))
