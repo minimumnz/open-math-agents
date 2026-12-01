@@ -656,4 +656,53 @@ theorem modular_iff_sixth : H1 ↔
 
 #print axioms modular_iff_third
 #print axioms modular_iff_sixth
+theorem pi_from_gamma {K : IntermediateField ℚ ℂ}
+    (a : IsAlgebraic K (Real.Gamma (1/3):ℂ)) (b : IsAlgebraic K (Real.Gamma (1/6):ℂ)) :
+    IsAlgebraic K (π:ℂ) := by
+  let r := (2:ℝ)^(2/3:ℝ)
+  have h3 : r^3=4 := by
+    dsimp [r]; rw [←Real.rpow_natCast,←Real.rpow_mul (by norm_num)]; norm_num
+  have hr : IsAlgebraic K (r:ℂ) := by
+    apply IsAlgebraic.of_pow (n:=3) (by decide)
+    rw [←Complex.ofReal_pow,h3]; exact isAlgebraic_natCast 4
+  have hw : IsAlgebraic K (Real.sqrt 3:ℂ) := by
+    apply IsAlgebraic.of_pow (n:=2) (by decide)
+    rw [←Complex.ofReal_pow,Real.sq_sqrt (by norm_num)]; exact isAlgebraic_natCast 3
+  have e := congrArg Complex.ofReal gamma_square
+  push_cast at e
+  change (Real.Gamma (1/3):ℂ)^2 = 2*(Real.Gamma (1/6):ℂ)*(Real.sqrt π:ℂ) /
+    ((Real.sqrt 3:ℂ)*(r:ℂ)) at e
+  have den : (Real.sqrt 3:ℂ)*(r:ℂ) ≠ 0 := by
+    apply mul_ne_zero <;> apply Complex.ofReal_ne_zero.mpr <;> dsimp [r] <;> positivity
+  have gn : (2:ℂ)*(Real.Gamma (1/6):ℂ) ≠ 0 :=
+    mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr (Real.Gamma_pos_of_pos (by norm_num)).ne')
+  have sq : (Real.sqrt π:ℂ) = (Real.Gamma (1/3):ℂ)^2*((Real.sqrt 3:ℂ)*r)/(2*(Real.Gamma (1/6):ℂ)) :=
+    (eq_div_iff gn).mpr (by linear_combination -((eq_div_iff den).mp e))
+  have bound : IsAlgebraic K (Real.sqrt π:ℂ) := sq ▸ alg_quot ((a.pow 2).mul (hw.mul hr)) ((isAlgebraic_natCast 2).mul b)
+  simpa [←Complex.ofReal_pow,Real.sq_sqrt Real.pi_pos.le] using bound.pow 2
+
+private theorem swap_last {a b c : ℂ} (h : AlgebraicIndependent ℚ (![a,b,c] : Fin 3 → ℂ)) :
+    AlgebraicIndependent ℚ (![a,c,b] : Fin 3 → ℂ) := by
+  let i := Equiv.swap (1:Fin 3) 2
+  have e : (![a,b,c] : Fin 3 → ℂ) ∘ i = ![a,c,b] := by funext j; fin_cases j <;> rfl
+  rw [←e]; exact h.comp i i.injective
+
+theorem modular_iff_gamma_pair : H1 ↔ AlgebraicIndependent ℚ
+    (![nome,(Real.Gamma (1/3):ℂ),(Real.Gamma (1/6):ℂ)] : Fin 3 → ℂ) := by
+  let K := IntermediateField.adjoin ℚ ({nome,(Real.Gamma (1/3):ℂ)}:Set ℂ)
+  have g : IsAlgebraic K (Real.Gamma (1/3):ℂ) := isAlgebraic_algebraMap
+    (⟨_,IntermediateField.subset_adjoin ℚ _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))⟩ : K)
+  constructor
+  · intro h
+    obtain ⟨n,a,b⟩ := unpack (swap_last (modular_iff_third.mp h))
+    apply assemble n (IntermediateField.transcendental_adjoin_iff.mp a)
+    exact IntermediateField.transcendental_adjoin_iff.mp (fun bad => b (pi_from_gamma g bad))
+  · intro h
+    obtain ⟨n,a,b⟩ := unpack h
+    apply modular_iff_third.mpr
+    apply swap_last
+    apply assemble n (IntermediateField.transcendental_adjoin_iff.mp a)
+    exact IntermediateField.transcendental_adjoin_iff.mp (fun bad => b ((gamma_algebraic_iff bad).mp g))
+
+#print axioms modular_iff_gamma_pair
 end HexagonalPeriod
