@@ -437,7 +437,7 @@ private theorem complete {A B m : ℤ} {p : ℕ} (hp : p.Prime)
     simp [h,van]
   · simpa [h] using hf n hn h
 
-/-- Match the four conductor-50 base models and their squarefree twists at indices prime to 5. -/
+/-- Match the first four listed short models and their squarefree twists at indices prime to 5. -/
 def H1 : Prop :=
   ∀ A B m : ℤ, (A,B) ∈ [(-18075,-935350),(-435,4210),(-75,-2950),(3165,-31070)] →
     m ≠ 0 → Squarefree m → ∃ N : ℕ, 0 < N ∧ ∃ f : CuspForm (CongruenceSubgroup.Gamma0 N) 2,
@@ -445,7 +445,7 @@ def H1 : Prop :=
       (UpperHalfPlane.qExpansion 1 f).coeff n =
         ((WeierstrassCurve.mk 0 0 0 ((m : ℚ) ^ 2 * A) ((m : ℚ) ^ 3 * B)).LFunction n : ℂ)
 
-/-- Match the two conductor-338 base models and their squarefree twists at indices prime to 13. -/
+/-- Match the last two listed short models and their squarefree twists at indices prime to 13. -/
 def H2 : Prop :=
   ∀ A B m : ℤ, (A,B) ∈ [(-46371,3907618),(429,-10478)] →
     m ≠ 0 → Squarefree m → ∃ N : ℕ, 0 < N ∧ ∃ f : CuspForm (CongruenceSubgroup.Gamma0 N) 2,
